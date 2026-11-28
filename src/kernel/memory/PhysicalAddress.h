@@ -4,14 +4,16 @@
 #include <common.h>
 
 static_assert(sizeof(unsigned int) == 4);
+static_assert(sizeof(unsigned long long) == 8);
 
 class PhysicalAddress {
 
 public:
-    PhysicalAddress(unsigned int address)
+    PhysicalAddress() = delete;
+    explicit PhysicalAddress(unsigned long long address)
         : address(address) {}
 
-    unsigned int get() const {
+    unsigned long long get() const {
 
         // FIXME: Remove this later...
         if (!address) {
@@ -21,10 +23,10 @@ public:
 
         return address;
     }
-    void set(unsigned int new_address) { address = new_address; }
+    void set(unsigned long long new_address) { address = new_address; }
 
     unsigned char *as_ptr() { return reinterpret_cast<unsigned char *>(address); }
 
 private:
-    unsigned int address = {0};
+    unsigned long long address = {0};
 };

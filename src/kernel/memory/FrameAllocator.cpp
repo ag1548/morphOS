@@ -2,6 +2,7 @@
 
 #include <arch/i386/multiboot.h>
 #include <common.h>
+#include <memory/PhysicalRegion.h>
 
 extern multiboot_info_t *multiboot_info_ptr;
 extern "C" {
@@ -15,7 +16,16 @@ unsigned int kernel_mem_end_address() {
     return reinterpret_cast<unsigned int>(&kernel_mem_end);
 }
 
+#define USERSPACE_PHYSICAL_REGION         0
+#define USERSPACE_PHYSICAL_REGION_START   ((unsigned long long)(16 * MB))
+#define USERSPACE_PHYSICAL_REGION_END     0x0bfee0000ULL
+#define KERNELSPACE_PHYSICAL_REGION       1
+#define KERNELSPACE_PHYSICAL_REGION_START 0x100000000ULL
+#define KERNELSPACE_PHYSICAL_REGION_END   0x140000000ULL
+
 namespace FrameAllocator {
+
+PhysicalRegion physical_regions[2];
 
 void print_memory_map() {
 
@@ -110,11 +120,63 @@ void align_memory_map_regions_to_page_boundaries() {
     print_memory_map();
 }
 
+void assert_currently_hard_coded_regions_reside_in_memory_map() {
+
+    physical_regions[USERSPACE_PHYSICAL_REGION] =
+        PhysicalRegion(
+            PhysicalAddress(USERSPACE_PHYSICAL_REGION_START),
+            PhysicalAddress(USERSPACE_PHYSICAL_REGION_END));
+    physical_regions[KERNELSPACE_PHYSICAL_REGION] =
+        PhysicalRegion(
+            PhysicalAddress(KERNELSPACE_PHYSICAL_REGION_START),
+            PhysicalAddress(KERNELSPACE_PHYSICAL_REGION_END));
+
+    multiboot_info_t      *&mbi = multiboot_info_ptr;
+    multiboot_memory_map_t *mmap;
+
+    for (int i = 0; i < 2; i++) {
+
+        PhysicalRegion &region             = physical_regions[i];
+        bool            is_region_in_range = false;
+
+        for (mmap = (multiboot_memory_map_t *)mbi->mmap_addr;
+             (unsigned long)mmap < mbi->mmap_addr + mbi->mmap_length;
+             mmap = (multiboot_memory_map_t *)((unsigned long)mmap + mmap->size + sizeof(mmap->size))) {
+
+            switch ((unsigned)mmap->type) {
+                case MULTIBOOT_MEMORY_RESERVED:
+                case MULTIBOOT_MEMORY_ACPI_RECLAIMABLE:
+                case MULTIBOOT_MEMORY_NVS:
+                case MULTIBOOT_MEMORY_BADRAM:
+                    continue;
+                    break;
+                default:
+                    break;
+            }
+
+            unsigned long long memory_map_region_start_address = mmap->addr;
+            unsigned long long memory_map_region_end_address   = mmap->addr + mmap->len;
+
+            if (region.get_start_address().get() >= memory_map_region_start_address && region.get_end_address().get() <= memory_map_region_end_address) {
+                is_region_in_range = true;
+                break;
+            }
+        }
+
+        if (!is_region_in_range) {
+            kprintf("[[ ERROR ]] Physical region not in range!\n");
+            CPU::hang();
+        } else {
+            kprintf("[[ INFO ]] Physical region range is within allotted memory map\n");
+        }
+    }
+}
+
 void init() {
 
-    // FIXME: You know where the kernel begins and ends (`kernel_mem_start`, `kernel_mem_end`).  Remove that area from consideration for the allocator.
-
     align_memory_map_regions_to_page_boundaries();
+
+    assert_currently_hard_coded_regions_reside_in_memory_map();
 
     kprintf("FrameAllocator initialized!\n");
 }
