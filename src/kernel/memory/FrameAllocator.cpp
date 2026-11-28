@@ -122,6 +122,7 @@ void align_memory_map_regions_to_page_boundaries() {
 
 void assert_currently_hard_coded_regions_reside_in_memory_map() {
 
+    // FIXME: See FIXME in PhysicalRegion.h
     physical_regions[USERSPACE_PHYSICAL_REGION] =
         PhysicalRegion(
             PhysicalAddress(USERSPACE_PHYSICAL_REGION_START),
