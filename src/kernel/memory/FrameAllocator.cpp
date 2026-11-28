@@ -16,10 +16,13 @@ unsigned int kernel_mem_end_address() {
     return reinterpret_cast<unsigned int>(&kernel_mem_end);
 }
 
-#define USERSPACE_PHYSICAL_REGION         0
+#define USERSPACE_PHYSICAL_REGION_INDEX   0
+#define USERSPACE_PHYSICAL_REGION         physical_regions[USERSPACE_PHYSICAL_REGION_INDEX]
 #define USERSPACE_PHYSICAL_REGION_START   ((unsigned long long)(16 * MB))
 #define USERSPACE_PHYSICAL_REGION_END     0x0bfee0000ULL
-#define KERNELSPACE_PHYSICAL_REGION       1
+
+#define KERNELSPACE_PHYSICAL_REGION_INDEX 1
+#define KERNELSPACE_PHYSICAL_REGION       physical_regions[KERNELSPACE_PHYSICAL_REGION_INDEX]
 #define KERNELSPACE_PHYSICAL_REGION_START 0x100000000ULL
 #define KERNELSPACE_PHYSICAL_REGION_END   0x140000000ULL
 
@@ -123,11 +126,12 @@ void align_memory_map_regions_to_page_boundaries() {
 void assert_currently_hard_coded_regions_reside_in_memory_map() {
 
     // FIXME: See FIXME in PhysicalRegion.h
-    physical_regions[USERSPACE_PHYSICAL_REGION] =
+    //        Would be better to construct statically (for now on my machine just to get it working ;p), but ultimately should be dynamically
+    USERSPACE_PHYSICAL_REGION =
         PhysicalRegion(
             PhysicalAddress(USERSPACE_PHYSICAL_REGION_START),
             PhysicalAddress(USERSPACE_PHYSICAL_REGION_END));
-    physical_regions[KERNELSPACE_PHYSICAL_REGION] =
+    KERNELSPACE_PHYSICAL_REGION =
         PhysicalRegion(
             PhysicalAddress(KERNELSPACE_PHYSICAL_REGION_START),
             PhysicalAddress(KERNELSPACE_PHYSICAL_REGION_END));
