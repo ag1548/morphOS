@@ -10,6 +10,7 @@
 #include <IO.h>
 #include <devices/Keyboard.h>
 #include <devices/Mouse.h>
+#include <memory/FrameAllocator.h>
 #include <virtual_memory/MemoryManager.h>
 
 #define CHECK_FLAG(flags, bit) ((flags) & (1 << (bit)))
@@ -438,6 +439,7 @@ extern "C" void cmain() {
 
     print_multiboot_info();
 
+    FrameAllocator::init();
     KMALLOC::init();
 
     PIC::init();
