@@ -14,13 +14,17 @@ class Bitmap {
 
 public:
     Bitmap() {
-        for (unsigned int n = 0; n < N; n++) {
-            bits[n] = 0;
-        }
+        reset();
     }
 
     unsigned int size_chars() const { return N; }
     unsigned int size_bits() const { return N * BITS_PER_UNSIGNED_CHAR; }
+
+    void reset() {
+        for (unsigned int n = 0; n < N; n++) {
+            bits[n] = 0;
+        }
+    }
 
     void clear_bit_at(unsigned int idx) {
         const unsigned int byte_idx        = idx >> 3;

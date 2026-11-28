@@ -439,8 +439,8 @@ extern "C" void cmain() {
 
     print_multiboot_info();
 
-    FrameAllocator::init();
     KMALLOC::init();
+    FrameAllocator::init();
 
     PIC::init();
     GDT::init();

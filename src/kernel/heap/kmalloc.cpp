@@ -15,6 +15,9 @@ struct AllocationHeader {
 typedef struct AllocationHeader AllocationHeader;
 
 void init() {
+
+    kmalloc_map.reset();
+
     kprintf("Allocation map uses 0x%x unsigned chars!\n", kmalloc_map.size_chars());
     kprintf("kmalloc initialized!\n");
 }
