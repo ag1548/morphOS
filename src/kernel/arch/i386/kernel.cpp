@@ -426,12 +426,13 @@ static void hide_text_cursor() {
 
 extern "C" void cmain() {
 
-    hide_text_cursor();
     cls();
 
     if (!assert_multiboot_magic_number()) {
         return;
     }
+
+    hide_text_cursor();
 
     debug_out(WELCOME_STR "\n");
 
