@@ -2,7 +2,7 @@
 
 #include <arch/i386/CPU.h>
 #include <common.h>
-#include <virtual_memory/PageDirectory.h>
+#include <memory/virtual/PageDirectory.h>
 
 #define PAGE_PRESENT 1ull
 

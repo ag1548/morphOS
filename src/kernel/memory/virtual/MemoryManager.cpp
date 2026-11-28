@@ -1,10 +1,10 @@
-#include <virtual_memory/MemoryManager.h>
+#include <memory/virtual/MemoryManager.h>
 
 #include <arch/i386/ControlRegisters.h>
 #include <arch/i386/multiboot.h>
 #include <common.h>
-#include <virtual_memory/PageDirectoryPointerTable.h>
-#include <virtual_memory/PhysicalAddress.h>
+#include <memory/PhysicalAddress.h>
+#include <memory/virtual/PageDirectoryPointerTable.h>
 
 extern multiboot_info_t *multiboot_info_ptr;
 

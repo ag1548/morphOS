@@ -119,18 +119,32 @@ void kfree(void *ptr) {
 
 } // namespace KMALLOC
 
-void *operator new(size_t size) {
+void *operator new(long unsigned int size) {
+    kprintf("Allocating 'new' size 0x%d\n", size);
     return kmalloc(size);
 }
 
-void *operator new[](size_t size) {
+void *operator new[](long unsigned int size) {
+    kprintf("Allocating 'new[]' size 0x%d\n", size);
     return kmalloc(size);
 }
 
 void operator delete(void *ptr) {
+    kprintf("Deleting `delete` at address 0x%08x\n", ptr);
     kfree(ptr);
 }
 
 void operator delete[](void *ptr) {
+    kprintf("Deleting `delete[]` at address 0x%08x\n", ptr);
+    kfree(ptr);
+}
+
+void operator delete(void *ptr, long unsigned int) {
+    kprintf("Deleting `delete` (with long unsigned int) at address 0x%08x\n", ptr);
+    kfree(ptr);
+}
+
+void operator delete[](void *ptr, long unsigned int) {
+    kprintf("Deleting `delete[]` (with long unsigned int) at address 0x%08x\n", ptr);
     kfree(ptr);
 }

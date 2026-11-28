@@ -39,9 +39,9 @@ Selector - A Segment Selector with multiple fields which must point to a valid c
 #include <arch/i386/CPU.h>
 #include <arch/i386/PIC.h>
 #include <common.h>
-#include <IO.h>
 #include <devices/Keyboard.h>
 #include <devices/Mouse.h>
+#include <IO.h>
 #include <sys/types.h>
 
 namespace IDT {

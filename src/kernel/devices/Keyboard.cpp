@@ -2,8 +2,8 @@
 
 #include <arch/i386/PIC.h>
 #include <common.h>
-#include <IO.h>
 #include <devices/Mouse.h>
+#include <IO.h>
 
 namespace Keyboard {
 
