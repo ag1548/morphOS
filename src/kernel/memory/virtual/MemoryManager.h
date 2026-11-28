@@ -43,7 +43,6 @@ Virtual Memory Map
 
 namespace MemoryManager {
 
-void print_memory_map();
 void init();
 
 } // namespace MemoryManager

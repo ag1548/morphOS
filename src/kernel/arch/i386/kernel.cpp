@@ -328,14 +328,6 @@ static bool assert_multiboot_magic_number() {
 
 extern "C" {
 multiboot_info_t *multiboot_info_ptr;
-char              kernel_mem_start;
-char              kernel_mem_end;
-}
-unsigned int kernel_mem_start_address() {
-    return reinterpret_cast<unsigned int>(&kernel_mem_start);
-}
-unsigned int kernel_mem_end_address() {
-    return reinterpret_cast<unsigned int>(&kernel_mem_end);
 }
 static void print_multiboot_info() {
 
@@ -359,11 +351,6 @@ static void print_multiboot_info() {
                                           ^ (6) `mmap_*` fields are valid
                                       ^ (9) `boot_loader_name` field is valid
     */
-
-    kprintf("Kernel mem start: 0x%08x\n", kernel_mem_start_address());
-    kprintf("Kernel mem end  : 0x%08x\n", kernel_mem_end_address());
-    kprintf("length          : 0x%08x\n", kernel_mem_end_address() - kernel_mem_start_address());
-    kprintf("length          : %d\n", kernel_mem_end_address() - kernel_mem_start_address());
 
     if (CHECK_FLAG(mbi->flags, 0)) {
         kprintf("mem_lower = %uKB, mem_upper = %uKB\n", (unsigned)mbi->mem_lower, (unsigned)mbi->mem_upper);
@@ -415,7 +402,7 @@ static void print_multiboot_info() {
 
     /* Are mmap_* valid? */
     if (CHECK_FLAG(mbi->flags, 6)) {
-        MemoryManager::print_memory_map();
+        FrameAllocator::print_memory_map();
     }
 }
 
@@ -441,6 +428,7 @@ extern "C" void cmain() {
 
     KMALLOC::init();
     FrameAllocator::init();
+    // MemoryManager::init();
 
     PIC::init();
     GDT::init();
@@ -449,8 +437,6 @@ extern "C" void cmain() {
 
     Keyboard::init();
     Mouse::init();
-
-    // MemoryManager::init();
 
     CPU::set_interrupt_flag();
     CPU::idle_loop();
