@@ -1,11 +1,5 @@
 #pragma once
 
-/*
-
-See <virtual_memory/MemoryManger.h> for memory map.
-
-*/
-
 #include <AG/Bitmap.h>
 #include <common.h>
 #include <sys/types.h>
