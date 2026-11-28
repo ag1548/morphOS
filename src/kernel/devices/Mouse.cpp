@@ -1,4 +1,4 @@
-#include <Mouse.h>
+#include <devices/Mouse.h>
 
 #include <arch/i386/CPU.h>
 #include <arch/i386/PIC.h>

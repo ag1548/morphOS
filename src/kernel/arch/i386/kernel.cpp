@@ -8,8 +8,8 @@
 #include <common.h>
 #include <heap/kmalloc.h>
 #include <IO.h>
-#include <Keyboard.h>
-#include <Mouse.h>
+#include <devices/Keyboard.h>
+#include <devices/Mouse.h>
 #include <virtual_memory/MemoryManager.h>
 
 #define CHECK_FLAG(flags, bit) ((flags) & (1 << (bit)))

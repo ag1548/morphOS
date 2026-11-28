@@ -1,9 +1,9 @@
-#include <Keyboard.h>
+#include <devices/Keyboard.h>
 
 #include <arch/i386/PIC.h>
 #include <common.h>
 #include <IO.h>
-#include <Mouse.h>
+#include <devices/Mouse.h>
 
 namespace Keyboard {
 
