@@ -1,5 +1,10 @@
 #pragma once
 
+#define RED    "\033[31m"
+#define GREEN  "\033[32m"
+#define YELLOW "\033[33m"
+#define RESET  "\033[0m"
+
 #define kprintf(...)            \
     do {                        \
         printf(__VA_ARGS__);    \
@@ -9,7 +14,9 @@
 #define CRASH(...)                             \
     do {                                       \
         printf("[[ CRASH ]] " __VA_ARGS__);    \
+        debug_out(RED);                        \
         debug_out("[[ CRASH ]] " __VA_ARGS__); \
+        debug_out(RESET);                      \
         CPU::hang();                           \
     } while (0)
 
@@ -17,6 +24,14 @@
     do {                                      \
         printf("[[ INFO ]] " __VA_ARGS__);    \
         debug_out("[[ INFO ]] " __VA_ARGS__); \
+    } while (0)
+
+#define WARN(...)                             \
+    do {                                      \
+        printf("[[ WARN ]] " __VA_ARGS__);    \
+        debug_out(YELLOW);                    \
+        debug_out("[[ WARN ]] " __VA_ARGS__); \
+        debug_out(RESET);                     \
     } while (0)
 
 extern "C" void printf(const char *format, ...);
