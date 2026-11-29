@@ -459,7 +459,7 @@ static void install_descriptor(const unsigned int f, const unsigned int index) {
 static void install_interrupts() {
 
     // CPU
-    install_descriptor(reinterpret_cast<unsigned int>(&_exception0_divide_error_entry), 0x00);
+    install_descriptor(reinterpret_cast<unsigned int>(&_exception0_divide_error_entry), 0x00); // FIXME: Don't use magic values
     install_descriptor(reinterpret_cast<unsigned int>(&_exception1_debug_exception_entry), 0x01);
     install_descriptor(reinterpret_cast<unsigned int>(&_exception2_nmi_interrupt_entry), 0x02);
     install_descriptor(reinterpret_cast<unsigned int>(&_exception3_breakpoint_entry), 0x03);
