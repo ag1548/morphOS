@@ -169,10 +169,9 @@ void assert_currently_hard_coded_regions_reside_in_memory_map() {
         }
 
         if (!is_region_in_range) {
-            kprintf("[[ ERROR ]] Physical region not in range!\n");
-            CPU::hang();
+            CRASH("Physical region not in range!\n");
         } else {
-            kprintf("[[ INFO ]] Physical region range is within allotted memory map\n");
+            INFO("Physical region range is within allotted memory map\n");
         }
     }
 }
