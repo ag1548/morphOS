@@ -16,19 +16,18 @@ unsigned int kernel_mem_end_address() {
     return reinterpret_cast<unsigned int>(&kernel_mem_end);
 }
 
-#define USERSPACE_PHYSICAL_REGION_INDEX   0
-#define USERSPACE_PHYSICAL_REGION         physical_regions[USERSPACE_PHYSICAL_REGION_INDEX]
 #define USERSPACE_PHYSICAL_REGION_START   ((unsigned long long)(16 * MB))
 #define USERSPACE_PHYSICAL_REGION_END     0x0bfee0000ULL
 
-#define KERNELSPACE_PHYSICAL_REGION_INDEX 1
-#define KERNELSPACE_PHYSICAL_REGION       physical_regions[KERNELSPACE_PHYSICAL_REGION_INDEX]
+// #define KERNELSPACE_PHYSICAL_REGION_START 0x0aabbccddULL // Not page aligned
+// #define KERNELSPACE_PHYSICAL_REGION_START 0x0aabbc000ULL // Not in available RAM range
 #define KERNELSPACE_PHYSICAL_REGION_START 0x100000000ULL
 #define KERNELSPACE_PHYSICAL_REGION_END   0x140000000ULL
 
 namespace FrameAllocator {
 
-PhysicalRegion physical_regions[2];
+PhysicalRegion userspace_physical_region;
+PhysicalRegion kernelspace_physical_region;
 
 void print_memory_map() {
 
@@ -123,60 +122,60 @@ void align_memory_map_regions_to_page_boundaries() {
     print_memory_map();
 }
 
-void assert_currently_hard_coded_regions_reside_in_memory_map() {
-
-    // FIXME: See FIXME in PhysicalRegion.h
-    //        Would be better to construct statically (for now on my machine just to get it working ;p), but ultimately should be dynamically
-    USERSPACE_PHYSICAL_REGION =
-        PhysicalRegion(
-            PhysicalAddress(USERSPACE_PHYSICAL_REGION_START),
-            PhysicalAddress(USERSPACE_PHYSICAL_REGION_END));
-    KERNELSPACE_PHYSICAL_REGION =
-        PhysicalRegion(
-            PhysicalAddress(KERNELSPACE_PHYSICAL_REGION_START),
-            PhysicalAddress(KERNELSPACE_PHYSICAL_REGION_END));
+void assert_region(PhysicalRegion &region) {
 
     multiboot_info_t      *&mbi = multiboot_info_ptr;
     multiboot_memory_map_t *mmap;
 
-    for (int i = 0; i < 2; i++) {
+    bool is_region_in_range = false;
+    for (mmap = (multiboot_memory_map_t *)mbi->mmap_addr;
+         (unsigned long)mmap < mbi->mmap_addr + mbi->mmap_length;
+         mmap = (multiboot_memory_map_t *)((unsigned long)mmap + mmap->size + sizeof(mmap->size))) {
 
-        PhysicalRegion &region             = physical_regions[i];
-        bool            is_region_in_range = false;
-
-        for (mmap = (multiboot_memory_map_t *)mbi->mmap_addr;
-             (unsigned long)mmap < mbi->mmap_addr + mbi->mmap_length;
-             mmap = (multiboot_memory_map_t *)((unsigned long)mmap + mmap->size + sizeof(mmap->size))) {
-
-            switch ((unsigned)mmap->type) {
-                case MULTIBOOT_MEMORY_RESERVED:
-                case MULTIBOOT_MEMORY_ACPI_RECLAIMABLE:
-                case MULTIBOOT_MEMORY_NVS:
-                case MULTIBOOT_MEMORY_BADRAM:
-                    continue;
-                    break;
-                default:
-                    break;
-            }
-
-            unsigned long long memory_map_region_start_address = mmap->addr;
-            unsigned long long memory_map_region_end_address   = mmap->addr + mmap->len;
-
-            if (region.get_start_address().get() >= memory_map_region_start_address && region.get_end_address().get() <= memory_map_region_end_address) {
-                is_region_in_range = true;
+        switch ((unsigned)mmap->type) {
+            case MULTIBOOT_MEMORY_RESERVED:
+            case MULTIBOOT_MEMORY_ACPI_RECLAIMABLE:
+            case MULTIBOOT_MEMORY_NVS:
+            case MULTIBOOT_MEMORY_BADRAM:
+                continue;
                 break;
-            }
+            default:
+                break;
         }
 
-        if (!is_region_in_range) {
-            CRASH("Physical region not in range!\n");
-        } else {
-            INFO("Physical region range is within allotted memory map\n");
+        unsigned long long memory_map_region_start_address = mmap->addr;
+        unsigned long long memory_map_region_end_address   = mmap->addr + mmap->len;
+
+        if (region.get_start_address().get() >= memory_map_region_start_address && region.get_end_address().get() <= memory_map_region_end_address) {
+            is_region_in_range = true;
+            break;
         }
+    }
+
+    if (!is_region_in_range) {
+        print_memory_map();
+        CRASH("%s: Physical region not in range!\n"
+              "    region start - 0x%08x%08x\n"
+              "    region end   - 0x%08x%08x\n",
+              region.get_name(),
+              (unsigned int)((region.get_start_address().get() >> 32) & 0xFFFFFFFF),
+              (unsigned int)(region.get_start_address().get() & 0xFFFFFFFF),
+              (unsigned int)((region.get_end_address().get() >> 32) & 0xFFFFFFFF),
+              (unsigned int)(region.get_end_address().get() & 0xFFFFFFFF));
+    } else {
+        INFO("%s: Physical region range is within allotted memory map\n", region.get_name());
     }
 }
 
+void assert_currently_hard_coded_regions_reside_in_memory_map() {
+    assert_region(userspace_physical_region);
+    assert_region(kernelspace_physical_region);
+}
+
 void init() {
+
+    userspace_physical_region.init(USERSPACE_PHYSICAL_REGION_START, USERSPACE_PHYSICAL_REGION_END, "Userspace Region");
+    kernelspace_physical_region.init(KERNELSPACE_PHYSICAL_REGION_START, KERNELSPACE_PHYSICAL_REGION_END, "Kernelspace Region");
 
     align_memory_map_regions_to_page_boundaries();
 

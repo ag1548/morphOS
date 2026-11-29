@@ -14,13 +14,10 @@ public:
         : address(address) {}
 
     unsigned long long get() const {
-
-        // FIXME: Remove this later...
+        // FIXME: Remove this later...?
         if (!address) {
-            kprintf("PhysicalAddress get() called with address value of 0!\n");
-            CPU::hang();
+            CRASH("PhysicalAddress get() called with address value of 0!\n");
         }
-
         return address;
     }
     void set(unsigned long long new_address) { address = new_address; }
