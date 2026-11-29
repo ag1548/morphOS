@@ -36,6 +36,11 @@ public:
     PhysicalAddress get_end_address() const { return end; }
     const char     *get_name() const { return name; }
 
+    // template<int N>
+    // Page allocate_page(Bitmap<N>& bitmap) {
+    //     return some page
+    // }
+
 private:
     void assert_page_alignment() const {
         const unsigned long long range     = (unsigned long long)end.get() - (unsigned long long)start.get();

@@ -57,8 +57,7 @@ private:
     void assert_byte_index_in_range(const unsigned int byte_idx) const {
         const bool byte_idx_out_of_range = byte_idx >= N;
         if (byte_idx_out_of_range) {
-            kprintf("[[ ERROR ]]: bit_at(idx) byte index out of range: requested byte (%x) of [0, (%x))\n", byte_idx, N);
-            CPU::hang();
+            CRASH("bit_at(idx) byte index out of range: requested byte (%x) of [0, (%x))\n", byte_idx, N);
         }
     }
 

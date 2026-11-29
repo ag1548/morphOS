@@ -1,5 +1,6 @@
 #include <memory/FrameAllocator.h>
 
+#include <AG/Bitmap.h>
 #include <arch/i386/multiboot.h>
 #include <common.h>
 #include <memory/PhysicalRegion.h>
@@ -16,18 +17,23 @@ unsigned int kernel_mem_end_address() {
     return reinterpret_cast<unsigned int>(&kernel_mem_end);
 }
 
-#define USERSPACE_PHYSICAL_REGION_START   ((unsigned long long)(16 * MB))
-#define USERSPACE_PHYSICAL_REGION_END     0x0bfee0000ULL
+#define USERSPACE_PHYSICAL_REGION_START          ((unsigned long long)(16 * MB))
+#define USERSPACE_PHYSICAL_REGION_END            0x0bfee0000ULL
+#define USERSPACE_PHYSICAL_REGION_CHARS_NEEDED   ((3 * GB) / PAGE_SIZE / BITS_PER_UNSIGNED_CHAR)
 
-// #define KERNELSPACE_PHYSICAL_REGION_START 0x0aabbccddULL // Not page aligned
-// #define KERNELSPACE_PHYSICAL_REGION_START 0x0aabbc000ULL // Not in available RAM range
-#define KERNELSPACE_PHYSICAL_REGION_START 0x100000000ULL
-#define KERNELSPACE_PHYSICAL_REGION_END   0x140000000ULL
+// #define KERNELSPACE_PHYSICAL_REGION_START        0x0aabbccddULL // Not page aligned
+// #define KERNELSPACE_PHYSICAL_REGION_START        0x0aabbc000ULL // Not in available RAM range
+#define KERNELSPACE_PHYSICAL_REGION_START        0x100000000ULL
+#define KERNELSPACE_PHYSICAL_REGION_END          0x140000000ULL
+#define KERNELSPACE_PHYSICAL_REGION_CHARS_NEEDED ((1 * GB) / PAGE_SIZE / BITS_PER_UNSIGNED_CHAR)
 
 namespace FrameAllocator {
 
-PhysicalRegion userspace_physical_region;
-PhysicalRegion kernelspace_physical_region;
+PhysicalRegion                                 userspace_physical_region;
+Bitmap<USERSPACE_PHYSICAL_REGION_CHARS_NEEDED> userspace_physical_region_bitmap;
+
+PhysicalRegion                                   kernelspace_physical_region;
+Bitmap<KERNELSPACE_PHYSICAL_REGION_CHARS_NEEDED> kernelspace_physical_region_bitmap;
 
 void print_memory_map() {
 
@@ -175,13 +181,14 @@ void assert_currently_hard_coded_regions_reside_in_memory_map() {
 void init() {
 
     userspace_physical_region.init(USERSPACE_PHYSICAL_REGION_START, USERSPACE_PHYSICAL_REGION_END, "Userspace Region");
+    userspace_physical_region_bitmap.reset();
     kernelspace_physical_region.init(KERNELSPACE_PHYSICAL_REGION_START, KERNELSPACE_PHYSICAL_REGION_END, "Kernelspace Region");
+    kernelspace_physical_region_bitmap.reset();
 
     align_memory_map_regions_to_page_boundaries();
-
     assert_currently_hard_coded_regions_reside_in_memory_map();
 
-    kprintf("FrameAllocator initialized!\n");
+    INFO("FrameAllocator initialized!\n");
 }
 
 } // namespace FrameAllocator

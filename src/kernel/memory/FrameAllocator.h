@@ -2,7 +2,7 @@
 
 #include <common.h>
 
-#define PAGE_SIZE 4096
+#define PAGE_SIZE (4 * KB) // 4096
 
 namespace FrameAllocator {
 
