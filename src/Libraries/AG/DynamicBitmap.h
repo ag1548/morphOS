@@ -44,8 +44,7 @@ public:
 
     void reset() {
         if (!bits) {
-            kprintf("[[ ERROR ]] bits is null?\n");
-            CPU::hang();
+            CRASH("'bits' is null?\n");
         }
 
         for (unsigned int n = 0; n < length; n++) {
@@ -83,8 +82,7 @@ public:
 private:
     void destroy() {
         if (!bits) {
-            kprintf("[[ ERROR ]] bits is already null?\n");
-            CPU::hang();
+            CRASH("'bits' is already null?\n");
         }
 
         delete[] bits;
