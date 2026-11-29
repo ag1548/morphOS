@@ -301,7 +301,7 @@ asm(
     "call _exceptionE_page_fault\n\t"
     "iret\n\t");
 extern "C" void _exceptionE_page_fault() {
-    kprintf("INT_0xE: Page fault\n");
+    WARN("INT_0xE: Page fault\n");
     CPU::print_control_registers_and_hang();
 }
 
@@ -506,6 +506,8 @@ void init() {
     install_interrupts();
 
     load_idt();
+
+    INFO("IDT initialized!\n");
 }
 
 } // namespace IDT

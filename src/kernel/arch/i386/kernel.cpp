@@ -428,7 +428,7 @@ extern "C" void cmain() {
 
     KMALLOC::init();
     FrameAllocator::init();
-    // MemoryManager::init();
+    MemoryManager::init();
 
     PIC::init();
     GDT::init();

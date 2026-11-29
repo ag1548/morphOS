@@ -1,6 +1,7 @@
 #include <arch/i386/PIT.h>
 
 #include <arch/i386/PIC.h>
+#include <common.h>
 #include <IO.h>
 
 namespace PIT {
@@ -14,6 +15,8 @@ void init() {
     IO::outb(TIMER0_CTL, (timer_reload >> 8) & 0xFF);
 
     PIC::clear_interrupt_mask(PIC_TIMER_TICK);
+
+    INFO("PIT initialized!\n");
 }
 
 } // namespace PIT

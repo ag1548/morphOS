@@ -188,8 +188,9 @@ void init() {
         initialize_mouse();
     }
 
-    kprintf("Mouse initialized!\n");
     PIC::clear_interrupt_mask(PIC_MOUSE);
+
+    INFO("Mouse initialized!\n");
 }
 
 } // namespace Mouse

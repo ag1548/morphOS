@@ -178,8 +178,6 @@ static void load_and_flush_gdt() {
 
 void init() {
 
-    debug_out("GDT loading...!\n");
-
     set_global_descriptor_table_register_values();
 
     // FIXME: Create classes instead of dealing with raw hex values
@@ -189,7 +187,7 @@ void init() {
 
     load_and_flush_gdt();
 
-    debug_out("GDT loaded!\n");
+    INFO("GDT initialized!\n");
 }
 
 } // namespace GDT

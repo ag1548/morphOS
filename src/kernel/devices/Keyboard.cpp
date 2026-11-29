@@ -24,8 +24,8 @@ void handle_interrupt() {
 }
 
 void init() {
-    kprintf("Keyboard initialized!\n");
     PIC::clear_interrupt_mask(PIC_KEYBOARD);
+    INFO("Keyboard initialized!\n");
 }
 
 } // namespace Keyboard

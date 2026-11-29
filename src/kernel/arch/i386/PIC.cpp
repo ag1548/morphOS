@@ -1,11 +1,13 @@
 #include <arch/i386/PIC.h>
 
+#include <common.h>
 #include <IO.h>
 
 namespace PIC {
 
 void init() {
     PIC::remap_interrupts(IRQ_BASE, IRQ_BASE + 0x08);
+    INFO("PIC initialized!\n");
 }
 
 /*
