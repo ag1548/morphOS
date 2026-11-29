@@ -8,8 +8,8 @@
 
 #define CRASH(...)              \
     do {                        \
-        printf(__VA_ARGS__);    \
-        debug_out(__VA_ARGS__); \
+        printf("[[ CRASH ]] " __VA_ARGS__);    \
+        debug_out("[[ CRASH ]] " __VA_ARGS__); \
         CPU::hang();            \
     } while (0)
 
