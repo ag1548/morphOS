@@ -6,6 +6,13 @@
         debug_out(__VA_ARGS__); \
     } while (0)
 
+#define CRASH(...)              \
+    do {                        \
+        printf(__VA_ARGS__);    \
+        debug_out(__VA_ARGS__); \
+        CPU::hang();            \
+    } while (0)
+
 extern "C" void printf(const char *format, ...);
 void            debug_out(const char *format, ...);
 
