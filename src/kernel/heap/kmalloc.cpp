@@ -16,6 +16,8 @@ typedef struct AllocationHeader AllocationHeader;
 
 void init() {
 
+    // TODO: Assert kernel_image_end does not protrude into kmalloc space (see kernel/memory/readme.md)
+
     kmalloc_map.reset();
 
     INFO("Allocation map uses 0x%x unsigned chars!\n", kmalloc_map.size_chars());
