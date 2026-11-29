@@ -18,8 +18,8 @@ void init() {
 
     kmalloc_map.reset();
 
-    kprintf("Allocation map uses 0x%x unsigned chars!\n", kmalloc_map.size_chars());
-    kprintf("kmalloc initialized!\n");
+    INFO("Allocation map uses 0x%x unsigned chars!\n", kmalloc_map.size_chars());
+    INFO("kmalloc initialized!\n");
 }
 
 /*
@@ -30,7 +30,7 @@ FIXME: Keep track of whether we have enough space in the first place instead of 
 */
 void *kmalloc(size_t n) {
 
-    kprintf("Allocating %x bytes!\n", n);
+    INFO("Allocating %x bytes!\n", n);
 
     AllocationHeader header;
     static_assert(sizeof(header) == sizeof(AllocationHeader));
@@ -78,19 +78,17 @@ void *kmalloc(size_t n) {
                     //       const unsigned char some_canary_value = 0xBB;
                     //       memset(target_address_ptr, some_canary_value, (allocation_header_ptr->num_bits_used * UNITS_PER_BIT * BYTES_PER_UNIT) - sizeof(header));
 
-                    kprintf("    Allocated bytes at 0x%x (header at 0x%x)!\n", reinterpret_cast<unsigned int>(target_address_ptr), reinterpret_cast<unsigned int>(target_address_ptr) - sizeof(header));
+                    INFO("    Allocated bytes at 0x%x (header at 0x%x)!\n", reinterpret_cast<unsigned int>(target_address_ptr), reinterpret_cast<unsigned int>(target_address_ptr) - sizeof(header));
                     return static_cast<void *>(target_address_ptr);
 
                 } else if (bits_available > bits_needed) {
-                    kprintf("[[ ERROR ]]: bits_available > bits_needed... wat?");
-                    CPU::hang();
+                    CRASH("bits_available > bits_needed... wat?");
                 }
             }
         }
     }
 
-    kprintf("[[ ERROR ]]: Could not find space for allocation of (real_size) 0x%x bytes\n", real_size);
-    CPU::hang();
+    CRASH("Could not find space for allocation of (real_size) 0x%x bytes\n", real_size);
 
     return nullptr;
 }
@@ -98,15 +96,14 @@ void *kmalloc(size_t n) {
 void kfree(void *ptr) {
 
     const unsigned int address = reinterpret_cast<unsigned int>(ptr);
-    kprintf("    Freeing bytes at 0x%x\n", address);
+    INFO("    Freeing bytes at 0x%x\n", address);
 
     if (!ptr) {
 
         // FIXME: Policy decision? Remove later...
-        kprintf("Freeing a null ptr. Error?\n");
-        CPU::hang();
+        CRASH("Freeing a null ptr. Error?\n");
 
-        // return
+        return;
     }
 
     // Mark the space as available in the allocation map
@@ -123,31 +120,31 @@ void kfree(void *ptr) {
 } // namespace KMALLOC
 
 void *operator new(long unsigned int size) {
-    kprintf("Allocating 'new' size 0x%d\n", size);
+    INFO("Allocating 'new' size 0x%d\n", size);
     return kmalloc(size);
 }
 
 void *operator new[](long unsigned int size) {
-    kprintf("Allocating 'new[]' size 0x%d\n", size);
+    INFO("Allocating 'new[]' size 0x%d\n", size);
     return kmalloc(size);
 }
 
 void operator delete(void *ptr) {
-    kprintf("Deleting `delete` at address 0x%08x\n", ptr);
+    INFO("Deleting `delete` at address 0x%08x\n", ptr);
     kfree(ptr);
 }
 
 void operator delete[](void *ptr) {
-    kprintf("Deleting `delete[]` at address 0x%08x\n", ptr);
+    INFO("Deleting `delete[]` at address 0x%08x\n", ptr);
     kfree(ptr);
 }
 
 void operator delete(void *ptr, long unsigned int) {
-    kprintf("Deleting `delete` (with long unsigned int) at address 0x%08x\n", ptr);
+    INFO("Deleting `delete` (with long unsigned int) at address 0x%08x\n", ptr);
     kfree(ptr);
 }
 
 void operator delete[](void *ptr, long unsigned int) {
-    kprintf("Deleting `delete[]` (with long unsigned int) at address 0x%08x\n", ptr);
+    INFO("Deleting `delete[]` (with long unsigned int) at address 0x%08x\n", ptr);
     kfree(ptr);
 }
