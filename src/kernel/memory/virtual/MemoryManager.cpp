@@ -166,9 +166,6 @@ void init() {
     turn_on_physical_address_extension();
     turn_on_paging();
 
-    // Get a page fault to trigger
-    // Handle page faults :^)
-
     INFO("Memory Manager initialized!\n");
 }
 

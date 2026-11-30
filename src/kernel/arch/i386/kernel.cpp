@@ -435,6 +435,13 @@ extern "C" void cmain() {
     IDT::init();
     PIT::init();
 
+    // Get a page fault to trigger
+    unsigned int           address_to_page_fault = 0xb0000000;
+    volatile unsigned int *my_page_fault_ptr     = reinterpret_cast<volatile unsigned int *>(address_to_page_fault);
+    unsigned int           value                 = *my_page_fault_ptr;
+    (void)value;
+    // Handle page faults :^)
+
     Keyboard::init();
     Mouse::init();
 
