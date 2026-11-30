@@ -444,13 +444,6 @@ extern "C" void cmain() {
     IDT::init();
     PIT::init();
 
-    // Get a page fault to trigger
-    unsigned int address_to_page_fault = 0xb0000000;
-    SomeObject  *my_page_fault_ptr     = reinterpret_cast<SomeObject *>(address_to_page_fault);
-    SomeObject   my_obj                = *my_page_fault_ptr;
-    (void)my_obj;
-    // Handle page faults :^)
-
     Keyboard::init();
     Mouse::init();
 
