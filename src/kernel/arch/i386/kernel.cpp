@@ -412,6 +412,15 @@ static void hide_text_cursor() {
     IO::outb(0x3D5, 0x20);
 }
 
+class SomeObject {
+
+public:
+    unsigned long long get_value() { return some_value; }
+
+private:
+    unsigned long long some_value = {0};
+};
+
 extern "C" void cmain() {
 
     cls();
@@ -436,10 +445,10 @@ extern "C" void cmain() {
     PIT::init();
 
     // Get a page fault to trigger
-    unsigned int           address_to_page_fault = 0xb0000000;
-    volatile unsigned int *my_page_fault_ptr     = reinterpret_cast<volatile unsigned int *>(address_to_page_fault);
-    unsigned int           value                 = *my_page_fault_ptr;
-    (void)value;
+    unsigned int address_to_page_fault = 0xb0000000;
+    SomeObject  *my_page_fault_ptr     = reinterpret_cast<SomeObject *>(address_to_page_fault);
+    SomeObject   my_obj                = *my_page_fault_ptr;
+    (void)my_obj;
     // Handle page faults :^)
 
     Keyboard::init();

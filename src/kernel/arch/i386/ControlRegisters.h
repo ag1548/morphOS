@@ -101,7 +101,7 @@ typedef struct ControlRegister2 ControlRegister2;
 CR3
 ===
 
-Contains the physical address of the base of the paging-structure hierarchy and two flags (PCD and PWT).
+Contains the physical address of the Page Directory Pointer Table and two flags (PCD and PWT).
 
 */
 #define PWT_BIT  0b00000000000000000000000000001000
