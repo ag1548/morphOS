@@ -34,8 +34,14 @@ Right after getting your multiboot kernel to print a string, do not jump straigh
 
 You cannot build a dynamic userspace or load programs without managing RAM.
 
-- **Physical Frame Allocator**: Implement a bitmap or stack allocator to track physical 4KB memory pages.
-- **Virtual Memory (Paging)**: Enable pagination by setting up a Page Directory and Page Tables, enabling the PG bit in CR0. Map your kernel higher-half or identity-map your low memory so you can safely handle virtual addresses.
+- 🚸 **Physical Frame Allocator**: Implement a bitmap or stack allocator to track physical 4KB memory pages.
+
+    - Half implemented, but workable on the surface level considering everything is currently-statically allocated
+
+- 🚸 **Virtual Memory (Paging)**: Enable pagination by setting up a Page Directory and Page Tables, enabling the PG bit in CR0. Map your kernel higher-half or identity-map your low memory so you can safely handle virtual addresses.
+
+    - Identity mapped bottom 16 MB.  Will need to revisit/expand when encountering page faults in the future
+
 - ✅ **Kernel Heap (kmalloc/kfree)**: Write a basic heap allocator (like a simple linked-list or boundary-tag allocator) so you can dynamically allocate objects in the kernel.
 
 ### Phase 3: Build Your Own AK Utility Library
