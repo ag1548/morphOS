@@ -1,5 +1,7 @@
 #pragma once
 
+#include <arch/i386/CPU.h>
+
 #define RED    "\033[31m"
 #define GREEN  "\033[32m"
 #define YELLOW "\033[33m"

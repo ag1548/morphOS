@@ -8,13 +8,13 @@
 
 ```text
   File: kernel
-  Size: 43900     	Blocks: 88         IO Block: 4096   regular file
+  Size: 50056     	Blocks: 104        IO Block: 4096   regular file
 Device: 8,0	Inode: 11840912    Links: 1
 Access: (0775/-rwxrwxr-x)  Uid: ( 1000/     dre)   Gid: ( 1000/     dre)
-Access: 2026-11-28 14:44:50.922375877 -0600
-Modify: 2026-11-28 14:44:50.920738951 -0600
-Change: 2026-11-28 14:44:50.920783861 -0600
- Birth: 2026-11-28 14:44:50.917524630 -0600
+Access: 2026-11-29 20:07:08.190490243 -0600
+Modify: 2026-11-29 20:07:08.189540324 -0600
+Change: 2026-11-29 20:07:08.189592572 -0600
+ Birth: 2026-11-29 20:07:08.185490312 -0600
 ```
 ## readelf
 
@@ -33,7 +33,7 @@ ELF Header:
   Version:                           0x1
   Entry point address:               0x100030
   Start of program headers:          52 (bytes into file)
-  Start of section headers:          43540 (bytes into file)
+  Start of section headers:          49696 (bytes into file)
   Flags:                             0x0
   Size of this header:               52 (bytes)
   Size of program headers:           32 (bytes)
@@ -45,14 +45,14 @@ ELF Header:
 Section Headers:
   [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al
   [ 0]                   NULL            00000000 000000 000000 00      0   0  0
-  [ 1] .text             PROGBITS        00100000 001000 004742 00  AX  0   0 4096
-  [ 2] .rodata           PROGBITS        00105000 006000 001615 00   A  0   0 4096
-  [ 3] .init_array       INIT_ARRAY      00107000 008000 000008 04  WA  0   0 4096
-  [ 4] .bss              NOBITS          00108000 008008 0358a4 00  WA  0   0 4096
-  [ 5] .comment          PROGBITS        00000000 008008 000012 01  MS  0   0  1
-  [ 6] .symtab           SYMTAB          00000000 00801c 000f60 10      7  68  4
-  [ 7] .strtab           STRTAB          00000000 008f7c 001a53 00      0   0  1
-  [ 8] .shstrtab         STRTAB          00000000 00a9cf 000043 00      0   0  1
+  [ 1] .text             PROGBITS        00100000 001000 005620 00  AX  0   0 4096
+  [ 2] .rodata           PROGBITS        00106000 007000 001a78 00   A  0   0 4096
+  [ 3] .init_array       INIT_ARRAY      00108000 009000 000008 04  WA  0   0 4096
+  [ 4] .bss              NOBITS          00109000 009008 055924 00  WA  0   0 4096
+  [ 5] .comment          PROGBITS        00000000 009008 000012 01  MS  0   0  1
+  [ 6] .symtab           SYMTAB          00000000 00901c 0011d0 10      7  70  4
+  [ 7] .strtab           STRTAB          00000000 00a1ec 001ff0 00      0   0  1
+  [ 8] .shstrtab         STRTAB          00000000 00c1dc 000043 00      0   0  1
 Key to Flags:
   W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
   L (link order), O (extra OS processing required), G (group), T (TLS),
@@ -61,8 +61,8 @@ Key to Flags:
 
 Program Headers:
   Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
-  LOAD           0x001000 0x00100000 0x00100000 0x06615 0x06615 R E 0x1000
-  LOAD           0x008000 0x00107000 0x00107000 0x00008 0x368a4 RW  0x1000
+  LOAD           0x001000 0x00100000 0x00100000 0x07a78 0x07a78 R E 0x1000
+  LOAD           0x009000 0x00108000 0x00108000 0x00008 0x56924 RW  0x1000
 
  Section to Segment mapping:
   Segment Sections...
@@ -153,145 +153,182 @@ Program Headers:
 00101b09 T _exceptionD_general_protection
 00101b34 T _exceptionE_page_fault_entry
 00101b3a T _exceptionE_page_fault
-00101b65 T _exceptionF_intel_reserved_entry
-00101b6b T _exceptionF_intel_reserved
-00101b96 T _exception10_x87_fpu_floating_point_error_entry
-00101b9c T _exception10_x87_fpu_floating_point_error
-00101bc7 T _exception11_alignment_check_entry
-00101bcd T _exception11_alignment_check
-00101bf8 T _exception12_machine_check_entry
-00101bfe T _exception12_machine_check
-00101c29 T _exception13_simd_floating_point_exception_entry
-00101c2f T _exception13_simd_floating_point_exception
-00101c5a T _exception14_virtualization_exception_entry
-00101c60 T _exception14_virtualization_exception
-00101c8b T _exception15_control_protection_exception_entry
-00101c91 T _exception15_control_protection_exception
-00101cbc T _exception20_timer_tick_entry
-00101cc2 T _exception20_timer_tick
-00101d34 T _exception21_keyboard_entry
-00101d3a T _exception21_keyboard
-00101d55 T _exception32_mouse_entry
-00101d5b T _exception32_mouse
-00101d76 T _exception27_spurious_entry
-00101d7c T _exception27_spurious
-00101da7 t _ZN3IDTL18install_descriptorEjj
-00101df0 t _ZN3IDTL18install_interruptsEv
-00101fe7 t _ZN3IDTL8load_idtEv
-00101ff5 T _ZN3IDT4initEv
-00102012 T _Z17debug_out_putchari
-00102027 T _Z9debug_outPKcz
-001021ca t _ZL19make_buffer_newlinev
-00102241 t _ZL14start_new_linev
-0010227a t _ZL7putchari
-0010231b t _ZL4itoaPcii
-001023ff T printf
-00102596 t _ZL3clsv
-001025e1 t _ZL29assert_multiboot_magic_numberv
-00102611 t _ZL20print_multiboot_infov
-00102916 t _ZL16hide_text_cursorv
-00102943 T cmain
-001029ab W _ZN3CPU18set_interrupt_flagEv
-001029b2 W _ZN3CPU9idle_loopEv
-001029b8 W _ZN2IO4outbEth
-001029c7 T _ZN3PIC4initEv
-001029df T _ZN3PIC16remap_interruptsEii
-00102ad2 T _ZN3PIC21send_end_of_interruptEh
-00102b02 T _ZN3PIC18set_interrupt_maskEh
-00102b62 T _ZN3PIC20clear_interrupt_maskEh
-00102bc4 t _ZN3PICL13__get_irq_regEi
-00102c25 T _ZN3PIC7get_irrEv
-00102c3a T _ZN3PIC7get_isrEv
-00102c4f W _ZN2IO3inbEt
-00102c65 W _ZN2IO7io_waitEv
-00102c80 T _ZN3PIT4initEv
-00102cd9 T _ZN8Keyboard16handle_interruptEv
-00102d6f T _ZN8Keyboard4initEv
-00102da5 T _ZN5Mouse13wait_to_writeEv
-00102dd0 T _ZN5Mouse5writeEth
-00102df3 T _ZN5Mouse12wait_to_readEv
-00102e19 T _ZN5Mouse4readEv
-00102e33 T _ZN5Mouse3ackEv
-00102e6f T _ZN5Mouse19enable_ps2_aux_portEv
-00102e8a T _ZN5Mouse23assert_mouse_first_byteEv
-00102ee1 T _ZN5Mouse18reset_mouse_packetEv
-00102f03 T _ZN5Mouse19handle_mouse_packetEv
-00102f67 T _ZN5Mouse16handle_interruptEv
-0010306d T _ZN5Mouse15check_for_mouseEv
-00103102 T _ZN5Mouse20update_compaq_statusEv
-00103147 T _ZN5Mouse16initialize_mouseEv
-00103202 T _ZN5Mouse10init_stateEv
-00103224 T _ZN5Mouse4initEv
-00103272 T _ZN7KMALLOC4initEv
-001032ed T _ZN7KMALLOC7kmallocEj
-001034d7 T _ZN7KMALLOC5kfreeEPv
-00103574 T _Znwm
-001035b0 T _Znam
-001035ec T _ZdlPv
-00103629 T _ZdaPv
-00103666 T _ZdlPvm
-001036a3 T _ZdaPvm
-001036e0 t _Z41__static_initialization_and_destruction_0v
-001036f9 t _GLOBAL__sub_I__ZN7KMALLOC11kmalloc_mapE
-00103706 W _ZN6BitmapILj131072EEC1Ev
-00103706 W _ZN6BitmapILj131072EEC2Ev
-0010371e W _ZN6BitmapILj131072EE5resetEv
-0010374a W _ZNK6BitmapILj131072EE10size_charsEv
-00103754 W _ZNK6BitmapILj131072EE6bit_atEj
-0010379a W _ZN6BitmapILj131072EE10set_bit_atEj
-001037f0 W _ZN6BitmapILj131072EE12clear_bit_atEj
-00103848 W _ZNK6BitmapILj131072EE26assert_byte_index_in_rangeEj
-00103899 T _Z24kernel_mem_start_addressv
-001038a3 T _Z22kernel_mem_end_addressv
-001038ad T _ZN14FrameAllocator16print_memory_mapEv
-00103c4b T _ZN14FrameAllocator43align_memory_map_regions_to_page_boundariesEv
-00103ec7 T _ZN14FrameAllocator56assert_currently_hard_coded_regions_reside_in_memory_mapEv
-0010410e T _ZN14FrameAllocator4initEv
-00104141 t _Z41__static_initialization_and_destruction_0v
-00104173 t _GLOBAL__sub_I_kernel_mem_start
-00104180 W _ZN15PhysicalAddressC1Ey
-00104180 W _ZN15PhysicalAddressC2Ey
-001041a4 W _ZNK15PhysicalAddress3getEv
-001041e8 W _ZN14PhysicalRegionC1Ev
-001041e8 W _ZN14PhysicalRegionC2Ev
-0010421a W _ZN14PhysicalRegionC1E15PhysicalAddressS0_
-0010421a W _ZN14PhysicalRegionC2E15PhysicalAddressS0_
-0010423e W _ZN14PhysicalRegion17get_start_addressEv
-00104258 W _ZN14PhysicalRegion15get_end_addressEv
-00104273 T _ZN13MemoryManager4pdptEv
-0010427d T _ZN13MemoryManager29create_page_directory_at_addrE15PhysicalAddress
-00104294 T _ZN13MemoryManager18move_pdpt_into_cr3Ev
-001042d1 T _ZN13MemoryManager37create_virtual_memory_data_structuresEv
-001043a3 T _ZN13MemoryManager34turn_on_physical_address_extensionEv
-001043d5 T _ZN13MemoryManager14turn_on_pagingEv
-001043f0 T _ZN13MemoryManager4initEv
-00104428 W _ZN25PageDirectoryPointerTable5resetEv
-0010445a W _ZN25PageDirectoryPointerTable11set_pd_addrEjy
-001044c4 W _ZN25PageDirectoryPointerTable14set_pd_presentEj
-001045bf T _Z6mallocj
-001045c9 T _Z6memsetPvij
-00104603 T _Z6memcpyPvPKvj
-00104644 T _Z6memcmpPKvS0_j
-001046c0 T _Z7memmovePvPKvj
-00107000 D __init_array_start
-00107008 D __init_array_end
-00108000 b virtual_memory_data_structures
-00115000 B stack
-0011d000 b _ZN3GDTL6s_gdtrE
-0011d008 b _ZN3GDTL17s_gdt_descriptorsE
-0011d020 b _ZN3IDTL6s_idtrE
-0011d040 b _ZN3IDTL17s_idt_descriptorsE
-0011d840 b _ZN3IDTL5valueE
-0011d844 B multiboot_magic
-0011d848 B multiboot_info_ptr
-0011d84c b _ZL4xpos
-0011d850 b _ZL4ypos
-0011d854 b _ZL5video
-0011d858 b _ZL27start_new_line_on_next_char
-0011d859 B _ZN5Mouse24mouse_current_byte_indexE
-0011d85a B _ZN5Mouse12mouse_packetE
-0011d860 B _ZN7KMALLOC11kmalloc_mapE
-0013d880 B _ZN14FrameAllocator16physical_regionsE
-0013d8a0 B virtual_memory_data_structures_ptr
-0013e000 B kernel_mem_end
+00101b85 T _exceptionF_intel_reserved_entry
+00101b8b T _exceptionF_intel_reserved
+00101bb6 T _exception10_x87_fpu_floating_point_error_entry
+00101bbc T _exception10_x87_fpu_floating_point_error
+00101be7 T _exception11_alignment_check_entry
+00101bed T _exception11_alignment_check
+00101c18 T _exception12_machine_check_entry
+00101c1e T _exception12_machine_check
+00101c49 T _exception13_simd_floating_point_exception_entry
+00101c4f T _exception13_simd_floating_point_exception
+00101c7a T _exception14_virtualization_exception_entry
+00101c80 T _exception14_virtualization_exception
+00101cab T _exception15_control_protection_exception_entry
+00101cb1 T _exception15_control_protection_exception
+00101cdc T _exception20_timer_tick_entry
+00101ce2 T _exception20_timer_tick
+00101d54 T _exception21_keyboard_entry
+00101d5a T _exception21_keyboard
+00101d75 T _exception32_mouse_entry
+00101d7b T _exception32_mouse
+00101d96 T _exception27_spurious_entry
+00101d9c T _exception27_spurious
+00101dc7 t _ZN3IDTL18install_descriptorEjj
+00101e10 t _ZN3IDTL18install_interruptsEv
+00102007 t _ZN3IDTL8load_idtEv
+00102015 T _ZN3IDT4initEv
+00102052 T _Z17debug_out_putchari
+00102067 T _Z9debug_outPKcz
+0010220a t _ZL19make_buffer_newlinev
+00102281 t _ZL14start_new_linev
+001022ba t _ZL7putchari
+0010235b t _ZL4itoaPcii
+0010243f T printf
+001025d6 t _ZL3clsv
+00102621 t _ZL29assert_multiboot_magic_numberv
+00102651 t _ZL20print_multiboot_infov
+00102956 t _ZL16hide_text_cursorv
+00102983 T cmain
+001029f0 W _ZN3CPU18set_interrupt_flagEv
+001029f7 W _ZN3CPU9idle_loopEv
+001029fd W _ZN2IO4outbEth
+00102a0c T _ZN3PIC4initEv
+00102a44 T _ZN3PIC16remap_interruptsEii
+00102b37 T _ZN3PIC21send_end_of_interruptEh
+00102b67 T _ZN3PIC18set_interrupt_maskEh
+00102bc7 T _ZN3PIC20clear_interrupt_maskEh
+00102c29 t _ZN3PICL13__get_irq_regEi
+00102c8a T _ZN3PIC7get_irrEv
+00102c9f T _ZN3PIC7get_isrEv
+00102cb4 W _ZN2IO3inbEt
+00102cca W _ZN2IO7io_waitEv
+00102ce5 T _ZN3PIT4initEv
+00102d5e T _ZN8Keyboard16handle_interruptEv
+00102df4 T _ZN8Keyboard4initEv
+00102e2a T _ZN5Mouse13wait_to_writeEv
+00102e55 T _ZN5Mouse5writeEth
+00102e78 T _ZN5Mouse12wait_to_readEv
+00102e9e T _ZN5Mouse4readEv
+00102eb8 T _ZN5Mouse3ackEv
+00102ef4 T _ZN5Mouse19enable_ps2_aux_portEv
+00102f0f T _ZN5Mouse23assert_mouse_first_byteEv
+00102f66 T _ZN5Mouse18reset_mouse_packetEv
+00102f88 T _ZN5Mouse19handle_mouse_packetEv
+00102fec T _ZN5Mouse16handle_interruptEv
+001030f2 T _ZN5Mouse15check_for_mouseEv
+00103187 T _ZN5Mouse20update_compaq_statusEv
+001031cc T _ZN5Mouse16initialize_mouseEv
+00103287 T _ZN5Mouse10init_stateEv
+001032a9 T _ZN5Mouse4initEv
+001032f7 T _ZN7KMALLOC4initEv
+00103372 T _ZN7KMALLOC7kmallocEj
+0010359f T _ZN7KMALLOC5kfreeEPv
+0010365a T _Znwm
+00103696 T _Znam
+001036d2 T _ZdlPv
+0010370f T _ZdaPv
+0010374c T _ZdlPvm
+00103789 T _ZdaPvm
+001037c6 t _Z41__static_initialization_and_destruction_0v
+001037df t _GLOBAL__sub_I__ZN7KMALLOC11kmalloc_mapE
+001037ec W _ZN6BitmapILj131072EEC1Ev
+001037ec W _ZN6BitmapILj131072EEC2Ev
+00103804 W _ZN6BitmapILj131072EE5resetEv
+00103830 W _ZNK6BitmapILj131072EE10size_charsEv
+0010383a W _ZNK6BitmapILj131072EE6bit_atEj
+00103880 W _ZN6BitmapILj131072EE10set_bit_atEj
+001038d6 W _ZN6BitmapILj131072EE12clear_bit_atEj
+0010392e W _ZNK6BitmapILj131072EE26assert_byte_index_in_rangeEj
+0010399f T __cxa_atexit
+001039ca T _Z24kernel_mem_start_addressv
+001039d4 T _Z22kernel_mem_end_addressv
+001039de T _ZN14FrameAllocator16print_memory_mapEv
+00103d7c T _ZN14FrameAllocator43align_memory_map_regions_to_page_boundariesEv
+00103ff8 T _ZN14FrameAllocator13assert_regionER14PhysicalRegion
+001042fd T _ZN14FrameAllocator56assert_currently_hard_coded_regions_reside_in_memory_mapEv
+00104326 T _ZN14FrameAllocator4initEv
+001043bc t _Z41__static_initialization_and_destruction_0v
+00104405 t _GLOBAL__sub_I_kernel_mem_start
+00104412 W _ZN15PhysicalAddressC1Ey
+00104412 W _ZN15PhysicalAddressC2Ey
+00104436 W _ZNK15PhysicalAddress3getEv
+0010449a W _ZN15PhysicalAddress3setEy
+001044be W _ZN14PhysicalRegionC1Ev
+001044be W _ZN14PhysicalRegionC2Ev
+0010452c W _ZN14PhysicalRegion4initEyyPKc
+0010459a W _ZNK14PhysicalRegion17get_start_addressEv
+001045b4 W _ZNK14PhysicalRegion15get_end_addressEv
+001045d0 W _ZNK14PhysicalRegion8get_nameEv
+001045dc W _ZNK14PhysicalRegion21assert_page_alignmentEv
+00104790 W _ZN14PhysicalRegion8set_nameEPKc
+001047c6 W _ZN6BitmapILj98304EEC1Ev
+001047c6 W _ZN6BitmapILj98304EEC2Ev
+001047de W _ZN6BitmapILj32768EEC1Ev
+001047de W _ZN6BitmapILj32768EEC2Ev
+001047f6 W _ZN6BitmapILj98304EE5resetEv
+00104822 W _ZN6BitmapILj32768EE5resetEv
+0010484d T _ZN13MemoryManager4pdptEv
+00104857 T _ZN13MemoryManager18move_pdpt_into_cr3Ev
+001048ba T _ZN13MemoryManager59construct_page_directory_pointer_table_and_page_directoriesEv
+00104925 T _ZN13MemoryManager51construct_page_tables_required_for_identity_mappingEv
+00104b01 T _ZN13MemoryManager37create_virtual_memory_data_structuresEv
+00104b14 T _ZN13MemoryManager34turn_on_physical_address_extensionEv
+00104b66 T _ZN13MemoryManager14turn_on_pagingEv
+00104bc4 T _ZN13MemoryManager9flush_tlbE14VirtualAddress
+00104bdf T _ZN13MemoryManager4initEv
+00104c1c W _ZN14PageTableEntry5resetEv
+00104c32 W _ZN14PageTableEntry22set_physical_page_baseEj
+00104c64 W _ZN14PageTableEntry11set_presentEb
+00104c82 W _ZN14PageTableEntry12set_writableEb
+00104ca0 W _ZN14PageTableEntry16set_user_allowedEb
+00104cbe W _ZN14PageTableEntry7set_bitEyb
+00104d14 W _ZN9PageTable5resetEv
+00104d50 W _ZN18PageDirectoryEntry5resetEv
+00104d66 W _ZN18PageDirectoryEntry19set_page_table_baseEj
+00104d98 W _ZN18PageDirectoryEntry11set_presentEb
+00104db6 W _ZN18PageDirectoryEntry12set_writableEb
+00104dd4 W _ZN18PageDirectoryEntry16set_user_allowedEb
+00104df2 W _ZN18PageDirectoryEntry7set_bitEyb
+00104e48 W _ZN13PageDirectory5resetEv
+00104e84 W _ZN13PageDirectory9get_entryEj
+00104ef0 W _ZN25PageDirectoryPointerTable5resetEv
+00104f10 W _ZN25PageDirectoryPointerTable4initEj
+00105102 W _ZNK25PageDirectoryPointerTable6get_pdEj
+001051c8 W _ZN25PageDirectoryPointerTable11set_pd_addrEjy
+00105232 W _ZN25PageDirectoryPointerTable14set_pd_presentEj
+0010532e W _ZN25PageDirectoryPointerTable18set_pd_not_presentEj
+0010542a W _ZN25PageDirectoryPointerTable29create_page_directory_at_addrE15PhysicalAddress
+00105442 W _ZNK14VirtualAddress3getEv
+0010549d T _Z6mallocj
+001054a7 T _Z6memsetPvij
+001054e1 T _Z6memcpyPvPKvj
+00105522 T _Z6memcmpPKvS0_j
+0010559e T _Z7memmovePvPKvj
+00108000 D __init_array_start
+00108008 D __init_array_end
+00109000 b virtual_memory_data_structures
+00116000 B stack
+0011e000 b _ZN3GDTL6s_gdtrE
+0011e008 b _ZN3GDTL17s_gdt_descriptorsE
+0011e020 b _ZN3IDTL6s_idtrE
+0011e040 b _ZN3IDTL17s_idt_descriptorsE
+0011e840 b _ZN3IDTL5valueE
+0011e844 B multiboot_magic
+0011e848 B multiboot_info_ptr
+0011e84c b _ZL4xpos
+0011e850 b _ZL4ypos
+0011e854 b _ZL5video
+0011e858 b _ZL27start_new_line_on_next_char
+0011e859 B _ZN5Mouse24mouse_current_byte_indexE
+0011e85a B _ZN5Mouse12mouse_packetE
+0011e860 B _ZN7KMALLOC11kmalloc_mapE
+0013e860 B __dso_handle
+0013e8a0 B _ZN14FrameAllocator25userspace_physical_regionE
+0013e8e0 B _ZN14FrameAllocator32userspace_physical_region_bitmapE
+001568e0 B _ZN14FrameAllocator27kernelspace_physical_regionE
+00156920 B _ZN14FrameAllocator34kernelspace_physical_region_bitmapE
+0015e920 B virtual_memory_data_structures_ptr
+0015f000 B kernel_mem_end
 ```

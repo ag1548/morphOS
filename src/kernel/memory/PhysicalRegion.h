@@ -3,6 +3,7 @@
 #include <AG/DynamicBitmap.h>
 #include <arch/i386/CPU.h>
 #include <common.h>
+#include <memory/common.h>
 #include <memory/FrameAllocator.h>
 #include <memory/PhysicalAddress.h>
 

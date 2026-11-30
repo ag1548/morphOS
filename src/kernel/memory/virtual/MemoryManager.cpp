@@ -2,13 +2,13 @@
 
 #include <arch/i386/ControlRegisters.h>
 #include <common.h>
+#include <memory/common.h>
 #include <memory/FrameAllocator.h>
 #include <memory/PhysicalAddress.h>
+#include <memory/virtual/common.h>
 #include <memory/virtual/PageDirectoryPointerTable.h>
+#include <memory/virtual/VirtualAddress.h>
 #include <string.h>
-
-#define NUM_TOTAL_PAGE_DIRECTORIES 4
-#define NUM_INITIAL_PAGE_TABLES    8
 
 namespace MemoryManager {
 
@@ -17,10 +17,6 @@ PageDirectoryPointerTable *virtual_memory_data_structures_ptr;
 }
 PageDirectoryPointerTable &pdpt() {
     return *virtual_memory_data_structures_ptr;
-}
-
-PageDirectory &create_page_directory_at_addr(PhysicalAddress addr) {
-    return *reinterpret_cast<PageDirectory *>(addr.get());
 }
 
 void move_pdpt_into_cr3() {
@@ -35,69 +31,74 @@ void move_pdpt_into_cr3() {
     kprintf("DONE!\n", vmds);
 }
 
-/*
-
-The Page Directory Pointer Table lives hardcoded at address `virtual_memory_data_structures` defined in `boot.S`.
-
-Page Directory 1 lives hardcoded at address `virtual_memory_data_structures` + PAGE_SIZE * 1
-Page Directory 2 lives hardcoded at address `virtual_memory_data_structures` + PAGE_SIZE * 2
-Page Directory 3 lives hardcoded at address `virtual_memory_data_structures` + PAGE_SIZE * 3
-Page Directory 4 lives hardcoded at address `virtual_memory_data_structures` + PAGE_SIZE * 4
-
-Having all 4 page directories just avoids having to make them later...
-
-*/
 void construct_page_directory_pointer_table_and_page_directories() {
 
     const unsigned int vmds = reinterpret_cast<unsigned int>(virtual_memory_data_structures_ptr);
     INFO("Creating VM Data Structures at addr: %x ...", vmds);
 
-    // Page Directory Pointer Table
-    pdpt().reset();
+    // Page Directory Pointer Table (Page Directories are init'ed inside...)
+    pdpt().init(vmds);
 
-    unsigned long long pd_addr = 0;
-
-    // Page Directory 1
-    PageDirectory &pd0 = create_page_directory_at_addr(PhysicalAddress(vmds + PAGE_SIZE * 1));
-    pd_addr            = reinterpret_cast<unsigned int>(&pd0);
-    pdpt().set_pd_addr(0, pd_addr);
-    pdpt().set_pd_present(0);
-
-    // Page Directory 2
-    PageDirectory &pd1 = create_page_directory_at_addr(PhysicalAddress(vmds + PAGE_SIZE * 2));
-    pd_addr            = reinterpret_cast<unsigned int>(&pd1);
-    pdpt().set_pd_addr(1, pd_addr);
-    pdpt().set_pd_not_present(1);
-
-    // Page Directory 3
-    PageDirectory &pd2 = create_page_directory_at_addr(PhysicalAddress(vmds + PAGE_SIZE * 3));
-    pd_addr            = reinterpret_cast<unsigned int>(&pd2);
-    pdpt().set_pd_addr(2, pd_addr);
-    pdpt().set_pd_not_present(2);
-
-    // Page Directory 4
-    PageDirectory &pd3 = create_page_directory_at_addr(PhysicalAddress(vmds + PAGE_SIZE * 4));
-    pd_addr            = reinterpret_cast<unsigned int>(&pd3);
-    pdpt().set_pd_addr(3, pd_addr);
-    pdpt().set_pd_not_present(3);
-
-    kprintf("DONE!\n");
+    INFO("DONE!\n");
 }
 
-// PageTable& get_low_page_table(unsigned int i) {
-//     // TODO
-// }
-
 void construct_page_tables_required_for_identity_mapping() {
+
+    static_assert(NUM_INITIAL_PAGE_TABLES == 8);
 
     const unsigned int vmds = reinterpret_cast<unsigned int>(virtual_memory_data_structures_ptr);
     PhysicalAddress    first_page_table_base_address(vmds + PAGE_SIZE + (PAGE_SIZE * NUM_TOTAL_PAGE_DIRECTORIES));
 
+    // Point initial Page Directory Entries to first few page tables
+    PageDirectory &pd = pdpt().get_pd(0);
+    for (unsigned int current_entry = 0; current_entry < NUM_INITIAL_PAGE_TABLES; current_entry++) {
+        PageDirectoryEntry &pde = pd.get_entry(current_entry);
+        pde.set_page_table_base(first_page_table_base_address.get() + (current_entry * PAGE_SIZE));
+        pde.set_present(true);
+        pde.set_user_allowed(false);
+        pde.set_writable(true);
+    }
+
+    // Reset the page tables
     for (unsigned int i = 0; i < NUM_INITIAL_PAGE_TABLES; i++) {
-        PhysicalAddress starting_address(first_page_table_base_address.get() + (i * PAGE_SIZE));
-        memset(reinterpret_cast<void *>(starting_address.get()), 0, PAGE_SIZE);
+        PageTable &pt = *reinterpret_cast<PageTable *>(first_page_table_base_address.get() + (i * PAGE_SIZE));
+        pt.reset();
+    }
+
+    // Make dereferencing NULL crash
+    PageTableEntry &null_pte = *reinterpret_cast<PageTableEntry *>(first_page_table_base_address.get());
+    null_pte.set_physical_page_base(0);
+    null_pte.set_present(false);
+    null_pte.set_user_allowed(false);
+    null_pte.set_writable(false);
+
+    // Identity map the first 16 MB
+    constexpr unsigned int total_page_table_entries = NUM_ENTRIES_PER_PAGE_TABLE * NUM_INITIAL_PAGE_TABLES;
+    for (unsigned int current_entry = 1, offset = PAGE_SIZE;
+         current_entry < total_page_table_entries;
+         current_entry++, offset += PAGE_SIZE) {
+
+        PageTableEntry &pte = *reinterpret_cast<PageTableEntry *>(first_page_table_base_address.get() + (current_entry * sizeof(PageTableEntry)));
+        pte.set_physical_page_base(offset);
+        pte.set_present(true);
+        pte.set_user_allowed(false);
+        pte.set_writable(true);
     }
 }
+
+// TODO
+// void disable_execution_for_first_megabyte() {
+//     // Disable execution from 0MB through 1MB (BIOS data, legacy things, ...)
+//     for (size_t i = 0; i < (1 * MB); ++i)
+//         ensure_pte(kernel_page_directory(), VirtualAddress(i)).set_execute_disabled(true);
+// }
+
+// TODO
+// void disable_execution_for_non_kernel_image_memory() {
+//     // Disable execution from 8MB through 16MB (kmalloc, ...)
+//     for (size_t i = 1; i < 4; ++i)
+//         kernel_page_directory().table().directory(0)[i].set_execute_disabled(true);
+// }
 
 void create_virtual_memory_data_structures() {
     construct_page_directory_pointer_table_and_page_directories();
@@ -134,7 +135,7 @@ _Must_ be loaded before this point... See Intel manual Vol 3, Section 11.8
 */
 // clang-format off
 void turn_on_paging() {
-    INFO("Turning on PAE...");
+    INFO("Turning on paging...");
     // See Intel manual Vol 3, 11.9.1 - which requires a far jump immediately after the `mov into cr0`
     asm volatile("mov %%cr0,                 %%eax\n\t"
                  "or $" STRINGIFY(PG_BIT) ", %%eax\n\t" // Paging Enable
@@ -150,28 +151,19 @@ void turn_on_paging() {
 }
 // clang-format on
 
+void flush_tlb(VirtualAddress vaddr) {
+    asm volatile("invlpg %0"
+                 :
+                 : "m"(*(char *)vaddr.get())
+                 : "memory");
+}
+
 void init() {
 
     create_virtual_memory_data_structures();
 
-    turn_on_physical_address_extension();
     move_pdpt_into_cr3();
-
-    // // Make null dereferences crash.
-    // map_protected(VirtualAddress(0), PAGE_SIZE);
-
-    // // The bottom 8 MB (except for the null page) are identity mapped & supervisor only.
-    // // Every process shares these mappings.
-    // create_identity_mapping(kernel_page_directory(), VirtualAddress(PAGE_SIZE), (8 * MB) - PAGE_SIZE);
-
-    // // Disable execution from 0MB through 1MB (BIOS data, legacy things, ...)
-    // for (size_t i = 0; i < (1 * MB); ++i)
-    //     ensure_pte(kernel_page_directory(), VirtualAddress(i)).set_execute_disabled(true);
-
-    // // Disable execution from 2MB through 8MB (kmalloc, kmalloc_eternal, slabs, page tables, ...)
-    // for (size_t i = 1; i < 4; ++i)
-    //     kernel_page_directory().table().directory(0)[i].set_execute_disabled(true);
-
+    turn_on_physical_address_extension();
     turn_on_paging();
 
     // Get a page fault to trigger
