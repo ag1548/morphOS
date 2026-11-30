@@ -72,8 +72,13 @@ You need a way to feed programs to your OS.
 
 Before you can interact with a GUI, you need input devices.
 
-- **PS/2 Controller & Keyboard Driver**: Initialize the PS/2 controller (IRQ1) to receive scancodes and translate them into key press/release events.
-- **PS/2 Mouse Driver**: Initialize the auxiliary PS/2 port (IRQ12) to parse 3-byte movement and click packets, giving you raw screen coordinates (x, y) and button states.
+- 🚸 **PS/2 Controller & Keyboard Driver**: Initialize the PS/2 controller (IRQ1) to receive scancodes and translate them into key press/release events.
+
+    - Already started, but needs additional work
+
+- 🚸 **PS/2 Mouse Driver**: Initialize the auxiliary PS/2 port (IRQ12) to parse 3-byte movement and click packets, giving you raw screen coordinates (x, y) and button states.
+
+    - Already started, but needs additional work
 
 ### Phase 7: The Graphics Mode & WindowServer
 
