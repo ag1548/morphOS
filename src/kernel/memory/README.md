@@ -27,17 +27,17 @@ mmap_addr = 0x9000, mmap_length = 0xa8
 
 | Range Start | Range End | Designation |
 | :--- | :--- | :--- |
-|  0      | ~700 KB | Reserved by QEMU          |
-|  1 MB   |    8 MB | Kernel image              |
-|  8 MB   |   16 MB | kernel malloc             |
-| 16 MB   |    4 GB | Userspace physical pages  |
-|  4 GB   |    5 GB | Supervisor physical pages |
+|  0      | ~700 KB | Reserved by QEMU                 |
+|  1 MB   |    8 MB | Kernel image                     |
+|  8 MB   |   16 MB | kernel malloc                    |
+| 16 MB   |    4 GB | Userspace physical memory pages  |
+|  4 GB   |    5 GB | Supervisor physical memory pages |
 
 ### Virtual Memory Map
 
 | Range Start | Range End | Designation |
 | :--- | :--- | :--- |
-|  0    |  4 KB | Null page (so nullptr dereferences crash!)       |
-|  4 KB | 16 MB | Identity mapped                                  |
-| 16 MB |  3 GB | Available to userspace                           |
-|  3 GB |  4 GB | Kernel-only virtual address space (>=0xc0000000) |
+|  0    |  4 KB | Null page (so nullptr dereferences crash!)  |
+|  4 KB | 16 MB | Identity mapped                             |
+| 16 MB |  3 GB | User virtual address space                  |
+|  3 GB |  4 GB | Kernel virtual address space (>=0xc0000000) |
