@@ -37,15 +37,15 @@ Bitmap<KERNELSPACE_PHYSICAL_REGION_CHARS_NEEDED> kernelspace_physical_region_bit
 
 void print_memory_map() {
 
-    kprintf("Kernel mem start: 0x%08x\n", kernel_mem_start_address());
-    kprintf("Kernel mem end  : 0x%08x\n", kernel_mem_end_address());
-    kprintf("length          : 0x%08x\n", kernel_mem_end_address() - kernel_mem_start_address());
-    kprintf("length          : %d\n", kernel_mem_end_address() - kernel_mem_start_address());
+    INFO("Kernel mem start: 0x%08x\n", kernel_mem_start_address());
+    INFO("Kernel mem end  : 0x%08x\n", kernel_mem_end_address());
+    INFO("length          : 0x%08x\n", kernel_mem_end_address() - kernel_mem_start_address());
+    INFO("length          : %d\n", kernel_mem_end_address() - kernel_mem_start_address());
 
     multiboot_info_t      *&mbi = multiboot_info_ptr;
     multiboot_memory_map_t *mmap;
 
-    kprintf("mmap_addr = 0x%x, ", (unsigned)mbi->mmap_addr);
+    INFO("mmap_addr = 0x%x, ", (unsigned)mbi->mmap_addr);
     kprintf("mmap_length = 0x%x", (unsigned)mbi->mmap_length);
     kprintf("\n");
 
@@ -55,26 +55,26 @@ void print_memory_map() {
 
         switch ((unsigned)mmap->type) {
             case MULTIBOOT_MEMORY_RESERVED:
-                kprintf(" ------------------------------- RESERVED -----------------------------\n");
+                INFO(" ------------------------------- RESERVED -----------------------------\n");
                 continue;
                 break;
             case MULTIBOOT_MEMORY_ACPI_RECLAIMABLE:
-                kprintf(" -------------------------- ACPI RECLAIMABLE --------------------------\n");
+                INFO(" -------------------------- ACPI RECLAIMABLE --------------------------\n");
                 continue;
                 break;
             case MULTIBOOT_MEMORY_NVS:
-                kprintf(" --------------------------------- NVS --------------------------------\n");
+                INFO(" --------------------------------- NVS --------------------------------\n");
                 continue;
                 break;
             case MULTIBOOT_MEMORY_BADRAM:
-                kprintf(" ------------------------------ BAD RAM -------------------------------\n");
+                INFO(" ------------------------------ BAD RAM -------------------------------\n");
                 continue;
                 break;
             default:
                 break;
         }
 
-        kprintf(" size = 0x%x,", (unsigned)mmap->size);
+        INFO(" size = 0x%x,", (unsigned)mmap->size);
         kprintf(" base_addr = 0x%x%08x,", (unsigned)(mmap->addr >> 32), (unsigned)(mmap->addr & 0xffffffff));
         kprintf(" length = 0x%x%08x,", (unsigned)(mmap->len >> 32), (unsigned)(mmap->len & 0xffffffff));
         kprintf(" type = 0x%x", (unsigned)mmap->type);
@@ -84,7 +84,7 @@ void print_memory_map() {
 
 void align_memory_map_regions_to_page_boundaries() {
 
-    kprintf("Aligning memory map regions to page boundaries...\n");
+    INFO("Aligning memory map regions to page boundaries...\n");
 
     multiboot_info_t      *&mbi = multiboot_info_ptr;
     multiboot_memory_map_t *mmap;
@@ -106,22 +106,22 @@ void align_memory_map_regions_to_page_boundaries() {
 
         // Align memory map page start
         if ((unsigned int)mmap->addr % PAGE_SIZE != 0) {
-            kprintf("    PAGE_START: mmap->addr start not aligned to page size. Realigning...\n");
+            INFO("    PAGE_START: mmap->addr start not aligned to page size. Realigning...\n");
             kprintf("        - %x -> ", (unsigned int)mmap->addr);
             unsigned int extra_bytes  = PAGE_SIZE - (unsigned int)mmap->addr % PAGE_SIZE;
             mmap->addr               += extra_bytes;
             mmap->len                -= extra_bytes;
-            kprintf("%x\n", (unsigned int)mmap->addr);
-            kprintf("    DONE!\n");
+            INFO("%x\n", (unsigned int)mmap->addr);
+            INFO("    DONE!\n");
         }
 
         // Align memory map page end
         if (mmap->len % PAGE_SIZE != 0) {
-            kprintf("    PAGE_END: mmap->len not aligned to page size. Realigning...\n");
-            kprintf("        - %x -> ", (unsigned int)mmap->len);
+            INFO("    PAGE_END: mmap->len not aligned to page size. Realigning...\n");
+            INFO("        - %x -> ", (unsigned int)mmap->len);
             mmap->len -= mmap->len % PAGE_SIZE;
             kprintf("%x\n", (unsigned int)mmap->len);
-            kprintf("    DONE!\n");
+            INFO("    DONE!\n");
         }
     }
 

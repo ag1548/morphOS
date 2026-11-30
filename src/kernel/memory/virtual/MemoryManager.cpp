@@ -34,7 +34,7 @@ void move_pdpt_into_cr3() {
 void construct_page_directory_pointer_table_and_page_directories() {
 
     const unsigned int vmds = reinterpret_cast<unsigned int>(virtual_memory_data_structures_ptr);
-    INFO("Creating VM Data Structures at addr: %x ...", vmds);
+    INFO("Creating VM Data Structures at addr: %x ...\n", vmds);
 
     // Page Directory Pointer Table (Page Directories are init'ed inside...)
     pdpt().init(vmds);

@@ -334,12 +334,11 @@ static void print_multiboot_info() {
     multiboot_info_t *&mbi = multiboot_info_ptr;
 
     if (!CHECK_FLAG(mbi->flags, 9)) {
-        kprintf("No FLAGS!\n");
-        CPU::hang();
+        CRASH("No FLAGS!\n");
     }
 
-    kprintf("boot_loader_name = \"%s\"\n", mbi->boot_loader_name);
-    kprintf("flags = 0x%x\n", (unsigned)mbi->flags);
+    INFO("boot_loader_name = \"%s\"\n", mbi->boot_loader_name);
+    INFO("flags = 0x%x\n", (unsigned)mbi->flags);
 
     /*
     flags = 0x24f
@@ -353,17 +352,17 @@ static void print_multiboot_info() {
     */
 
     if (CHECK_FLAG(mbi->flags, 0)) {
-        kprintf("mem_lower = %uKB, mem_upper = %uKB\n", (unsigned)mbi->mem_lower, (unsigned)mbi->mem_upper);
+        INFO("mem_lower = %uKB, mem_upper = %uKB\n", (unsigned)mbi->mem_lower, (unsigned)mbi->mem_upper);
     }
 
     /* Is boot_device valid? */
     if (CHECK_FLAG(mbi->flags, 1)) {
-        kprintf("boot_device = 0x%x\n", (unsigned)mbi->boot_device);
+        INFO("boot_device = 0x%x\n", (unsigned)mbi->boot_device);
     }
 
     /* Is the command line passed? */
     if (CHECK_FLAG(mbi->flags, 2)) {
-        kprintf("cmdline = %s\n", (char *)mbi->cmdline);
+        INFO("cmdline = %s\n", (char *)mbi->cmdline);
     }
 
     /* Are mods_* valid? */
@@ -372,15 +371,15 @@ static void print_multiboot_info() {
         multiboot_module_t *mod;
         int                 i;
 
-        kprintf("mods_count = %d, mods_addr = 0x%x\n", (int)mbi->mods_count, (int)mbi->mods_addr);
+        INFO("mods_count = %d, mods_addr = 0x%x\n", (int)mbi->mods_count, (int)mbi->mods_addr);
         for (i = 0, mod = (multiboot_module_t *)mbi->mods_addr; i < (int)mbi->mods_count; i++, mod++) {
-            kprintf(" mod_start = 0x%x, mod_end = 0x%x, cmdline = %s\n", (unsigned)mod->mod_start, (unsigned)mod->mod_end, (char *)mod->cmdline);
+            INFO(" mod_start = 0x%x, mod_end = 0x%x, cmdline = %s\n", (unsigned)mod->mod_start, (unsigned)mod->mod_end, (char *)mod->cmdline);
         }
     }
 
     /* Bits 4 and 5 are mutually exclusive! */
     if (CHECK_FLAG(mbi->flags, 4) && CHECK_FLAG(mbi->flags, 5)) {
-        kprintf("Both bits 4 and 5 are set.\n");
+        INFO("Both bits 4 and 5 are set.\n");
         return;
     }
 
@@ -388,16 +387,16 @@ static void print_multiboot_info() {
     if (CHECK_FLAG(mbi->flags, 5)) {
         multiboot_elf_section_header_table_t *multiboot_elf_sec = &(mbi->u.elf_sec);
 
-        kprintf("multiboot_elf_sec: "
-                "num = %u, "
-                "size = 0x%x, "
-                "addr = 0x%x, "
-                "shndx = 0x%x"
-                "\n",
-                (unsigned)multiboot_elf_sec->num,
-                (unsigned)multiboot_elf_sec->size,
-                (unsigned)multiboot_elf_sec->addr,
-                (unsigned)multiboot_elf_sec->shndx);
+        INFO("multiboot_elf_sec: "
+             "num = %u, "
+             "size = 0x%x, "
+             "addr = 0x%x, "
+             "shndx = 0x%x"
+             "\n",
+             (unsigned)multiboot_elf_sec->num,
+             (unsigned)multiboot_elf_sec->size,
+             (unsigned)multiboot_elf_sec->addr,
+             (unsigned)multiboot_elf_sec->shndx);
     }
 
     /* Are mmap_* valid? */

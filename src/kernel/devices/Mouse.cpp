@@ -48,8 +48,7 @@ unsigned char read() {
 void ack() {
     unsigned char data = read();
     if (data != PS2_ACK) {
-        kprintf("Mouse ACK missed!\n\n");
-        CPU::hang();
+        CRASH("Mouse ACK missed!\n\n");
     }
 }
 
@@ -60,8 +59,7 @@ void enable_ps2_aux_port() {
 void assert_mouse_first_byte() {
     const unsigned char bit_check = mouse_packet[0] & 0x08;
     if (!bit_check) {
-        kprintf("[[ ERRROR ]] Unexpected First Mouse Byte! %x\n", mouse_packet[0]);
-        CPU::hang();
+        CRASH("Unexpected First Mouse Byte! %x\n", mouse_packet[0]);
     }
 }
 
@@ -107,8 +105,7 @@ void handle_interrupt() {
                 handle_mouse_packet();
                 break;
             default:
-                kprintf("[[ ERRROR ]] Unexpected Mouse Byte Index! %x\n", mouse_current_byte_index);
-                CPU::hang();
+                CRASH("[[ ERRROR ]] Unexpected Mouse Byte Index! %x\n", mouse_current_byte_index);
                 break;
         }
     }
@@ -121,7 +118,7 @@ bool check_for_mouse() {
 
     unsigned char maybe_ack = read();
     if (maybe_ack == PS2_ACK) {
-        kprintf("Mouse detected!\n");
+        INFO("Mouse detected!\n");
 
         // Discard mouse data packet
         read();
@@ -131,7 +128,7 @@ bool check_for_mouse() {
         return true;
 
     } else {
-        kprintf("No Mouse detected!\n");
+        INFO("No Mouse detected!\n");
         return false;
     }
 }
@@ -168,7 +165,7 @@ void initialize_mouse() {
     write(PS2_DATA_PORT, MOUSE_CMD_GET_MOUSEID);
     ack();
     unsigned char id = read();
-    kprintf("Mouse ID: %x\n", id);
+    INFO("Mouse ID: %x\n", id);
 }
 
 void init_state() {

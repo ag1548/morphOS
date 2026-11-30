@@ -89,12 +89,12 @@ public:
     }
 
     void set_pd_addr(const unsigned int idx, const unsigned long long addr) {
-        INFO("    PDPT::set_pd_addr[%x]    = 0x%08x%08x\n", idx, (unsigned int)(addr >> 32), (unsigned int)(addr & 0xFFFFFFFF));
+        INFO("    PDPT::set_pd_addr[%x]        = 0x%08x%08x\n", idx, (unsigned int)(addr >> 32), (unsigned int)(addr & 0xFFFFFFFF));
         pd_ptrs[idx] = addr;
     }
 
     void set_pd_present(const unsigned int idx) {
-        INFO("    PDPT::set_pd_present[%x] = 0x%08x%08x -> ", idx, (unsigned int)(pd_ptrs[idx] >> 32), (unsigned int)(pd_ptrs[idx] & 0xFFFFFFFF));
+        INFO("    PDPT::set_pd_present[%x]     = 0x%08x%08x -> ", idx, (unsigned int)(pd_ptrs[idx] >> 32), (unsigned int)(pd_ptrs[idx] & 0xFFFFFFFF));
         pd_ptrs[idx] |= PAGE_PRESENT;
         kprintf("0x%08x%08x\n", (unsigned int)(pd_ptrs[idx] >> 32), (unsigned int)(pd_ptrs[idx] & 0xFFFFFFFF));
     }
