@@ -125,6 +125,8 @@ void turn_on_physical_address_extension() {
 
 /*
 
+NOTE: Interrupts are not enabled when init'ing, so it's fine? But be wary if you enable interrupts after enabling paging but before defining your Interrupt Descriptor Table!
+
 _Must_ be loaded before this point... See Intel manual Vol 3, Section 11.8
 
     - IDT
