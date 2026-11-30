@@ -435,14 +435,14 @@ extern "C" void cmain() {
 
     print_multiboot_info();
 
-    KMALLOC::init();
-    FrameAllocator::init();
-    MemoryManager::init();
-
     PIC::init();
     GDT::init();
     IDT::init();
     PIT::init();
+
+    KMALLOC::init();
+    FrameAllocator::init();
+    MemoryManager::init();
 
     Keyboard::init();
     Mouse::init();
