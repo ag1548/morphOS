@@ -7,6 +7,7 @@
 #include <memory/PhysicalAddress.h>
 #include <memory/virtual/common.h>
 #include <memory/virtual/PageDirectory.h>
+#include <sys/types.h>
 
 #define PAGE_PRESENT 1ull
 
@@ -69,7 +70,7 @@ public:
         set_pd_not_present(3);
     }
 
-    PageDirectory &operator[](size_t idx) {
+    PageDirectory &operator[](const size_t idx) {
         return get_pd(idx);
     }
 

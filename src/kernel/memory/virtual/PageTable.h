@@ -3,6 +3,7 @@
 #include <common.h>
 #include <memory/common.h>
 #include <memory/virtual/PageTableEntry.h>
+#include <sys/types.h>
 
 #define NUM_ENTRIES_PER_PAGE_TABLE 512
 
@@ -13,6 +14,10 @@ public:
         for (int i = 0; i < NUM_ENTRIES_PER_PAGE_TABLE; i++) {
             entries[i].reset();
         }
+    }
+
+    PageTableEntry &operator[](const size_t idx) {
+        return get_entry(idx);
     }
 
     PageTableEntry &get_entry(const unsigned int idx) {

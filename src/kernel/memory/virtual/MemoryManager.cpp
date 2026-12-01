@@ -19,18 +19,6 @@ PageDirectoryPointerTable &pdpt() {
     return *virtual_memory_data_structures_ptr;
 }
 
-void move_pdpt_into_cr3() {
-
-    const unsigned int vmds = reinterpret_cast<unsigned int>(virtual_memory_data_structures_ptr);
-
-    INFO("Assigning %x to cr3...", vmds);
-    asm volatile("mov %0, %%cr3"
-                 :
-                 : "r"(vmds)
-                 : "memory");
-    kprintf("DONE!\n", vmds);
-}
-
 void construct_page_directory_pointer_table_and_page_directories() {
 
     const unsigned int vmds = reinterpret_cast<unsigned int>(virtual_memory_data_structures_ptr);
@@ -42,45 +30,51 @@ void construct_page_directory_pointer_table_and_page_directories() {
     INFO("DONE!\n");
 }
 
-void construct_page_tables_required_for_identity_mapping() {
+void construct_page_tables_and_identity_map_initial_pages() {
 
     static_assert(NUM_INITIAL_PAGE_TABLES == 8);
 
     const unsigned int vmds = reinterpret_cast<unsigned int>(virtual_memory_data_structures_ptr);
-    PhysicalAddress    first_page_table_base_address(vmds + PAGE_SIZE + (PAGE_SIZE * NUM_TOTAL_PAGE_DIRECTORIES));
+    PhysicalAddress    first_page_table_base_addr(vmds + PAGE_SIZE + (PAGE_SIZE * NUM_TOTAL_PAGE_DIRECTORIES));
 
-    // Point Page Directory 0's initial Entries to initial page tables (for identity mapping bottom RAM)
-    PageDirectory &pd = pdpt()[0];
+    // Point Page Directory 0's initial Entries to initial page tables
+    PageDirectory &pd0 = pdpt()[0];
     for (unsigned int current_entry = 0; current_entry < NUM_INITIAL_PAGE_TABLES; current_entry++) {
-        PageDirectoryEntry &pde = pd.get_entry(current_entry);
-        const unsigned int address_of_page_table = first_page_table_base_address.get() + (current_entry * PAGE_SIZE);
-        pde.set_page_table_base(address_of_page_table);
+        PageDirectoryEntry &pde                        = pd0[current_entry];
+        const unsigned int  addr_of_current_page_table = first_page_table_base_addr.get() + (current_entry * PAGE_SIZE);
+        pde.set_page_table_base_addr(addr_of_current_page_table);
         pde.set_present(true);
         pde.set_user_allowed(false);
         pde.set_writable(true);
     }
 
-    // Reset the page tables
-    for (unsigned int i = 0; i < NUM_INITIAL_PAGE_TABLES; i++) {
-        PageTable &pt = *reinterpret_cast<PageTable *>(first_page_table_base_address.get() + (i * PAGE_SIZE));
+    // Reset those initial page tables
+    for (unsigned int current_entry = 0; current_entry < NUM_INITIAL_PAGE_TABLES; current_entry++) {
+        const PageDirectoryEntry &pde = pd0[current_entry];
+        PageTable                &pt  = pde.get_present_page_table();
         pt.reset();
     }
 
-    // Make dereferencing NULL crash
-    PageTableEntry &null_pte = *reinterpret_cast<PageTableEntry *>(first_page_table_base_address.get());
-    null_pte.set_physical_page_base(0);
-    null_pte.set_present(false);
-    null_pte.set_user_allowed(false);
-    null_pte.set_writable(false);
+    // Null out the first PageTableEntry of the first PageTable to make dereferencing NULL ptrs crash
+    {
+        const PageDirectoryEntry &pde          = pd0[0];
+        PageTable                &pt           = pde.get_present_page_table();
+        PageTableEntry           &the_null_pte = pt[0];
+        the_null_pte.set_physical_page_base_addr(0);
+        the_null_pte.set_present(false);
+        the_null_pte.set_user_allowed(false);
+        the_null_pte.set_writable(false);
+    }
 
-    // Identity map the first 16 MB
+    // Now, identity map the first 16 MB (skipping the null page table entry)
+    // Offset starts at byte 4096, and every virtual address is mapped to a physical address in RAM in increments of 4096 bytes (the page size)...
     constexpr unsigned int total_page_table_entries = NUM_ENTRIES_PER_PAGE_TABLE * NUM_INITIAL_PAGE_TABLES;
     for (unsigned int current_entry = 1, offset = PAGE_SIZE;
          current_entry < total_page_table_entries;
          current_entry++, offset += PAGE_SIZE) {
 
-        PageTableEntry &pte = *reinterpret_cast<PageTableEntry *>(first_page_table_base_address.get() + (current_entry * sizeof(PageTableEntry)));
-        pte.set_physical_page_base(offset);
+        PageTableEntry &pte = *reinterpret_cast<PageTableEntry *>(first_page_table_base_addr.get() + (current_entry * sizeof(PageTableEntry)));
+        pte.set_physical_page_base_addr(offset);
         pte.set_present(true);
         pte.set_user_allowed(false);
         pte.set_writable(true);
@@ -103,7 +97,19 @@ void construct_page_tables_required_for_identity_mapping() {
 
 void create_virtual_memory_data_structures() {
     construct_page_directory_pointer_table_and_page_directories();
-    construct_page_tables_required_for_identity_mapping();
+    construct_page_tables_and_identity_map_initial_pages();
+}
+
+void move_pdpt_into_cr3() {
+
+    const unsigned int vmds = reinterpret_cast<unsigned int>(virtual_memory_data_structures_ptr);
+
+    INFO("Assigning %x to cr3...", vmds);
+    asm volatile("mov %0, %%cr3"
+                 :
+                 : "r"(vmds)
+                 : "memory");
+    kprintf("DONE!\n", vmds);
 }
 
 /*
@@ -111,33 +117,36 @@ void create_virtual_memory_data_structures() {
 Since we have sections of RAM that are above the 0x1_00_00_00_00 boundary.
 
 */
-// clang-format off
 void turn_on_physical_address_extension() {
+
     INFO("Turning on PAE...");
+
+    // clang-format off
     asm volatile("mov %%cr4,                   %%eax\n\t"
                  "or  $" STRINGIFY(PAE_BIT) ", %%eax\n\t"
                  "mov %%eax,                   %%cr4\n\t"
                 :
                 :
                 : "eax", "cc", "memory");
+    // clang-format on
+
     kprintf("DONE!\n");
 }
-// clang-format on
 
 /*
 
-_Must_ be loaded before this point... See Intel manual Vol 3, Section 11.8
-
-    - IDT
-    - GDT
-    - At least one Page Directory and one Page Table
-    - <A few others...>
+After this function runs, every linear address will be translated via the CPU's paging system into a physical one!
+In order to access those physical addresses, the page directory/table entries "must be present" at the time of access.
+Otherwise, page fault.
+This is how virtual memory is "backed" by physical memory.
 
 */
-// clang-format off
 void turn_on_paging() {
+
     INFO("Turning on paging...");
+
     // See Intel manual Vol 3, 11.9.1 - which requires a far jump immediately after the `mov into cr0`
+    // clang-format off
     asm volatile("mov %%cr0,                 %%eax\n\t"
                  "or $" STRINGIFY(PG_BIT) ", %%eax\n\t" // Paging Enable
                  "or $" STRINGIFY(PE_BIT) ", %%eax\n\t" // Protection Enable
@@ -147,10 +156,10 @@ void turn_on_paging() {
                      :
                      :
                      : "eax", "memory");
+    // clang-format on
 
     kprintf("DONE!\n");
 }
-// clang-format on
 
 void flush_tlb(VirtualAddress vaddr) {
     asm volatile("invlpg %0"
