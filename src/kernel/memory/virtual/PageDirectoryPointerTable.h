@@ -69,6 +69,10 @@ public:
         set_pd_not_present(3);
     }
 
+    PageDirectory &operator[](size_t idx) {
+        return get_pd(idx);
+    }
+
     /*
 
     NOTE: The Page Directories are always present, they are hard-coded...

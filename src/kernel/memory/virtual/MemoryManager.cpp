@@ -50,7 +50,7 @@ void construct_page_tables_required_for_identity_mapping() {
     PhysicalAddress    first_page_table_base_address(vmds + PAGE_SIZE + (PAGE_SIZE * NUM_TOTAL_PAGE_DIRECTORIES));
 
     // Point initial Page Directory Entries to first few page tables
-    PageDirectory &pd = pdpt().get_pd(0);
+    PageDirectory &pd = pdpt()[0];
     for (unsigned int current_entry = 0; current_entry < NUM_INITIAL_PAGE_TABLES; current_entry++) {
         PageDirectoryEntry &pde = pd.get_entry(current_entry);
         pde.set_page_table_base(first_page_table_base_address.get() + (current_entry * PAGE_SIZE));
