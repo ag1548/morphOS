@@ -411,15 +411,6 @@ static void hide_text_cursor() {
     IO::outb(0x3D5, 0x20);
 }
 
-class SomeObject {
-
-public:
-    unsigned long long get_value() { return some_value; }
-
-private:
-    unsigned long long some_value = {0};
-};
-
 extern "C" void cmain() {
 
     cls();
