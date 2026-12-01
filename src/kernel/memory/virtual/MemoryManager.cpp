@@ -49,7 +49,7 @@ void construct_page_tables_required_for_identity_mapping() {
     const unsigned int vmds = reinterpret_cast<unsigned int>(virtual_memory_data_structures_ptr);
     PhysicalAddress    first_page_table_base_address(vmds + PAGE_SIZE + (PAGE_SIZE * NUM_TOTAL_PAGE_DIRECTORIES));
 
-    // Point initial Page Directory Entries to first few page tables
+    // Point Page Directory 0's initial Entries to initial page tables (for identity mapping bottom RAM)
     PageDirectory &pd = pdpt()[0];
     for (unsigned int current_entry = 0; current_entry < NUM_INITIAL_PAGE_TABLES; current_entry++) {
         PageDirectoryEntry &pde = pd.get_entry(current_entry);
