@@ -53,7 +53,8 @@ void construct_page_tables_required_for_identity_mapping() {
     PageDirectory &pd = pdpt()[0];
     for (unsigned int current_entry = 0; current_entry < NUM_INITIAL_PAGE_TABLES; current_entry++) {
         PageDirectoryEntry &pde = pd.get_entry(current_entry);
-        pde.set_page_table_base(first_page_table_base_address.get() + (current_entry * PAGE_SIZE));
+        const unsigned int address_of_page_table = first_page_table_base_address.get() + (current_entry * PAGE_SIZE);
+        pde.set_page_table_base(address_of_page_table);
         pde.set_present(true);
         pde.set_user_allowed(false);
         pde.set_writable(true);
