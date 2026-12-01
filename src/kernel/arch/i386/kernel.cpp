@@ -1,5 +1,6 @@
 #include <arch/i386/multiboot.h>
 
+#include <AG/Vector.h>
 #include <arch/i386/CPU.h>
 #include <arch/i386/GDT.h>
 #include <arch/i386/IDT.h>
@@ -411,6 +412,27 @@ static void hide_text_cursor() {
     IO::outb(0x3D5, 0x20);
 }
 
+void quicktest_vector() {
+
+    const unsigned int count = 5;
+
+    Vector<unsigned int> test_vec;
+    test_vec.resize(count);
+    for (unsigned int i = 0; i < count; i++) {
+        test_vec[i] = i;
+    }
+
+    INFO("Test Vec:\n");
+    for (unsigned int i = 0; i < count; i++) {
+        INFO("    [%d]: %d\n", i, test_vec.at(i));
+    }
+
+    // Should crash
+    // for (unsigned int i = 0; i < (count + 1); i++) {
+    //     test_vec.at(i) = i;
+    // }
+}
+
 extern "C" void cmain() {
 
     cls();
@@ -433,6 +455,8 @@ extern "C" void cmain() {
     KMALLOC::init();
     FrameAllocator::init();
     MemoryManager::init();
+
+    quicktest_vector();
 
     Keyboard::init();
     Mouse::init();

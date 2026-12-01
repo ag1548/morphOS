@@ -32,7 +32,7 @@ FIXME: Keep track of whether we have enough space in the first place instead of 
 */
 void *kmalloc(size_t n) {
 
-    INFO("Allocating %x bytes!\n", n);
+    INFO("Allocating 0x%x (%d) bytes!\n", n, n);
 
     AllocationHeader header;
     static_assert(sizeof(header) == sizeof(AllocationHeader));
@@ -121,13 +121,15 @@ void kfree(void *ptr) {
 
 } // namespace KMALLOC
 
-void *operator new(long unsigned int size) {
-    INFO("Allocating 'new' size 0x%d\n", size);
+static_assert(sizeof(unsigned long) == 4);
+
+void *operator new(unsigned long size) {
+    INFO("Allocating 'new' size '%d', '0x%x'\n", size);
     return kmalloc(size);
 }
 
-void *operator new[](long unsigned int size) {
-    INFO("Allocating 'new[]' size 0x%d\n", size);
+void *operator new[](unsigned long size) {
+    INFO("Allocating 'new[]' size '%d', '0x%x\n", size);
     return kmalloc(size);
 }
 
@@ -141,12 +143,12 @@ void operator delete[](void *ptr) {
     kfree(ptr);
 }
 
-void operator delete(void *ptr, long unsigned int) {
-    INFO("Deleting `delete` (with long unsigned int) at address 0x%08x\n", ptr);
+void operator delete(void *ptr, unsigned long) {
+    INFO("Deleting `delete` (with unsigned long) at address 0x%08x\n", ptr);
     kfree(ptr);
 }
 
-void operator delete[](void *ptr, long unsigned int) {
-    INFO("Deleting `delete[]` (with long unsigned int) at address 0x%08x\n", ptr);
+void operator delete[](void *ptr, unsigned long) {
+    INFO("Deleting `delete[]` (with unsigned long) at address 0x%08x\n", ptr);
     kfree(ptr);
 }

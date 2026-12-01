@@ -1,10 +1,15 @@
 #pragma once
 
+#include <common.h>
+#include <heap/kmalloc.h>
+
 /*
 
 See https://en.cppreference.com/cpp/container/vector
 
 NOTE: I'm going off of -std=c++17
+
+NOTE: WIP :^)
 
 */
 
@@ -14,27 +19,153 @@ template<typename T>
 class Vector {
 
 public:
-    Vector();
-    ~Vector();
+    Vector()
+        : m_data(nullptr)
+        , m_size(0)
+        , m_capacity(0) {}
 
-    Vector &operator=(const Vector &other);
+    Vector(const unsigned int count)
+        : m_data(nullptr)
+        , m_size(count)
+        , m_capacity(count) {
+        resize(count);
+    }
 
-    void assign(size_type count, const T &value);
+    ~Vector() {
+        if (m_data) {
+            kfree(m_data);
+            m_data = nullptr;
+        }
+    }
 
-    reference       at(size_type pos);
-    const_reference at(size_type pos) const;
+    /*
 
-    reference       operator[](size_type pos);
-    const_reference operator[](size_type pos) const;
+    Copy/Move Constructors/Assignments
 
-    reference       front();
-    const_reference front() const;
+    */
 
-    reference       back();
-    const_reference back() const;
+    // void assign(size_type count, const T &value);
 
-    T       *data();
-    const T *data() const;
+    T &at(const unsigned int pos) {
+        if (pos >= m_size) {
+            CRASH("Vector::at received `pos` out-of-bounds: [%x]\n", pos);
+        }
+        return m_data[pos];
+    }
+    const T &at(const unsigned int pos) const {
+        if (pos >= m_size) {
+            CRASH("Vector::at(const) received `pos` out-of-bounds: [%x]\n", pos);
+        }
+        return m_data[pos];
+    }
+
+    T &operator[](const unsigned int pos) {
+        return m_data[pos];
+    }
+    const T &operator[](const unsigned int pos) const {
+        return m_data[pos];
+    };
+
+    T &front() {
+        if (!m_size) {
+            CRASH("Vector::front received `pos` out-of-bounds\n");
+        }
+        return m_data[0];
+    }
+
+    const T &front() const {
+        if (!m_size) {
+            CRASH("Vector::front(const) received `pos` out-of-bounds\n");
+        }
+        return m_data[0];
+    }
+
+    T &back() {
+        if (!m_size) {
+            CRASH("Vector::back received `pos` out-of-bounds\n");
+        }
+        return m_data[m_size - 1];
+    }
+    const T &back() const {
+        if (!m_size) {
+            CRASH("Vector::back(const) received `pos` out-of-bounds\n");
+        }
+        return m_data[m_size - 1];
+    }
+
+    T *data() {
+        return m_data;
+    }
+
+    const T *data() const {
+        return m_data;
+    }
+
+    bool empty() const {
+        return !m_size;
+    }
+
+    unsigned int size() const {
+        return m_size;
+    }
+
+    // unsigned int max_size() const;
+
+    // void reserve(unsigned int new_cap);
+
+    unsigned int capacity() const {
+        return m_capacity;
+    }
+
+    // void clear();
+
+    // void push_back(const T &value);
+    // void push_back(T &&value);
+
+    // template<class... Args>
+    // T &emplace_back(Args &&...args);
+
+    // void pop_back();
+
+    void resize(unsigned int count) {
+
+        // Nothing to do if can already accommodate
+        if (count <= m_capacity) {
+            return;
+        }
+
+        INFO("Making new `Vector` to accommodate new size...\n");
+
+        // Allocate new space
+        T *new_data = static_cast<T *>(kmalloc(sizeof(T) * count));
+
+        if (m_data) {
+
+            // Copy existing data
+            for (unsigned int i = 0; i < m_capacity; i++) {
+                new_data[i] = m_data[i];
+            }
+
+            // Deallocate old data
+            kfree(m_data);
+            m_data = nullptr;
+        }
+
+        // Point to the new data
+        m_data     = new_data;
+        m_size     = count; // Default constructable?
+        m_capacity = count;
+    }
+
+    // void resize(unsigned int count, const value_type &value);
+
+    // void swap(vector &other) noexcept;
+
+    /*
+
+    =========
+    ITERATORS
+    =========
 
     iterator       begin();
     const_iterator begin() const;
@@ -52,14 +183,6 @@ public:
     const_reverse_iterator rend() const;
     const_reverse_iterator crend() const noexcept;
 
-    bool      empty() const;
-    size_type size() const;
-    size_type max_size() const;
-    void      reserve(size_type new_cap);
-    size_type capacity() const;
-
-    void clear();
-
     iterator insert(const_iterator pos, const T &value);
     iterator insert(const_iterator pos, T &&value);
     iterator insert(const_iterator pos, size_type count, const T &value);
@@ -73,18 +196,13 @@ public:
     iterator erase(const_iterator pos);
     iterator erase(const_iterator first, const_iterator last);
 
-    void push_back(const T &value);
-    void push_back(T &&value);
+    */
 
-    template<class... Args>
-    reference emplace_back(Args &&...args);
+    /*
 
-    void pop_back();
+    OPERATOR OVERLOADS
 
-    void resize(size_type count);
-    void resize(size_type count, const value_type &value);
-
-    void swap(vector &other) noexcept;
+    Vector &operator=(const Vector &other);
 
     template<class T, class Alloc>
     bool operator==(const std::vector<T, Alloc> &lhs, const std::vector<T, Alloc> &rhs);
@@ -104,7 +222,13 @@ public:
     template<class T, class Alloc>
     bool operator>=(const std::vector<T, Alloc> &lhs, const std::vector<T, Alloc> &rhs);
 
+    */
+
 private:
+    T *m_data = nullptr;
+
+    unsigned int m_size     = {0};
+    unsigned int m_capacity = {0};
 };
 
 } // namespace AG
