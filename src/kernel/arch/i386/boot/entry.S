@@ -17,10 +17,10 @@ _start:
         movl    $virtual_memory_data_structures, virtual_memory_data_structures_ptr
 
         /* Initialize the stack pointer. */
-        movl    $(stack + STACK_SIZE), %esp
+        mov     $(stack + STACK_SIZE), %esp
 
         /* Reset EFLAGS. */
-        pushl   $0
+        push    $0
         popf
 
         cli
@@ -28,7 +28,7 @@ _start:
 
         call    cmain
 
-        pushl   $halt_message
+        push    $halt_message
         call    printf
 
         cli
