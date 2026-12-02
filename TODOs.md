@@ -9,3 +9,5 @@ The page-table entries carry the permission bits. In Intel's manual, protection 
 ```
 
 - Until data structures are able to dynamically allocate and correctly handle ownership, everything is currently statically allocated (e.g. uses hardcoded values).  Implement the correct usages of ctors/dtors with copy/move ctors/assignments.
+
+- The OS currently uses a flat memory model.  It could stand to benefit from having segments (code, data, etc) coordinate with the Virtual Memory system.
