@@ -77,8 +77,10 @@ run_kernel() {
         # -enable-kvm                   # Use KVM support for direct hardware execution
         -s                            # Shorthand for -gdb tcp::1234
         # -S                            # Do not start CPU at startup (you must type 'c' in the monitor).
-        -d int,cpu_reset,guest_errors # Enable logging of specified items. Use ‘-d help’ for a list of log items.
-        -D qemu.log                   # Output log in logfile instead of to stderr
+
+        # -d int,cpu_reset,guest_errors # Enable logging of specified items. Use ‘-d help’ for a list of log items.
+        # -D qemu.log                   # Output log in logfile instead of to stderr
+
         -debugcon stdio               # Redirect the debug console to host device dev
         -device VGA,vgamem_mb=64
         -nic none
