@@ -1,9 +1,10 @@
-#define STACK_SIZE 0x8000 /* 32 KB */
+#define STACK_ALIGNMENT 16
+#define STACK_SIZE      0x8000 /* 32 KB */
+
+        .comm   stack, STACK_SIZE, STACK_ALIGNMENT
 
         .section .text
         .align 4
-
-        .comm   stack, STACK_SIZE, 16
 
         .globl  _start
 _start:
