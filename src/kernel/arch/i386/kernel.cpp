@@ -416,10 +416,15 @@ void quicktest_vector() {
 
     const unsigned int count = 5;
 
-    Vector<unsigned int> test_vec;
-    test_vec.resize(count);
+    // Vector<unsigned int> test_vec;
+    // test_vec.resize(count);
+    // for (unsigned int i = 0; i < count; i++) {
+    //     test_vec[i] = i * 2;
+    // }
+
+    Vector<unsigned int> test_vec(5);
     for (unsigned int i = 0; i < count; i++) {
-        test_vec[i] = i;
+        test_vec[i] = i * 3;
     }
 
     INFO("Test Vec:\n");

@@ -24,10 +24,7 @@ public:
         , m_size(0)
         , m_capacity(0) {}
 
-    Vector(const unsigned int count)
-        : m_data(nullptr)
-        , m_size(count)
-        , m_capacity(count) {
+    Vector(const unsigned int count) {
         resize(count);
     }
 
