@@ -6,6 +6,8 @@ namespace SSE {
 
 /*
 
+See Intel manual Vol 3, 15.1.3
+
 NOTE: Currently compiling with `-mno-sse`. If you want SSE, revisit that flag.
 
 */
