@@ -14,6 +14,8 @@ _start:
         /* - EBX has physical address of multiboot_info_struct */
         mov     %eax, multiboot_magic
         mov     %ebx, multiboot_info_ptr
+
+        /* Tell C++ where our vm structs are */
         movl    $virtual_memory_data_structures, virtual_memory_data_structures_ptr
 
         /* Initialize the stack pointer. */
