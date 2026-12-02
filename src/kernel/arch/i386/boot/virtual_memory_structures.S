@@ -8,12 +8,13 @@ Defines a section for Virtual Memory, including:
 
 */
 
+#define PAGE_SIZE            4096
 #define TOTAL_PAGES_REQUIRED 13
 
     .section .vm_structs, "aw", @nobits
-    .align 4096
+    .align PAGE_SIZE
 
     .global virtual_memory_data_structures
 virtual_memory_data_structures:
 
-    .skip 4096 * TOTAL_PAGES_REQUIRED
+    .skip PAGE_SIZE * TOTAL_PAGES_REQUIRED
