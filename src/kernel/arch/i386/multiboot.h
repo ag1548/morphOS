@@ -68,7 +68,7 @@
 #define MULTIBOOT_INFO_VBE_INFO         0x00000800
 #define MULTIBOOT_INFO_FRAMEBUFFER_INFO 0x00001000
 
-#ifndef ASM_FILE
+#ifdef __cplusplus
 
 typedef unsigned char      multiboot_uint8_t;
 typedef unsigned short     multiboot_uint16_t;
@@ -228,6 +228,6 @@ struct multiboot_apm_info {
     multiboot_uint16_t dseg_len;
 };
 
-#endif /* ! ASM_FILE */
+#endif /* ! __cplusplus */
 
 #endif /* ! MULTIBOOT_HEADER */

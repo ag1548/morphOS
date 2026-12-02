@@ -14,7 +14,6 @@
  * along with this program.  If not, see "http://www.gnu.org/licenses/>"
  */
 
-#define ASM_FILE        1
 #include <arch/i386/multiboot.h>
 
 /* The size of our stack (16KB). */
