@@ -1,6 +1,6 @@
 /*
 
-NOTE: This structure needs to be verified.
+NOTE: This structure needs to be verified. Mostly the same as the Page Table Entry (except for bits 7 and 12)?
 
 There are 512 of these per Page Directory, and each entry covers 2 MiB of linear address space.
 
@@ -33,6 +33,16 @@ PS - "Page Size"
   - 1 - 4 MiB
 G - "Global"
   - tells the processor not to invalidate the TLB entry corresponding to the page upon a MOV to CR3 instruction. Bit 7 (PGE) in CR4 must be set to enable global pages.
+
+  // TODO
+  ```cpp
+    // Turn on CR4.PGE so the CPU will respect the G bit in page tables.
+    asm volatile(
+        "mov %cr4, %eax\n"
+        "orl $0x80, %eax\n"
+        "mov %eax, %cr4\n");
+  ```
+
 AVL - "Available for use" by OS
 PAT - "Page Attribute Table" (if PAT is supported); Otherwise, reserved and must be 0.
 XD - "Execute Disable"
