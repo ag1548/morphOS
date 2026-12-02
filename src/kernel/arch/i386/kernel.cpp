@@ -1,11 +1,11 @@
-#include <arch/i386/multiboot.h>
-
 #include <AG/Vector.h>
 #include <arch/i386/CPU.h>
 #include <arch/i386/GDT.h>
 #include <arch/i386/IDT.h>
+#include <arch/i386/multiboot.h>
 #include <arch/i386/PIC.h>
 #include <arch/i386/PIT.h>
+#include <arch/i386/SSE.h>
 #include <common.h>
 #include <devices/Keyboard.h>
 #include <devices/Mouse.h>
@@ -447,6 +447,7 @@ extern "C" void cmain() {
 
     print_multiboot_info();
 
+    SSE::init();
     PIC::init();
     GDT::init();
     IDT::init();

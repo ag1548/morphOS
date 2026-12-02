@@ -33,6 +33,9 @@ build() {
         -Wextra
         -Wfatal-errors
 
+        -mno-sse
+        # -msse
+
         # LD
         # ==
         -T src/ld/linker.ld
