@@ -140,6 +140,9 @@ In order to access those physical addresses, the page directory/table entries "m
 Otherwise, page fault.
 This is how virtual memory is "backed" by physical memory.
 
+TODO: "If you want to set pages as read-only for both userspace and supervisor, replace 0x80000001 above with 0x80010001, which also sets the WP bit. "
+      Look into what using the WP-bit implies.
+
 */
 void turn_on_paging() {
 
