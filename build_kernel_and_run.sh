@@ -5,27 +5,43 @@ set -e
 shopt -s globstar
 
 # FIXME: makefile...
-./cross/bin/i686-elf-g++            \
-    src/**/*.S                      \
-    src/**/*.cpp                    \
-    -T src/ld/linker.ld             \
-    -I src/kernel                   \
-    -I src/Libraries                \
-    -I src/Libraries/LibC           \
-    -o kernel                       \
-    -std=c++17                      \
-    -ffreestanding                  \
-    -O0                             \
-    -nostdlib                       \
-    -nodefaultlibs                  \
-    -nostartfiles                   \
-    -fno-exceptions                 \
-    -fno-rtti                       \
-    -lgcc                           \
-    -Wall                           \
-    -Wextra                         \
-    -Wfatal-errors                  \
-    -Wl,-Map=kernel.map             \
+build() {
+    GXX_OPTS=(
+        # SRC
+        # ===
+        src/**/*.S
+        src/**/*.cpp
+
+        # Includes
+        # ========
+        -I src/kernel
+        -I src/Libraries
+        -I src/Libraries/LibC
+
+        -o kernel
+
+        -std=c++17
+        -ffreestanding
+        -O0
+        -nostdlib
+        -nodefaultlibs
+        -nostartfiles
+        -fno-exceptions
+        -fno-rtti
+        -lgcc
+        -Wall
+        -Wextra
+        -Wfatal-errors
+
+        # LD
+        # ==
+        -T src/ld/linker.ld
+        -Wl,-Map=kernel.map
+        # -Wl,--orphan-handling=error
+    )
+    ./cross/bin/i686-elf-g++ "${GXX_OPTS[@]}"
+}
+build
 
 if grub-file --is-x86-multiboot kernel; then
 #   echo multiboot confirmed
