@@ -21,16 +21,14 @@ void init() {
                  "mov  %%eax, %%cr0\n"
                  :
                  :
-                 : "eax"
-    );
+                 : "eax");
 
     asm volatile("mov %%cr4, %%eax\n"
                  "orl $0x00000600, %%eax\n"
                  "mov %%eax, %%cr4\n"
                  :
                  :
-                 : "eax"
-    );
+                 : "eax");
 
     INFO("SSE initialized!\n");
 
@@ -39,7 +37,6 @@ void init() {
     INFO("SSE::init(): Not using SEE\n");
 
 #endif
-
 }
 
-}
+} // namespace SSE
