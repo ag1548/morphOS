@@ -28,18 +28,34 @@ public:
         resize(count);
     }
 
+    /*
+
+    Copy/Move Constructors/Assignments
+
+    */
+
+    Vector(const Vector &other) {
+        CRASH("NotImplemented");
+    }
+
+    Vector &operator=(const Vector &other) {
+        CRASH("NotImplemented");
+    }
+
+    Vector(Vector &&other) noexcept {
+        CRASH("NotImplemented");
+    }
+
+    Vector &operator=(Vector &&other) noexcept {
+        CRASH("NotImplemented");
+    }
+
     ~Vector() {
         if (m_data) {
             kfree(m_data);
             m_data = nullptr;
         }
     }
-
-    /*
-
-    Copy/Move Constructors/Assignments
-
-    */
 
     // void assign(size_type count, const T &value);
 
