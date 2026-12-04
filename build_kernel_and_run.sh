@@ -7,6 +7,10 @@ shopt -s globstar
 # FIXME: makefile...
 build() {
     GXX_OPTS=(
+        # Defines
+        # =======
+        -D __MORPHOS__
+
         # SRC
         # ===
         src/**/*.S

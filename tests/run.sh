@@ -28,13 +28,13 @@ pushd $SCRIPT_DIR > /dev/null
         for f in ${TESTS}/*.cpp; do
             echo "    - Compiling $f..."
             GXX_OPTS=(
+                -DCATCH2
                 -c $f
                 -o ${OBJS}/$(basename $f .cpp).o
                 -I .
                 -I ../src/kernel
                 -I ../src/Libraries
-                -I ../src/Libraries/LibC
-                -DCATCH2
+                # -I ../src/Libraries/LibC # Seems to override <sys/types.h>?
             )
             g++ "${GXX_OPTS[@]}"
         done
