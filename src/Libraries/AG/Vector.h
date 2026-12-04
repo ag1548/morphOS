@@ -1,14 +1,19 @@
 #pragma once
 
-#ifdef __MORPHOS__
+#ifdef __morphos__
 
     #include <common.h>
     #include <heap/kmalloc.h>
 
 #else
 
+    #include <stdexcept>
+
     #define kfree   free
     #define kmalloc malloc
+
+    #define CRASH(...) throw std::runtime_error("CRASH");
+    // #define INFO(...) # Catch2 defines "INFO"
 
 #endif
 
@@ -45,19 +50,19 @@ public:
     */
 
     Vector(const Vector &other) {
-        // CRASH("NotImplemented");
+        CRASH("NotImplemented");
     }
 
     Vector &operator=(const Vector &other) {
-        // CRASH("NotImplemented");
+        CRASH("NotImplemented");
     }
 
     Vector(Vector &&other) noexcept {
-        // CRASH("NotImplemented");
+        CRASH("NotImplemented");
     }
 
     Vector &operator=(Vector &&other) noexcept {
-        // CRASH("NotImplemented");
+        CRASH("NotImplemented");
     }
 
     ~Vector() {
@@ -71,13 +76,13 @@ public:
 
     T &at(const unsigned int pos) {
         if (pos >= m_size) {
-            // CRASH("Vector::at received `pos` out-of-bounds: [%x]\n", pos);
+            CRASH("Vector::at received `pos` out-of-bounds: [%x]\n", pos);
         }
         return m_data[pos];
     }
     const T &at(const unsigned int pos) const {
         if (pos >= m_size) {
-            // CRASH("Vector::at(const) received `pos` out-of-bounds: [%x]\n", pos);
+            CRASH("Vector::at(const) received `pos` out-of-bounds: [%x]\n", pos);
         }
         return m_data[pos];
     }
@@ -91,27 +96,27 @@ public:
 
     T &front() {
         if (!m_size) {
-            // CRASH("Vector::front received `pos` out-of-bounds\n");
+            CRASH("Vector::front received `pos` out-of-bounds\n");
         }
         return m_data[0];
     }
 
     const T &front() const {
         if (!m_size) {
-            // CRASH("Vector::front(const) received `pos` out-of-bounds\n");
+            CRASH("Vector::front(const) received `pos` out-of-bounds\n");
         }
         return m_data[0];
     }
 
     T &back() {
         if (!m_size) {
-            // CRASH("Vector::back received `pos` out-of-bounds\n");
+            CRASH("Vector::back received `pos` out-of-bounds\n");
         }
         return m_data[m_size - 1];
     }
     const T &back() const {
         if (!m_size) {
-            // CRASH("Vector::back(const) received `pos` out-of-bounds\n");
+            CRASH("Vector::back(const) received `pos` out-of-bounds\n");
         }
         return m_data[m_size - 1];
     }
@@ -157,7 +162,7 @@ public:
             return;
         }
 
-        // INFO("Making new `Vector` to accommodate new size...\n");
+        INFO("Making new `Vector` to accommodate new size...\n");
 
         // Allocate new space
         T *new_data = static_cast<T *>(kmalloc(sizeof(T) * count));

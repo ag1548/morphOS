@@ -9,7 +9,7 @@ build() {
     GXX_OPTS=(
         # Defines
         # =======
-        -D __MORPHOS__
+        -D __morphos__
 
         # SRC
         # ===

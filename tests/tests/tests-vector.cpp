@@ -2,7 +2,7 @@
 
 #include <AG/Vector.h>
 
-TEST_CASE( "Vectors can be constructed and iterated") {
+TEST_CASE("Vectors can be constructed and iterated") {
 
     const unsigned int count = 5;
     Vector<unsigned int> test_vec(5);
@@ -16,5 +16,9 @@ TEST_CASE( "Vectors can be constructed and iterated") {
             const unsigned int result = i * 3;
             REQUIRE(test_vec[i] == result);
         }
+    }
+
+    SECTION("Should crash") {
+        REQUIRE_THROWS(test_vec.at(count));
     }
 }
