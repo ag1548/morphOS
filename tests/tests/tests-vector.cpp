@@ -28,7 +28,6 @@ TEST_CASE("Make an empty vector") {
     SECTION("empty reports TRUE") {
         REQUIRE(vec.empty() == true);
     }
-
 }
 
 TEST_CASE("Make a vector of length") {
@@ -51,12 +50,11 @@ TEST_CASE("Make a vector of length") {
     SECTION("empty reports FALSE") {
         REQUIRE(vec.empty() == false);
     }
-
 }
 
 TEST_CASE("Vectors can be iterated") {
 
-    const unsigned int count = 5;
+    const unsigned int   count = 5;
     Vector<unsigned int> test_vec(count);
 
     for (unsigned int i = 0; i < count; i++) {
@@ -92,7 +90,7 @@ TEST_CASE("Test front()") {
     }
 
     SECTION("On Nonempty Vec") {
-        const unsigned int count = 5;
+        const unsigned int   count = 5;
         Vector<unsigned int> test_vec(count);
         for (unsigned int i = 0; i < count; i++) {
             test_vec[i] = (i + 1) * 3;
@@ -100,7 +98,6 @@ TEST_CASE("Test front()") {
         REQUIRE(test_vec.front() == 3);
         REQUIRE(&(test_vec.front()) == &(test_vec[0]));
     }
-
 }
 
 TEST_CASE("Test back()") {
@@ -111,7 +108,7 @@ TEST_CASE("Test back()") {
     }
 
     SECTION("On Nonempty Vec") {
-        const unsigned int count = 5;
+        const unsigned int   count = 5;
         Vector<unsigned int> test_vec(count);
         for (unsigned int i = 0; i < count; i++) {
             test_vec[i] = (i + 1) * 4;
@@ -119,7 +116,6 @@ TEST_CASE("Test back()") {
         REQUIRE(test_vec.back() == 20);
         REQUIRE(&(test_vec.back()) == &(test_vec[4]));
     }
-
 }
 
 TEST_CASE("Test data()") {
@@ -130,14 +126,13 @@ TEST_CASE("Test data()") {
     }
 
     SECTION("On Nonempty Vec") {
-        const unsigned int count = 5;
+        const unsigned int   count = 5;
         Vector<unsigned int> test_vec(count);
         for (unsigned int i = 0; i < count; i++) {
             test_vec[i] = (i + 1) * 5;
         }
         REQUIRE(test_vec.data() == &(test_vec[0]));
     }
-
 }
 
 TEST_CASE("Test empty()") {
@@ -148,11 +143,10 @@ TEST_CASE("Test empty()") {
     }
 
     SECTION("On Nonempty Vec") {
-        const unsigned int count = 5;
+        const unsigned int   count = 5;
         Vector<unsigned int> test_vec(count);
         REQUIRE(test_vec.empty() == false);
     }
-
 }
 
 TEST_CASE("Test size()") {
@@ -163,11 +157,10 @@ TEST_CASE("Test size()") {
     }
 
     SECTION("On Nonempty Vec") {
-        const unsigned int count = 10;
+        const unsigned int   count = 10;
         Vector<unsigned int> test_vec(count);
         REQUIRE(test_vec.size() == 10);
     }
-
 }
 
 TEST_CASE("Test capacity()") {
@@ -178,11 +171,10 @@ TEST_CASE("Test capacity()") {
     }
 
     SECTION("On Nonempty Vec") {
-        const unsigned int count = 10;
+        const unsigned int   count = 10;
         Vector<unsigned int> test_vec(count);
         REQUIRE(test_vec.capacity() >= 10);
     }
-
 }
 
 TEST_CASE("Test resize()") {
@@ -198,7 +190,7 @@ TEST_CASE("Test resize()") {
     }
 
     SECTION("On Nonempty Vec - Grow") {
-        const unsigned int count = 10;
+        const unsigned int   count = 10;
         Vector<unsigned int> test_vec(count);
 
         REQUIRE(test_vec.size() == 10);
@@ -210,7 +202,7 @@ TEST_CASE("Test resize()") {
     }
 
     SECTION("On Nonempty Vec - Shrink") {
-        const unsigned int count = 10;
+        const unsigned int   count = 10;
         Vector<unsigned int> test_vec(count);
 
         REQUIRE(test_vec.size() == 10);
@@ -220,7 +212,6 @@ TEST_CASE("Test resize()") {
         REQUIRE(test_vec.size() == 5);
         REQUIRE(test_vec.capacity() >= 5);
     }
-
 }
 
 TEST_CASE("Test assign()") {
@@ -241,9 +232,9 @@ TEST_CASE("Test assign()") {
 
     SECTION("On Nonempty Vec - Grow") {
 
-        const unsigned int count = 10;
+        const unsigned int count     = 10;
         const unsigned int new_count = 30;
-        const unsigned int value = 12;
+        const unsigned int value     = 12;
 
         Vector<unsigned int> test_vec(count);
         test_vec.assign(new_count, value);
@@ -257,9 +248,9 @@ TEST_CASE("Test assign()") {
 
     SECTION("On Nonempty Vec - Shrink") {
 
-        const unsigned int count = 10;
+        const unsigned int count     = 10;
         const unsigned int new_count = 5;
-        const unsigned int value = 13;
+        const unsigned int value     = 13;
 
         Vector<unsigned int> test_vec(count);
         test_vec.assign(new_count, value);
@@ -270,7 +261,6 @@ TEST_CASE("Test assign()") {
             REQUIRE(test_vec.at(i) == value);
         }
     }
-
 }
 
 TEST_CASE("Test pop_back()") {
@@ -281,7 +271,7 @@ TEST_CASE("Test pop_back()") {
     }
 
     SECTION("On Nonempty Vec") {
-        const unsigned int count = 10;
+        const unsigned int   count = 10;
         Vector<unsigned int> test_vec(count);
         for (unsigned int i = 0; i < count; i++) {
             test_vec[i] = (i + 1) * 3;
@@ -335,7 +325,6 @@ TEST_CASE("Test pop_back()") {
         REQUIRE_THROWS(test_vec.at(8));
         REQUIRE_THROWS(test_vec.at(9));
     }
-
 }
 
 TEST_CASE("Test clear()") {
@@ -347,7 +336,7 @@ TEST_CASE("Test clear()") {
 
     SECTION("On Nonempty Vec") {
 
-        const unsigned int count = 10;
+        const unsigned int   count = 10;
         Vector<unsigned int> test_vec(count);
         for (unsigned int i = 0; i < count; i++) {
             test_vec[i] = (i + 1) * 3;
@@ -365,7 +354,7 @@ TEST_CASE("Test clear()") {
 
     SECTION("On resized Vec") {
 
-        const unsigned int count = 10;
+        const unsigned int   count = 10;
         Vector<unsigned int> test_vec(count);
         for (unsigned int i = 0; i < count; i++) {
             test_vec[i] = (i + 1) * 3;
@@ -382,5 +371,4 @@ TEST_CASE("Test clear()") {
         REQUIRE(test_vec.size() == 0);
         REQUIRE(test_vec.capacity() == 0);
     }
-
 }
