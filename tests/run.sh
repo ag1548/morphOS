@@ -31,6 +31,10 @@ pushd $SCRIPT_DIR > /dev/null
                 -c $f
                 -o ${OBJS}/$(basename $f .cpp).o
                 -I .
+                -I ../src/kernel
+                -I ../src/Libraries
+                -I ../src/Libraries/LibC
+                -DCATCH2
             )
             g++ "${GXX_OPTS[@]}"
         done

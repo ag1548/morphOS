@@ -1,12 +1,20 @@
 #include "catch.hpp"
 
-unsigned int Factorial( unsigned int number ) {
-    return number <= 1 ? number : Factorial(number-1)*number;
-}
+#include <AG/Vector.h>
 
-TEST_CASE( "Vectors can be constructed and iterated", "[factorial]" ) {
-    REQUIRE( Factorial(1) == 1 );
-    REQUIRE( Factorial(2) == 2 );
-    REQUIRE( Factorial(3) == 6 );
-    REQUIRE( Factorial(10) == 3628800 );
+TEST_CASE( "Vectors can be constructed and iterated") {
+
+    const unsigned int count = 5;
+    Vector<unsigned int> test_vec(5);
+
+    SECTION("Can iterate through the vector") {
+        for (unsigned int i = 0; i < count; i++) {
+            test_vec[i] = i * 3;
+        }
+
+        for (unsigned int i = 0; i < count; i++) {
+            const unsigned int result = i * 3;
+            REQUIRE(test_vec[i] == result);
+        }
+    }
 }
