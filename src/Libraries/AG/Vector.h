@@ -312,8 +312,6 @@ public:
 
     OPERATOR OVERLOADS
 
-    Vector &operator=(const Vector &other);
-
     template<class T, class Alloc>
     bool operator==(const std::vector<T, Alloc> &lhs, const std::vector<T, Alloc> &rhs);
 
