@@ -2,21 +2,19 @@
 
 #ifdef __morphos__
 
-    #include <common.h>
-    #include <heap/kmalloc.h>
+#    include <common.h>
+#    include <heap/kmalloc.h>
 
 #else
 
-    #include <stdexcept>
+#    include <stdexcept>
+#    define CRASH(...) throw std::runtime_error("CRASH");
+// #    define INFO(...) # Catch2 defines "INFO"
 
-    #define kfree   free
-    #define kmalloc malloc
-
-    #define CRASH(...) throw std::runtime_error("CRASH");
-    // #define INFO(...) # Catch2 defines "INFO"
+#    define kfree      free
+#    define kmalloc    malloc
 
 #endif
-
 
 /*
 
