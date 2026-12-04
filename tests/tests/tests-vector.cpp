@@ -164,3 +164,17 @@ TEST_CASE("Test size()") {
 
 }
 
+TEST_CASE("Test capacity()") {
+
+    SECTION("On Empty Vec") {
+        Vector<unsigned int> test_vec;
+        REQUIRE(test_vec.capacity() == 0);
+    }
+
+    SECTION("On Nonempty Vec") {
+        const unsigned int count = 10;
+        Vector<unsigned int> test_vec(count);
+        REQUIRE(test_vec.capacity() >= 10);
+    }
+
+}
