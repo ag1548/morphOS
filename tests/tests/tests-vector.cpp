@@ -273,3 +273,34 @@ TEST_CASE("Test assign()") {
 
 }
 
+TEST_CASE("Test pop_back()") {
+
+    SECTION("On Empty Vec") {
+        Vector<unsigned int> test_vec;
+        REQUIRE_THROWS(test_vec.pop_back());
+    }
+
+    SECTION("On Nonempty Vec") {
+        const unsigned int count = 10;
+        Vector<unsigned int> test_vec(count);
+        for (unsigned int i = 0; i < count; i++) {
+            test_vec[i] = (i + 1) * 3;
+        }
+
+        REQUIRE(test_vec.size() == 10);
+        REQUIRE(test_vec.capacity() >= 10);
+
+        const unsigned int popped = test_vec.pop_back();
+
+        REQUIRE(popped == 30);
+        REQUIRE(test_vec.size() == 9);
+        REQUIRE(test_vec.capacity() >= 9);
+
+        const unsigned int popped2 = test_vec.pop_back();
+
+        REQUIRE(popped2 == 27);
+        REQUIRE(test_vec.size() == 8);
+        REQUIRE(test_vec.capacity() >= 8);
+    }
+
+}
