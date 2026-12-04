@@ -177,7 +177,7 @@ TEST_CASE("Test capacity()") {
     }
 }
 
-TEST_CASE("Test resize()") {
+TEST_CASE("Test resize(count)") {
 
     SECTION("On Empty Vec - Grow") {
         Vector<unsigned int> test_vec;
@@ -187,6 +187,9 @@ TEST_CASE("Test resize()") {
         test_vec.resize(20);
         REQUIRE(test_vec.size() == 20);
         REQUIRE(test_vec.capacity() >= 20);
+        for (unsigned int i = 0; i < 20; i++) {
+            REQUIRE(test_vec.at(i) == 0);
+        }
     }
 
     SECTION("On Nonempty Vec - Grow") {
@@ -370,5 +373,154 @@ TEST_CASE("Test clear()") {
         REQUIRE(test_vec.data() == nullptr);
         REQUIRE(test_vec.size() == 0);
         REQUIRE(test_vec.capacity() == 0);
+    }
+}
+
+TEST_CASE("Test reserve()") {
+
+    SECTION("On Empty Vec") {
+        Vector<unsigned int> test_vec;
+        test_vec.reserve(10);
+
+        REQUIRE(test_vec.size() == 0);
+        REQUIRE(test_vec.capacity() == 10);
+    }
+
+    SECTION("On Nonempty Vec - Reserve more") {
+
+        const unsigned int   count = 10;
+        Vector<unsigned int> test_vec(count);
+        for (unsigned int i = 0; i < count; i++) {
+            test_vec[i] = (i + 1) * 3;
+        }
+
+        REQUIRE(test_vec.size() == 10);
+        REQUIRE(test_vec.capacity() >= 10);
+
+        REQUIRE(test_vec.at(0) == 3);
+        REQUIRE(test_vec.at(1) == 6);
+        REQUIRE(test_vec.at(2) == 9);
+        REQUIRE(test_vec.at(3) == 12);
+        REQUIRE(test_vec.at(4) == 15);
+        REQUIRE(test_vec.at(5) == 18);
+        REQUIRE(test_vec.at(6) == 21);
+        REQUIRE(test_vec.at(7) == 24);
+        REQUIRE(test_vec.at(8) == 27);
+        REQUIRE(test_vec.at(9) == 30);
+
+        unsigned int *initial_memory_addr = test_vec.data();
+        test_vec.reserve(20);
+        unsigned int *new_memory_addr = test_vec.data();
+        REQUIRE(initial_memory_addr != new_memory_addr);
+
+        REQUIRE(test_vec.size() == 10); // This is the important bit
+        REQUIRE(test_vec.capacity() >= 20);
+
+        REQUIRE(test_vec.at(0) == 3);
+        REQUIRE(test_vec.at(1) == 6);
+        REQUIRE(test_vec.at(2) == 9);
+        REQUIRE(test_vec.at(3) == 12);
+        REQUIRE(test_vec.at(4) == 15);
+        REQUIRE(test_vec.at(5) == 18);
+        REQUIRE(test_vec.at(6) == 21);
+        REQUIRE(test_vec.at(7) == 24);
+        REQUIRE(test_vec.at(8) == 27);
+        REQUIRE(test_vec.at(9) == 30);
+    }
+
+    SECTION("On Nonempty Vec - Reserve less (Nothing changes)") {
+
+        const unsigned int   count = 10;
+        Vector<unsigned int> test_vec(count);
+        for (unsigned int i = 0; i < count; i++) {
+            test_vec[i] = (i + 1) * 3;
+        }
+
+        REQUIRE(test_vec.size() == 10);
+        REQUIRE(test_vec.capacity() >= 10);
+
+        REQUIRE(test_vec.at(0) == 3);
+        REQUIRE(test_vec.at(1) == 6);
+        REQUIRE(test_vec.at(2) == 9);
+        REQUIRE(test_vec.at(3) == 12);
+        REQUIRE(test_vec.at(4) == 15);
+        REQUIRE(test_vec.at(5) == 18);
+        REQUIRE(test_vec.at(6) == 21);
+        REQUIRE(test_vec.at(7) == 24);
+        REQUIRE(test_vec.at(8) == 27);
+        REQUIRE(test_vec.at(9) == 30);
+
+        test_vec.reserve(5);
+
+        REQUIRE(test_vec.size() == 10);
+        REQUIRE(test_vec.capacity() >= 10);
+
+        REQUIRE(test_vec.at(0) == 3);
+        REQUIRE(test_vec.at(1) == 6);
+        REQUIRE(test_vec.at(2) == 9);
+        REQUIRE(test_vec.at(3) == 12);
+        REQUIRE(test_vec.at(4) == 15);
+        REQUIRE(test_vec.at(5) == 18);
+        REQUIRE(test_vec.at(6) == 21);
+        REQUIRE(test_vec.at(7) == 24);
+        REQUIRE(test_vec.at(8) == 27);
+        REQUIRE(test_vec.at(9) == 30);
+    }
+}
+
+TEST_CASE("Test resize(count, value)") {
+
+    SECTION("On Empty Vec - Grow") {
+        Vector<unsigned int> test_vec;
+        REQUIRE(test_vec.size() == 0);
+        REQUIRE(test_vec.capacity() == 0);
+
+        test_vec.resize(20, 7);
+        REQUIRE(test_vec.size() == 20);
+        REQUIRE(test_vec.capacity() >= 20);
+        for (unsigned int i = 0; i < 20; i++) {
+            REQUIRE(test_vec.at(i) == 7);
+        }
+    }
+
+    SECTION("On Nonempty Vec - Grow") {
+        const unsigned int   count = 10;
+        Vector<unsigned int> test_vec(count);
+
+        REQUIRE(test_vec.size() == 10);
+        REQUIRE(test_vec.capacity() >= 10);
+        for (unsigned int i = 0; i < 10; i++) {
+            REQUIRE(test_vec.at(i) == 0);
+        }
+
+        test_vec.resize(30, 8);
+
+        REQUIRE(test_vec.size() == 30);
+        REQUIRE(test_vec.capacity() >= 30);
+        for (unsigned int i = 0; i < 10; i++) {
+            REQUIRE(test_vec.at(i) == 0);
+        }
+        for (unsigned int i = 10; i < 30; i++) {
+            REQUIRE(test_vec.at(i) == 8);
+        }
+    }
+
+    SECTION("On Nonempty Vec - Shrink") {
+        const unsigned int   count = 10;
+        Vector<unsigned int> test_vec(count);
+
+        REQUIRE(test_vec.size() == 10);
+        REQUIRE(test_vec.capacity() >= 10);
+        for (unsigned int i = 0; i < 10; i++) {
+            REQUIRE(test_vec.at(i) == 0);
+        }
+
+        test_vec.resize(5, 40);
+
+        REQUIRE(test_vec.size() == 5);
+        REQUIRE(test_vec.capacity() >= 5);
+        for (unsigned int i = 0; i < 5; i++) {
+            REQUIRE(test_vec.at(i) == 0);
+        }
     }
 }

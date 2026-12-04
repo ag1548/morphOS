@@ -150,7 +150,31 @@ public:
 
     // unsigned int max_size() const;
 
-    // void reserve(unsigned int new_cap);
+    void reserve(unsigned int new_cap) {
+
+        // This function does nothing if new_cap is less than or equal to current capacity
+        if (new_cap <= m_capacity) {
+            return;
+        }
+
+        // Allocate new space
+        T *new_data = static_cast<T *>(kmalloc(sizeof(T) * new_cap));
+
+        // Copy existing data
+        for (unsigned int i = 0; i < m_size; i++) {
+            new_data[i] = m_data[i];
+        }
+
+        // Deallocate old data
+        kfree(m_data);
+        m_data = nullptr;
+
+        // Point to the new data
+        m_data = new_data;
+
+        // Assign new capacity
+        m_capacity = new_cap;
+    }
 
     unsigned int capacity() const {
         return m_capacity;
@@ -179,36 +203,55 @@ public:
         m_size -= 1;
     }
 
-    void resize(unsigned int count) {
+    void resize(unsigned int new_size) {
 
-        // Nothing to do if can already accommodate; just set size
-        if (count <= m_capacity) {
-            m_size = count;
+        if (size() == new_size) {
             return;
         }
 
-        // Allocate new space
-        T *new_data = static_cast<T *>(kmalloc(sizeof(T) * count));
-
-        if (m_data) {
-
-            // Copy existing data
-            for (unsigned int i = 0; i < m_capacity; i++) {
-                new_data[i] = m_data[i];
-            }
-
-            // Deallocate old data
-            kfree(m_data);
-            m_data = nullptr;
+        if (size() > new_size) {
+            m_size = new_size;
+            return;
         }
 
-        // Point to the new data
-        m_data     = new_data;
-        m_size     = count; // Default constructable?
-        m_capacity = count;
+        /* if (size() < new_size) */
+
+        // Expand capacity
+        reserve(new_size);
+
+        // Default-insert new elements
+        for (unsigned int i = m_size; i < new_size; i++) {
+            m_data[i] = T();
+        }
+
+        // Set the new size
+        m_size = new_size;
     }
 
-    // void resize(unsigned int count, const value_type &value);
+    void resize(unsigned int new_size, const T &value) {
+
+        if (size() == new_size) {
+            return;
+        }
+
+        if (size() > new_size) {
+            m_size = new_size;
+            return;
+        }
+
+        /* if (size() < new_size) */
+
+        // Expand capacity
+        reserve(new_size);
+
+        // Default-insert new elements
+        for (unsigned int i = m_size; i < new_size; i++) {
+            m_data[i] = value;
+        }
+
+        // Set the new size
+        m_size = new_size;
+    }
 
     // void swap(vector &other) noexcept;
 
