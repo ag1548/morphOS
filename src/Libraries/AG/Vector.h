@@ -71,11 +71,13 @@ public:
 
     // Steals other's pointers/handles and sets other to null
     Vector(Vector &&other) noexcept {
+        // FIXME
         CRASH("NotImplemented");
     }
 
     // Frees this's current resources, steals other's, and nulls other
     Vector &operator=(Vector &&other) noexcept {
+        // FIXME
         CRASH("NotImplemented");
     }
 
@@ -153,7 +155,10 @@ public:
         return m_size;
     }
 
-    // unsigned int max_size() const;
+    unsigned int max_size() const {
+        // FIXME
+        CRASH("NotImplemented");
+    }
 
     void reserve(unsigned int new_cap) {
 
