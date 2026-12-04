@@ -98,6 +98,24 @@ TEST_CASE("Test front()") {
         REQUIRE(test_vec.front() == 3);
         REQUIRE(&(test_vec.front()) == &(test_vec[0]));
     }
+
+    SECTION("front(const)") {
+
+        // Setup 1
+        Vector<unsigned int> test_vec_1(10, 11);
+        REQUIRE(test_vec_1.size() == 10);
+        REQUIRE(test_vec_1.capacity() >= 10);
+        for (unsigned int i = 0; i < 10; i++) {
+            REQUIRE(test_vec_1.at(i) == 11);
+        }
+
+        // Copy Construct
+        const Vector<unsigned int> test_vec_2(test_vec_1);
+
+        REQUIRE(test_vec_2.front() == 11);
+        REQUIRE(&(test_vec_2.front()) == &(test_vec_2[0]));
+        REQUIRE(&(test_vec_2.front()) == &(test_vec_2.at(0)));
+    }
 }
 
 TEST_CASE("Test back()") {
@@ -116,6 +134,24 @@ TEST_CASE("Test back()") {
         REQUIRE(test_vec.back() == 20);
         REQUIRE(&(test_vec.back()) == &(test_vec[4]));
     }
+
+    SECTION("back(const)") {
+
+        // Setup 1
+        Vector<unsigned int> test_vec_1(10, 11);
+        REQUIRE(test_vec_1.size() == 10);
+        REQUIRE(test_vec_1.capacity() >= 10);
+        for (unsigned int i = 0; i < 10; i++) {
+            REQUIRE(test_vec_1.at(i) == 11);
+        }
+
+        // Copy Construct
+        const Vector<unsigned int> test_vec_2(test_vec_1);
+
+        REQUIRE(test_vec_2.back() == 11);
+        REQUIRE(&(test_vec_2.back()) == &(test_vec_2[9]));
+        REQUIRE(&(test_vec_2.back()) == &(test_vec_2.at(9)));
+    }
 }
 
 TEST_CASE("Test data()") {
@@ -132,6 +168,23 @@ TEST_CASE("Test data()") {
             test_vec[i] = (i + 1) * 5;
         }
         REQUIRE(test_vec.data() == &(test_vec[0]));
+    }
+
+    SECTION("(const)") {
+
+        // Setup 1
+        Vector<unsigned int> test_vec_1(10, 11);
+        REQUIRE(test_vec_1.size() == 10);
+        REQUIRE(test_vec_1.capacity() >= 10);
+        for (unsigned int i = 0; i < 10; i++) {
+            REQUIRE(test_vec_1.at(i) == 11);
+        }
+
+        // Copy Construct
+        const Vector<unsigned int> test_vec_2(test_vec_1);
+
+        REQUIRE(test_vec_2.data() == &(test_vec_2[0]));
+        REQUIRE(test_vec_2.data() == &(test_vec_2.at(0)));
     }
 }
 
@@ -676,6 +729,37 @@ TEST_CASE("Test copy constructor") {
 
         // Copy Construct
         Vector<unsigned int> test_vec_2(test_vec_1);
+
+        // Ensure they don't point to the same place
+        REQUIRE(test_vec_1.data() != test_vec_2.data());
+
+        // Vec1 should still be the same
+        REQUIRE(test_vec_1.size() == 10);
+        REQUIRE(test_vec_1.capacity() >= 10);
+        for (unsigned int i = 0; i < 10; i++) {
+            REQUIRE(test_vec_1.at(i) == 11);
+        }
+
+        // Vec2 should now equal in value to Vec1
+        REQUIRE(test_vec_2.size() == 10);
+        REQUIRE(test_vec_2.capacity() >= 10);
+        for (unsigned int i = 0; i < 10; i++) {
+            REQUIRE(test_vec_2.at(i) == 11);
+        }
+    }
+
+    SECTION("Data should be copied (const)") {
+
+        // Setup 1
+        Vector<unsigned int> test_vec_1(10, 11);
+        REQUIRE(test_vec_1.size() == 10);
+        REQUIRE(test_vec_1.capacity() >= 10);
+        for (unsigned int i = 0; i < 10; i++) {
+            REQUIRE(test_vec_1.at(i) == 11);
+        }
+
+        // Copy Construct
+        const Vector<unsigned int> test_vec_2(test_vec_1);
 
         // Ensure they don't point to the same place
         REQUIRE(test_vec_1.data() != test_vec_2.data());

@@ -118,16 +118,12 @@ public:
         }
         return m_data[0];
     }
-
-    /*
-    // FIXME: Come back after the copy constructor is written so that you can `const Vector<_> vec_y(vec_x);
     const T &front() const {
         if (!m_size) {
             CRASH("Vector::front(const) received `pos` out-of-bounds\n");
         }
         return m_data[0];
     }
-    */
 
     T &back() {
         if (!m_size) {
@@ -135,27 +131,19 @@ public:
         }
         return m_data[m_size - 1];
     }
-
-    /*
-    // FIXME: Come back after the copy constructor is written so that you can `const Vector<_> vec_y(vec_x);
     const T &back() const {
         if (!m_size) {
             CRASH("Vector::back(const) received `pos` out-of-bounds\n");
         }
         return m_data[m_size - 1];
     }
-    */
 
     T *data() {
         return m_data;
     }
-
-    /*
-    // FIXME: Come back after the copy constructor is written so that you can `const Vector<_> vec_y(vec_x);
     const T *data() const {
         return m_data;
     }
-    */
 
     bool empty() const {
         return !m_size;
