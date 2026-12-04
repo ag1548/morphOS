@@ -130,9 +130,12 @@ public:
         return m_data;
     }
 
+    /*
+    // FIXME: Come back after the copy constructor is written so that you can `const Vector<_> vec_y(vec_x);
     const T *data() const {
         return m_data;
     }
+    */
 
     bool empty() const {
         return !m_size;

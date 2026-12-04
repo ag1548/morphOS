@@ -116,3 +116,22 @@ TEST_CASE("Test back()") {
 
 }
 
+TEST_CASE("Test data()") {
+
+    SECTION("On Empty Vec") {
+        Vector<unsigned int> test_vec;
+        REQUIRE(test_vec.data() == nullptr);
+    }
+
+    SECTION("On Nonempty Vec") {
+        const unsigned int count = 5;
+        Vector<unsigned int> test_vec(count);
+        for (unsigned int i = 0; i < count; i++) {
+            test_vec[i] = (i + 1) * 5;
+        }
+        REQUIRE(test_vec.data() == &(test_vec[0]));
+    }
+
+}
+
+
