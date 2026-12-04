@@ -96,3 +96,23 @@ TEST_CASE("Test front()") {
     }
 
 }
+
+TEST_CASE("Test back()") {
+
+    SECTION("On Empty Vec") {
+        Vector<unsigned int> test_vec;
+        REQUIRE_THROWS(test_vec.back());
+    }
+
+    SECTION("On Nonempty Vec") {
+        const unsigned int count = 5;
+        Vector<unsigned int> test_vec(count);
+        for (unsigned int i = 0; i < count; i++) {
+            test_vec[i] = (i + 1) * 4;
+        }
+        REQUIRE(test_vec.back() == 20);
+        REQUIRE(&(test_vec.back()) == &(test_vec[4]));
+    }
+
+}
+
