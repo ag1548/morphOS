@@ -44,18 +44,30 @@ public:
         resize(count, value);
     }
 
+    // Allocates new resources and duplicates other's data
     Vector(const Vector &other) {
         CRASH("NotImplemented");
     }
 
+    // Frees this's current resources, then duplicates other's data
     Vector &operator=(const Vector &other) {
-        CRASH("NotImplemented");
+        if (this != &other) {
+            clear();
+            reserve(other.m_capacity);
+            resize(other.m_size);
+            for (unsigned int i = 0; i < m_size; i++) {
+                at(i) = other.at(i);
+            }
+        }
+        return *this;
     }
 
+    // Steals other's pointers/handles and sets other to null
     Vector(Vector &&other) noexcept {
         CRASH("NotImplemented");
     }
 
+    // Frees this's current resources, steals other's, and nulls other
     Vector &operator=(Vector &&other) noexcept {
         CRASH("NotImplemented");
     }
@@ -79,25 +91,19 @@ public:
         }
         return m_data[pos];
     }
-    /*
-    // FIXME: Come back after the copy constructor is written so that you can `const Vector<_> vec_y(vec_x);
     const T &at(const unsigned int pos) const {
         if (pos >= m_size) {
             CRASH("Vector::at(const) received `pos` out-of-bounds: [%x]\n", pos);
         }
         return m_data[pos];
     }
-    */
 
     T &operator[](const unsigned int pos) {
         return m_data[pos];
     }
-    /*
-    // FIXME: Come back after the copy constructor is written so that you can `const Vector<_> vec_y(vec_x);
     const T &operator[](const unsigned int pos) const {
         return m_data[pos];
     };
-    */
 
     T &front() {
         if (!m_size) {
