@@ -217,3 +217,53 @@ TEST_CASE("Test resize()") {
 
 }
 
+TEST_CASE("Test assign()") {
+
+    SECTION("On Empty Vec - Grow") {
+
+        const unsigned int count = 7;
+        const unsigned int value = 8;
+
+        Vector<unsigned int> test_vec;
+        test_vec.assign(count, value);
+        REQUIRE(test_vec.size() == count);
+        REQUIRE(test_vec.capacity() >= count);
+        for (unsigned int i = 0; i < count; i++) {
+            REQUIRE(test_vec.at(i) == value);
+        }
+    }
+
+    SECTION("On Nonempty Vec - Grow") {
+
+        const unsigned int count = 10;
+        const unsigned int new_count = 30;
+        const unsigned int value = 12;
+
+        Vector<unsigned int> test_vec(count);
+        test_vec.assign(new_count, value);
+
+        REQUIRE(test_vec.size() == new_count);
+        REQUIRE(test_vec.capacity() >= new_count);
+        for (unsigned int i = 0; i < new_count; i++) {
+            REQUIRE(test_vec.at(i) == value);
+        }
+    }
+
+    SECTION("On Nonempty Vec - Shrink") {
+
+        const unsigned int count = 10;
+        const unsigned int new_count = 5;
+        const unsigned int value = 13;
+
+        Vector<unsigned int> test_vec(count);
+        test_vec.assign(new_count, value);
+
+        REQUIRE(test_vec.size() == new_count);
+        REQUIRE(test_vec.capacity() >= new_count);
+        for (unsigned int i = 0; i < new_count; i++) {
+            REQUIRE(test_vec.at(i) == value);
+        }
+    }
+
+}
+

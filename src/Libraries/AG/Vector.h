@@ -63,7 +63,14 @@ public:
         }
     }
 
-    // void assign(size_type count, const T &value);
+    void assign(const unsigned int count, const T &value) {
+        if (count != m_size) {
+            resize(count);
+        }
+        for (unsigned int i = 0; i < count; i++) {
+            m_data[i] = value;
+        }
+    }
 
     T &at(const unsigned int pos) {
         if (pos >= m_size) {
