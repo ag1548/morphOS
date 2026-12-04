@@ -51,7 +51,7 @@ TEST_CASE("Make a vector of length") {
 TEST_CASE("Vectors can be iterated") {
 
     const unsigned int count = 5;
-    Vector<unsigned int> test_vec(5);
+    Vector<unsigned int> test_vec(count);
 
     for (unsigned int i = 0; i < count; i++) {
         test_vec[i] = i * 3;
@@ -71,4 +71,28 @@ TEST_CASE("Vectors can be iterated") {
     SECTION("Should crash for negative index") {
         REQUIRE_THROWS(test_vec.at(-1));
     }
+}
+
+// Covered by other tests...
+// TEST_CASE("Test subscript operator") {
+//     ...
+// }
+
+TEST_CASE("Test front()") {
+
+    SECTION("On Empty Vec") {
+        Vector<unsigned int> test_vec;
+        REQUIRE_THROWS(test_vec.front());
+    }
+
+    SECTION("On Nonempty Vec") {
+        const unsigned int count = 5;
+        Vector<unsigned int> test_vec(count);
+        for (unsigned int i = 0; i < count; i++) {
+            test_vec[i] = (i + 1) * 3;
+        }
+        REQUIRE(test_vec.front() == 3);
+        REQUIRE(&(test_vec.front()) == &(test_vec[0]));
+    }
+
 }

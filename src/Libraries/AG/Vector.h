@@ -5,7 +5,7 @@
 #    include <common.h>
 #    include <heap/kmalloc.h>
 
-#else
+#else // ifdef CATCH2
 
 #    include <stdexcept>
 #    define CRASH(...) throw std::runtime_error("CRASH");
@@ -73,7 +73,7 @@ public:
         return m_data[pos];
     }
     /*
-    // Come back after the copy constructor is written so that you can `const Vector<_> vec_y(vec_x);
+    // FIXME: Come back after the copy constructor is written so that you can `const Vector<_> vec_y(vec_x);
     const T &at(const unsigned int pos) const {
         if (pos >= m_size) {
             CRASH("Vector::at(const) received `pos` out-of-bounds: [%x]\n", pos);
@@ -85,9 +85,12 @@ public:
     T &operator[](const unsigned int pos) {
         return m_data[pos];
     }
+    /*
+    // FIXME: Come back after the copy constructor is written so that you can `const Vector<_> vec_y(vec_x);
     const T &operator[](const unsigned int pos) const {
         return m_data[pos];
     };
+    */
 
     T &front() {
         if (!m_size) {
