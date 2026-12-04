@@ -290,17 +290,50 @@ TEST_CASE("Test pop_back()") {
         REQUIRE(test_vec.size() == 10);
         REQUIRE(test_vec.capacity() >= 10);
 
-        const unsigned int popped = test_vec.pop_back();
+        REQUIRE(test_vec.at(0) == 3);
+        REQUIRE(test_vec.at(1) == 6);
+        REQUIRE(test_vec.at(2) == 9);
+        REQUIRE(test_vec.at(3) == 12);
+        REQUIRE(test_vec.at(4) == 15);
+        REQUIRE(test_vec.at(5) == 18);
+        REQUIRE(test_vec.at(6) == 21);
+        REQUIRE(test_vec.at(7) == 24);
+        REQUIRE(test_vec.at(8) == 27);
+        REQUIRE(test_vec.at(9) == 30);
 
-        REQUIRE(popped == 30);
+        test_vec.pop_back();
+
         REQUIRE(test_vec.size() == 9);
         REQUIRE(test_vec.capacity() >= 9);
 
-        const unsigned int popped2 = test_vec.pop_back();
+        REQUIRE(test_vec.at(0) == 3);
+        REQUIRE(test_vec.at(1) == 6);
+        REQUIRE(test_vec.at(2) == 9);
+        REQUIRE(test_vec.at(3) == 12);
+        REQUIRE(test_vec.at(4) == 15);
+        REQUIRE(test_vec.at(5) == 18);
+        REQUIRE(test_vec.at(6) == 21);
+        REQUIRE(test_vec.at(7) == 24);
+        REQUIRE(test_vec.at(8) == 27);
 
-        REQUIRE(popped2 == 27);
+        REQUIRE_THROWS(test_vec.at(9));
+
+        test_vec.pop_back();
+
         REQUIRE(test_vec.size() == 8);
         REQUIRE(test_vec.capacity() >= 8);
+
+        REQUIRE(test_vec.at(0) == 3);
+        REQUIRE(test_vec.at(1) == 6);
+        REQUIRE(test_vec.at(2) == 9);
+        REQUIRE(test_vec.at(3) == 12);
+        REQUIRE(test_vec.at(4) == 15);
+        REQUIRE(test_vec.at(5) == 18);
+        REQUIRE(test_vec.at(6) == 21);
+        REQUIRE(test_vec.at(7) == 24);
+
+        REQUIRE_THROWS(test_vec.at(8));
+        REQUIRE_THROWS(test_vec.at(9));
     }
 
 }

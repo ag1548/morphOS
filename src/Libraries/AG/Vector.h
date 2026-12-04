@@ -167,14 +167,11 @@ public:
     // template<class... Args>
     // T &emplace_back(Args &&...args);
 
-    // NOTE: Will remove in next commit. `pop_back` does not return a value...
-    T pop_back() {
+    void pop_back() {
         if (!m_size) {
             CRASH("Vector::back received `pos` out-of-bounds\n");
         }
-        T tmp = m_data[m_size - 1];
         m_size -= 1;
-        return tmp;
     }
 
     void resize(unsigned int count) {
