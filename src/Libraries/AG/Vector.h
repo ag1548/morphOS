@@ -57,10 +57,7 @@ public:
     }
 
     ~Vector() {
-        if (m_data) {
-            kfree(m_data);
-            m_data = nullptr;
-        }
+        clear();
     }
 
     void assign(const unsigned int count, const T &value) {
@@ -159,7 +156,15 @@ public:
         return m_capacity;
     }
 
-    // void clear();
+    void clear() {
+        if (m_data) {
+            kfree(m_data);
+            m_data = nullptr;
+        }
+
+        m_size     = 0;
+        m_capacity = 0;
+    }
 
     // void push_back(const T &value);
     // void push_back(T &&value);

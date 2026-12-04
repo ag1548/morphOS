@@ -337,3 +337,50 @@ TEST_CASE("Test pop_back()") {
     }
 
 }
+
+TEST_CASE("Test clear()") {
+
+    SECTION("On Empty Vec - Should be all good...") {
+        Vector<unsigned int> test_vec;
+        test_vec.clear();
+    }
+
+    SECTION("On Nonempty Vec") {
+
+        const unsigned int count = 10;
+        Vector<unsigned int> test_vec(count);
+        for (unsigned int i = 0; i < count; i++) {
+            test_vec[i] = (i + 1) * 3;
+        }
+
+        REQUIRE(test_vec.size() == 10);
+        REQUIRE(test_vec.capacity() >= 10);
+
+        test_vec.clear();
+
+        REQUIRE(test_vec.data() == nullptr);
+        REQUIRE(test_vec.size() == 0);
+        REQUIRE(test_vec.capacity() == 0);
+    }
+
+    SECTION("On resized Vec") {
+
+        const unsigned int count = 10;
+        Vector<unsigned int> test_vec(count);
+        for (unsigned int i = 0; i < count; i++) {
+            test_vec[i] = (i + 1) * 3;
+        }
+
+        test_vec.resize(15);
+
+        REQUIRE(test_vec.size() == 15);
+        REQUIRE(test_vec.capacity() >= 15);
+
+        test_vec.clear();
+
+        REQUIRE(test_vec.data() == nullptr);
+        REQUIRE(test_vec.size() == 0);
+        REQUIRE(test_vec.capacity() == 0);
+    }
+
+}
