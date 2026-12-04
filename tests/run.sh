@@ -54,7 +54,12 @@ pushd $SCRIPT_DIR > /dev/null
             --durations yes
         )
 
-        ./${tests_main} "${TEST_OPTS[@]}"
+        TEST_OPTS_NO_REPORT=(
+            --use-colour yes
+        )
+
+        # ./${tests_main} "${TEST_OPTS[@]}"
+        ./${tests_main} "${TEST_OPTS_NO_REPORT[@]}"
     }
 
     remove() {

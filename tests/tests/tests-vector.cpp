@@ -45,3 +45,26 @@ TEST_CASE("Make an empty vector") {
     }
 
 }
+
+TEST_CASE("Make a vector of length...") {
+
+    using does_not_matter = int;
+    Vector<does_not_matter> vec(5);
+
+    SECTION("m_data is not null") {
+        REQUIRE(vec.data() != nullptr);
+    }
+
+    SECTION("m_size is 5") {
+        REQUIRE(vec.size() == 5);
+    }
+
+    SECTION("m_capacity is greater than or equal to 5") {
+        REQUIRE(vec.capacity() >= 5);
+    }
+
+    SECTION("empty reports FALSE") {
+        REQUIRE(vec.empty() == false);
+    }
+
+}
