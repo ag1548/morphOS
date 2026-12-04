@@ -2,29 +2,66 @@
 
 set -e
 
-binary_=main
+OBJS=objs
+TESTS=tests
+
+REPORT_NAME=TestReport.txt
+
+catch2_main=tests-main.cpp
+tests_main=tests-main
 
 export SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
 # echo $SCRIPT_DIR
-pushd $SCRIPT_DIR
+pushd $SCRIPT_DIR > /dev/null
+
+    compile_catch2() {
+        # Only do this once!
+        echo "Compiling catch2..."
+        g++                      \
+            -c ${catch2_main}    \
+            -o ${OBJS}/catch2.o  \
+
+    }
+
+    compile_tests() {
+        echo "Compiling tests..."
+        for f in ${TESTS}/*.cpp; do
+            echo "    - Compiling $f..."
+            GXX_OPTS=(
+                -c $f
+                -o ${OBJS}/$(basename $f .cpp).o
+                -I .
+            )
+            g++ "${GXX_OPTS[@]}"
+        done
+    }
 
     compile() {
-        echo "Compiling..."
-        g++ -o ${binary_} *.cpp
+        g++ ${OBJS}/*.o -o ${tests_main}
     }
 
     run() {
         echo "Running..."
-        ./${binary_} > TestReport.txt
+
+        TEST_OPTS=(
+            -o ${REPORT_NAME}
+            --use-colour no
+            --success
+            --durations yes
+        )
+
+        ./${tests_main} "${TEST_OPTS[@]}"
     }
 
     remove() {
         echo "Removing..."
-        rm ${binary_}
+        rm ${tests_main}
     }
 
+    # compile_catch2
+    compile_tests
     compile
     run
     remove
 
-popd
+popd > /dev/null
