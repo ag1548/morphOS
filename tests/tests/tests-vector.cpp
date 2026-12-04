@@ -22,3 +22,26 @@ TEST_CASE("Vectors can be constructed and iterated") {
         REQUIRE_THROWS(test_vec.at(count));
     }
 }
+
+TEST_CASE("Make an empty vector") {
+
+    using does_not_matter = int;
+    Vector<does_not_matter> vec;
+
+    SECTION("m_data is null") {
+        REQUIRE(vec.data() == nullptr);
+    }
+
+    SECTION("m_size is 0") {
+        REQUIRE(vec.size() == 0);
+    }
+
+    SECTION("m_capacity is 0") {
+        REQUIRE(vec.capacity() == 0);
+    }
+
+    SECTION("empty reports TRUE") {
+        REQUIRE(vec.empty() == true);
+    }
+
+}
