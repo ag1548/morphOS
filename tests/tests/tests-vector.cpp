@@ -1,5 +1,11 @@
 #include "catch.hpp"
 
+/*
+
+FIXME: Test non-primitive types...
+
+*/
+
 #include <AG/Vector.h>
 
 TEST_CASE("Make an empty vector") {
