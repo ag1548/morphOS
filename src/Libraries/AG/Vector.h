@@ -40,6 +40,10 @@ public:
         resize(count);
     }
 
+    Vector(const unsigned int count, const T &value) {
+        resize(count, value);
+    }
+
     Vector(const Vector &other) {
         CRASH("NotImplemented");
     }
@@ -253,7 +257,19 @@ public:
         m_size = new_size;
     }
 
-    // void swap(vector &other) noexcept;
+    void swap(Vector &other) noexcept {
+        T           *tmp_data     = other.data();
+        unsigned int tmp_size     = other.size();
+        unsigned int tmp_capacity = other.capacity();
+
+        other.m_data     = m_data;
+        other.m_size     = m_size;
+        other.m_capacity = m_capacity;
+
+        m_data     = tmp_data;
+        m_size     = tmp_size;
+        m_capacity = tmp_capacity;
+    }
 
     /*
 

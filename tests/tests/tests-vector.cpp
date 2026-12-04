@@ -524,3 +524,95 @@ TEST_CASE("Test resize(count, value)") {
         }
     }
 }
+
+TEST_CASE("Test swap") {
+
+    SECTION("On Empty Vecs") {
+        Vector<unsigned int> test_vec_1;
+        REQUIRE(test_vec_1.size() == 0);
+        REQUIRE(test_vec_1.capacity() == 0);
+
+        Vector<unsigned int> test_vec_2;
+        REQUIRE(test_vec_2.size() == 0);
+        REQUIRE(test_vec_2.capacity() == 0);
+
+        unsigned int *old_test_vec_1_data = test_vec_1.data();
+        unsigned int *old_test_vec_2_data = test_vec_2.data();
+
+        test_vec_1.swap(test_vec_2);
+
+        REQUIRE(test_vec_1.data() == old_test_vec_2_data);
+        REQUIRE(test_vec_1.size() == 0);
+        REQUIRE(test_vec_1.capacity() == 0);
+
+        REQUIRE(test_vec_2.data() == old_test_vec_1_data);
+        REQUIRE(test_vec_2.size() == 0);
+        REQUIRE(test_vec_2.capacity() == 0);
+    }
+
+    SECTION("On Empty Vec + Nonempty Vec") {
+        Vector<unsigned int> test_vec_1;
+        REQUIRE(test_vec_1.size() == 0);
+        REQUIRE(test_vec_1.capacity() == 0);
+        REQUIRE_THROWS(test_vec_1.at(0));
+
+        Vector<unsigned int> test_vec_2(10, 5);
+        REQUIRE(test_vec_2.size() == 10);
+        REQUIRE(test_vec_2.capacity() >= 10);
+        for (int i = 0; i < 10; i++) {
+            REQUIRE(test_vec_2.at(i) == 5);
+        }
+
+        unsigned int *old_test_vec_1_data = test_vec_1.data();
+        unsigned int *old_test_vec_2_data = test_vec_2.data();
+
+        test_vec_1.swap(test_vec_2);
+
+        REQUIRE(test_vec_1.data() == old_test_vec_2_data);
+        REQUIRE(test_vec_1.size() == 10);
+        REQUIRE(test_vec_1.capacity() == 10);
+        for (int i = 0; i < 10; i++) {
+            REQUIRE(test_vec_1.at(i) == 5);
+        }
+
+        REQUIRE(test_vec_2.data() == old_test_vec_1_data);
+        REQUIRE(test_vec_2.size() == 0);
+        REQUIRE(test_vec_2.capacity() == 0);
+        REQUIRE_THROWS(test_vec_2.at(0));
+    }
+
+    SECTION("On Nonempty Vec + Nonempty Vec") {
+        Vector<unsigned int> test_vec_1(20, 26);
+        REQUIRE(test_vec_1.size() == 20);
+        REQUIRE(test_vec_1.capacity() >= 20);
+        for (int i = 0; i < 20; i++) {
+            REQUIRE(test_vec_1.at(i) == 26);
+        }
+
+        Vector<unsigned int> test_vec_2(10, 7);
+        REQUIRE(test_vec_2.size() == 10);
+        REQUIRE(test_vec_2.capacity() >= 10);
+        for (int i = 0; i < 10; i++) {
+            REQUIRE(test_vec_2.at(i) == 7);
+        }
+
+        unsigned int *old_test_vec_1_data = test_vec_1.data();
+        unsigned int *old_test_vec_2_data = test_vec_2.data();
+
+        test_vec_1.swap(test_vec_2);
+
+        REQUIRE(test_vec_1.data() == old_test_vec_2_data);
+        REQUIRE(test_vec_1.size() == 10);
+        REQUIRE(test_vec_1.capacity() == 10);
+        for (int i = 0; i < 10; i++) {
+            REQUIRE(test_vec_1.at(i) == 7);
+        }
+
+        REQUIRE(test_vec_2.data() == old_test_vec_1_data);
+        REQUIRE(test_vec_2.size() == 20);
+        REQUIRE(test_vec_2.capacity() == 20);
+        for (int i = 0; i < 20; i++) {
+            REQUIRE(test_vec_2.at(i) == 26);
+        }
+    }
+}
