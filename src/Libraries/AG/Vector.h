@@ -45,8 +45,15 @@ public:
     }
 
     // Allocates new resources and duplicates other's data
-    Vector(const Vector &other) {
-        CRASH("NotImplemented");
+    Vector(const Vector &other)
+        : m_data(nullptr)
+        , m_size(0)
+        , m_capacity(0) {
+        reserve(other.m_capacity);
+        resize(other.m_size);
+        for (unsigned int i = 0; i < m_size; i++) {
+            at(i) = other.at(i);
+        }
     }
 
     // Frees this's current resources, then duplicates other's data
@@ -176,8 +183,10 @@ public:
         }
 
         // Deallocate old data
-        kfree(m_data);
-        m_data = nullptr;
+        if (m_data) {
+            kfree(m_data);
+            m_data = nullptr;
+        }
 
         // Point to the new data
         m_data = new_data;

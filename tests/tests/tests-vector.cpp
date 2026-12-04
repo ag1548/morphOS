@@ -661,3 +661,37 @@ TEST_CASE("Test copy assignment") {
         REQUIRE(test_vec_1.data() != test_vec_2.data());
     }
 }
+
+TEST_CASE("Test copy constructor") {
+
+    SECTION("Data should be copied") {
+
+        // Setup 1
+        Vector<unsigned int> test_vec_1(10, 11);
+        REQUIRE(test_vec_1.size() == 10);
+        REQUIRE(test_vec_1.capacity() >= 10);
+        for (unsigned int i = 0; i < 10; i++) {
+            REQUIRE(test_vec_1.at(i) == 11);
+        }
+
+        // Copy Construct
+        Vector<unsigned int> test_vec_2(test_vec_1);
+
+        // Ensure they don't point to the same place
+        REQUIRE(test_vec_1.data() != test_vec_2.data());
+
+        // Vec1 should still be the same
+        REQUIRE(test_vec_1.size() == 10);
+        REQUIRE(test_vec_1.capacity() >= 10);
+        for (unsigned int i = 0; i < 10; i++) {
+            REQUIRE(test_vec_1.at(i) == 11);
+        }
+
+        // Vec2 should now equal in value to Vec1
+        REQUIRE(test_vec_2.size() == 10);
+        REQUIRE(test_vec_2.capacity() >= 10);
+        for (unsigned int i = 0; i < 10; i++) {
+            REQUIRE(test_vec_2.at(i) == 11);
+        }
+    }
+}
