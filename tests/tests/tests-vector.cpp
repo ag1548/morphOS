@@ -178,3 +178,42 @@ TEST_CASE("Test capacity()") {
     }
 
 }
+
+TEST_CASE("Test resize()") {
+
+    SECTION("On Empty Vec - Grow") {
+        Vector<unsigned int> test_vec;
+        REQUIRE(test_vec.size() == 0);
+        REQUIRE(test_vec.capacity() == 0);
+
+        test_vec.resize(20);
+        REQUIRE(test_vec.size() == 20);
+        REQUIRE(test_vec.capacity() >= 20);
+    }
+
+    SECTION("On Nonempty Vec - Grow") {
+        const unsigned int count = 10;
+        Vector<unsigned int> test_vec(count);
+
+        REQUIRE(test_vec.size() == 10);
+        REQUIRE(test_vec.capacity() >= 10);
+
+        test_vec.resize(30);
+        REQUIRE(test_vec.size() == 30);
+        REQUIRE(test_vec.capacity() >= 30);
+    }
+
+    SECTION("On Nonempty Vec - Shrink") {
+        const unsigned int count = 10;
+        Vector<unsigned int> test_vec(count);
+
+        REQUIRE(test_vec.size() == 10);
+        REQUIRE(test_vec.capacity() >= 10);
+
+        test_vec.resize(5);
+        REQUIRE(test_vec.size() == 5);
+        REQUIRE(test_vec.capacity() >= 5);
+    }
+
+}
+

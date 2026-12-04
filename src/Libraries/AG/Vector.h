@@ -9,7 +9,6 @@
 
 #    include <stdexcept>
 #    define CRASH(...) throw std::runtime_error("CRASH");
-// #    define INFO(...) # Catch2 defines "INFO"
 
 #    define kfree      free
 #    define kmalloc    malloc
@@ -165,12 +164,11 @@ public:
 
     void resize(unsigned int count) {
 
-        // Nothing to do if can already accommodate
+        // Nothing to do if can already accommodate; just set size
         if (count <= m_capacity) {
+            m_size = count;
             return;
         }
-
-        INFO("Making new `Vector` to accommodate new size...\n");
 
         // Allocate new space
         T *new_data = static_cast<T *>(kmalloc(sizeof(T) * count));
