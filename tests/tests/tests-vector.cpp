@@ -134,4 +134,17 @@ TEST_CASE("Test data()") {
 
 }
 
+TEST_CASE("Test empty()") {
 
+    SECTION("On Empty Vec") {
+        Vector<unsigned int> test_vec;
+        REQUIRE(test_vec.empty() == true);
+    }
+
+    SECTION("On Nonempty Vec") {
+        const unsigned int count = 5;
+        Vector<unsigned int> test_vec(count);
+        REQUIRE(test_vec.empty() == false);
+    }
+
+}
