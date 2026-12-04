@@ -2,27 +2,6 @@
 
 #include <AG/Vector.h>
 
-TEST_CASE("Vectors can be constructed and iterated") {
-
-    const unsigned int count = 5;
-    Vector<unsigned int> test_vec(5);
-
-    SECTION("Can iterate through the vector") {
-        for (unsigned int i = 0; i < count; i++) {
-            test_vec[i] = i * 3;
-        }
-
-        for (unsigned int i = 0; i < count; i++) {
-            const unsigned int result = i * 3;
-            REQUIRE(test_vec[i] == result);
-        }
-    }
-
-    SECTION("Should crash") {
-        REQUIRE_THROWS(test_vec.at(count));
-    }
-}
-
 TEST_CASE("Make an empty vector") {
 
     using does_not_matter = int;
@@ -46,7 +25,7 @@ TEST_CASE("Make an empty vector") {
 
 }
 
-TEST_CASE("Make a vector of length...") {
+TEST_CASE("Make a vector of length") {
 
     using does_not_matter = int;
     Vector<does_not_matter> vec(5);
@@ -67,4 +46,29 @@ TEST_CASE("Make a vector of length...") {
         REQUIRE(vec.empty() == false);
     }
 
+}
+
+TEST_CASE("Vectors can be iterated") {
+
+    const unsigned int count = 5;
+    Vector<unsigned int> test_vec(5);
+
+    for (unsigned int i = 0; i < count; i++) {
+        test_vec[i] = i * 3;
+    }
+
+    SECTION("Can iterate through the vector") {
+        for (unsigned int i = 0; i < count; i++) {
+            const unsigned int result = i * 3;
+            REQUIRE(test_vec[i] == result);
+        }
+    }
+
+    SECTION("Should crash") {
+        REQUIRE_THROWS(test_vec.at(count));
+    }
+
+    SECTION("Should crash for negative index") {
+        REQUIRE_THROWS(test_vec.at(-1));
+    }
 }

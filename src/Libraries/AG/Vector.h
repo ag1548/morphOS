@@ -41,12 +41,6 @@ public:
         resize(count);
     }
 
-    /*
-
-    Copy/Move Constructors/Assignments
-
-    */
-
     Vector(const Vector &other) {
         CRASH("NotImplemented");
     }
@@ -78,12 +72,15 @@ public:
         }
         return m_data[pos];
     }
+    /*
+    // Come back after the copy constructor is written so that you can `const Vector<_> vec_y(vec_x);
     const T &at(const unsigned int pos) const {
         if (pos >= m_size) {
             CRASH("Vector::at(const) received `pos` out-of-bounds: [%x]\n", pos);
         }
         return m_data[pos];
     }
+    */
 
     T &operator[](const unsigned int pos) {
         return m_data[pos];
