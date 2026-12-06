@@ -171,8 +171,7 @@ public:
     }
 
     unsigned int max_size() const {
-        // FIXME
-        CRASH("NotImplemented");
+        CRASH("NotImplemented\n");
     }
 
     void reserve(unsigned int new_cap) {
@@ -235,8 +234,10 @@ public:
         at(i) = value;
     }
 
-    // template<class... Args>
-    // T &emplace_back(Args &&...args);
+    template<class... Args>
+    T &emplace_back(Args &&...args) {
+        CRASH("NotImplemented\n");
+    }
 
     void pop_back() {
         if (!m_size) {
