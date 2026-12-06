@@ -74,7 +74,8 @@ x86:
                     "\\ /      ._ _ _  ___  _ _  ___ | |_ | . |/ __>  (\\/) \n"   \
                     "(oo)ooo  | ' ' |/ . \\| '_>| . \\| . || | |\\__ \\   )(  \n" \
                     " ||||||  |_|_|_|\\___/|_|  |  _/|_|_|\\___'<___/  (/\\) \n"  \
-                    "                          |_|                    \n"
+                    "                          |_|                    \n"         \
+                    "====================================================\n"
 
 static void itoa(char *buf, int base, int d);
 static void cls(void);
@@ -370,7 +371,8 @@ static void print_multiboot_info() {
     if (CHECK_FLAG(mbi->flags, 3)) {
 
         multiboot_module_t *mod;
-        int                 i;
+        (void)mod;
+        int i;
 
         INFO("mods_count = %d, mods_addr = 0x%x\n", (int)mbi->mods_count, (int)mbi->mods_addr);
         for (i = 0, mod = (multiboot_module_t *)mbi->mods_addr; i < (int)mbi->mods_count; i++, mod++) {
@@ -386,7 +388,9 @@ static void print_multiboot_info() {
 
     /* Is the section header table of ELF valid? */
     if (CHECK_FLAG(mbi->flags, 5)) {
+
         multiboot_elf_section_header_table_t *multiboot_elf_sec = &(mbi->u.elf_sec);
+        (void)multiboot_elf_sec;
 
         INFO("multiboot_elf_sec: "
              "num = %u, "
@@ -422,7 +426,7 @@ extern "C" void cmain() {
 
     hide_text_cursor();
 
-    debug_out(WELCOME_STR "\n");
+    kprintf(WELCOME_STR "\n");
 
     print_multiboot_info();
 

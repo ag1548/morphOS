@@ -27,6 +27,16 @@
         printf("[[ INFO ]] " __VA_ARGS__);    \
         debug_out("[[ INFO ]] " __VA_ARGS__); \
     } while (0)
+#undef INFO
+#define INFO(...)
+
+#define INFO_NO_HEADER(...)     \
+    do {                        \
+        printf(__VA_ARGS__);    \
+        debug_out(__VA_ARGS__); \
+    } while (0)
+#undef INFO_NO_HEADER
+#define INFO_NO_HEADER(...)
 
 #define WARN(...)                             \
     do {                                      \

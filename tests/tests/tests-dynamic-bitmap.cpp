@@ -1,7 +1,7 @@
 #include "catch.hpp"
 
-#include <iostream>
 #include <iomanip>
+#include <iostream>
 
 /*
 

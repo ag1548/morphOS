@@ -97,8 +97,8 @@ void *kmalloc(size_t n) {
 
 void kfree(void *ptr) {
 
-    const unsigned int address = reinterpret_cast<unsigned int>(ptr);
-    INFO("    Freeing bytes at 0x%x\n", address);
+    // const unsigned int address = reinterpret_cast<unsigned int>(ptr);
+    // INFO("    Freeing bytes at 0x%x\n", address);
 
     if (!ptr) {
 

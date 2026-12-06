@@ -46,8 +46,8 @@ void print_memory_map() {
     multiboot_memory_map_t *mmap;
 
     INFO("mmap_addr = 0x%x, ", (unsigned)mbi->mmap_addr);
-    kprintf("mmap_length = 0x%x", (unsigned)mbi->mmap_length);
-    kprintf("\n");
+    INFO_NO_HEADER("mmap_length = 0x%x", (unsigned)mbi->mmap_length);
+    INFO_NO_HEADER("\n");
 
     for (mmap = (multiboot_memory_map_t *)mbi->mmap_addr;
          (unsigned long)mmap < mbi->mmap_addr + mbi->mmap_length;
@@ -75,10 +75,10 @@ void print_memory_map() {
         }
 
         INFO(" size = 0x%x,", (unsigned)mmap->size);
-        kprintf(" base_addr = 0x%x%08x,", (unsigned)(mmap->addr >> 32), (unsigned)(mmap->addr & 0xffffffff));
-        kprintf(" length = 0x%x%08x,", (unsigned)(mmap->len >> 32), (unsigned)(mmap->len & 0xffffffff));
-        kprintf(" type = 0x%x", (unsigned)mmap->type);
-        kprintf("\n");
+        INFO_NO_HEADER(" base_addr = 0x%x%08x,", (unsigned)(mmap->addr >> 32), (unsigned)(mmap->addr & 0xffffffff));
+        INFO_NO_HEADER(" length = 0x%x%08x,", (unsigned)(mmap->len >> 32), (unsigned)(mmap->len & 0xffffffff));
+        INFO_NO_HEADER(" type = 0x%x", (unsigned)mmap->type);
+        INFO_NO_HEADER("\n");
     }
 }
 
@@ -107,7 +107,7 @@ void align_memory_map_regions_to_page_boundaries() {
         // Align memory map page start
         if ((unsigned int)mmap->addr % PAGE_SIZE != 0) {
             INFO("    PAGE_START: mmap->addr start not aligned to page size. Realigning...\n");
-            kprintf("        - %x -> ", (unsigned int)mmap->addr);
+            INFO_NO_HEADER("        - %x -> ", (unsigned int)mmap->addr);
             unsigned int extra_bytes  = PAGE_SIZE - (unsigned int)mmap->addr % PAGE_SIZE;
             mmap->addr               += extra_bytes;
             mmap->len                -= extra_bytes;
@@ -120,7 +120,7 @@ void align_memory_map_regions_to_page_boundaries() {
             INFO("    PAGE_END: mmap->len not aligned to page size. Realigning...\n");
             INFO("        - %x -> ", (unsigned int)mmap->len);
             mmap->len -= mmap->len % PAGE_SIZE;
-            kprintf("%x\n", (unsigned int)mmap->len);
+            INFO_NO_HEADER("%x\n", (unsigned int)mmap->len);
             INFO("    DONE!\n");
         }
     }

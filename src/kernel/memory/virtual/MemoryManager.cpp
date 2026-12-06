@@ -109,7 +109,7 @@ void move_pdpt_into_cr3() {
                  :
                  : "r"(vmds)
                  : "memory");
-    kprintf("DONE!\n", vmds);
+    INFO_NO_HEADER("DONE!\n", vmds);
 }
 
 /*
@@ -130,7 +130,7 @@ void turn_on_physical_address_extension() {
                 : "eax", "cc", "memory");
     // clang-format on
 
-    kprintf("DONE!\n");
+    INFO_NO_HEADER("DONE!\n");
 }
 
 /*
@@ -161,7 +161,7 @@ void turn_on_paging() {
                      : "eax", "memory");
     // clang-format on
 
-    kprintf("DONE!\n");
+    INFO_NO_HEADER("DONE!\n");
 }
 
 void flush_tlb(VirtualAddress vaddr) {

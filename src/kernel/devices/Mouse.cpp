@@ -164,8 +164,10 @@ void initialize_mouse() {
     write(PS2_STATUS_PORT, MOUSE_WRITE_DATA);
     write(PS2_DATA_PORT, MOUSE_CMD_GET_MOUSEID);
     ack();
+
     unsigned char id = read();
-    INFO("Mouse ID: %x\n", id);
+    (void)id;
+    // INFO("Mouse ID: %x\n", id);
 }
 
 void init_state() {

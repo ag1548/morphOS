@@ -388,14 +388,7 @@ asm(
     "_exception20_timer_tick_entry:\n\t"
     "call _exception20_timer_tick\n\t"
     "iret\n\t");
-static unsigned int value = 0;
-extern "C" void     _exception20_timer_tick() {
-    value += 1;
-    if ((value % 1000) == 999) {
-        // kprintf("INT_0x20: PIT - Timer tick %x\n", value);
-        kprintf("INT_0x20: PIT - Timer tick\n");
-        value = 0;
-    }
+extern "C" void _exception20_timer_tick() {
     // CPU::print_control_registers_and_hang();
     PIC::send_end_of_interrupt(PIC_TIMER_TICK);
 }

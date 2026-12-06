@@ -101,13 +101,13 @@ public:
     void set_pd_present(const unsigned int idx) {
         INFO("    PDPT::set_pd_present[%x]     = 0x%08x%08x -> ", idx, (unsigned int)(pd_ptrs[idx] >> 32), (unsigned int)(pd_ptrs[idx] & 0xFFFFFFFF));
         pd_ptrs[idx] |= PAGE_PRESENT;
-        kprintf("0x%08x%08x\n", (unsigned int)(pd_ptrs[idx] >> 32), (unsigned int)(pd_ptrs[idx] & 0xFFFFFFFF));
+        INFO_NO_HEADER("0x%08x%08x\n", (unsigned int)(pd_ptrs[idx] >> 32), (unsigned int)(pd_ptrs[idx] & 0xFFFFFFFF));
     }
 
     void set_pd_not_present(const unsigned int idx) {
         INFO("    PDPT::set_pd_not_present[%x] = 0x%08x%08x -> ", idx, (unsigned int)(pd_ptrs[idx] >> 32), (unsigned int)(pd_ptrs[idx] & 0xFFFFFFFF));
         pd_ptrs[idx] &= ~(PAGE_PRESENT);
-        kprintf("0x%08x%08x\n", (unsigned int)(pd_ptrs[idx] >> 32), (unsigned int)(pd_ptrs[idx] & 0xFFFFFFFF));
+        INFO_NO_HEADER("0x%08x%08x\n", (unsigned int)(pd_ptrs[idx] >> 32), (unsigned int)(pd_ptrs[idx] & 0xFFFFFFFF));
     }
 
 private:
