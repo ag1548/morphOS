@@ -246,6 +246,12 @@ struct multiboot_apm_info {
     multiboot_uint16_t dseg_len;
 };
 
+namespace Multiboot {
+
+void init();
+
+}
+
 #endif /* ! __cplusplus */
 
 #endif /* ! MULTIBOOT_HEADER */

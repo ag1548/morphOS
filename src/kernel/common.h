@@ -1,6 +1,7 @@
 #pragma once
 
 #include <arch/i386/CPU.h>
+#include <Console.h>
 
 #define RED    "\033[31m"
 #define GREEN  "\033[32m"
@@ -47,7 +48,6 @@
     } while (0)
 
 extern "C" void printf(const char *format, ...);
-void            debug_out(const char *format, ...);
 
 #define KB                     1024u
 #define MB                     (KB * KB)
