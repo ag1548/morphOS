@@ -64,6 +64,8 @@ public:
         return (bits[byte_idx] >> bit_idx_in_byte) & 1u;
     }
 
+    unsigned char *data() const { return bits; }
+
 private:
     void assert_byte_index_in_range(const unsigned int byte_idx) const {
         const bool byte_idx_out_of_range = byte_idx >= N;

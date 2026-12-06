@@ -25,6 +25,7 @@ public:
     }
 
     DynamicBitmap(const DynamicBitmap &other) {
+        N    = other.N;
         bits = new unsigned char[other.N];
         for (unsigned int i = 0; i < other.N; i++) {
             bits[i] = other.bits[i];
@@ -37,6 +38,7 @@ public:
                 delete[] bits;
                 bits = nullptr;
             }
+            N    = other.N;
             bits = new unsigned char[other.N];
             for (unsigned int i = 0; i < other.N; i++) {
                 bits[i] = other.bits[i];
@@ -112,6 +114,8 @@ public:
 
         return (bits[byte_idx] >> bit_idx_in_byte) & 1u;
     }
+
+    unsigned char *data() const { return bits; }
 
 private:
     void assert_byte_index_in_range(const unsigned int byte_idx) const {
