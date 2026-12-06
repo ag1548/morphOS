@@ -120,6 +120,9 @@ static void start_new_line() {
 static bool start_new_line_on_next_char = false;
 static void putchar(int c) {
     if (c == '\n' || c == '\r') {
+        if (start_new_line_on_next_char) {
+            start_new_line();
+        }
         start_new_line_on_next_char = true;
         return;
     }
