@@ -10,6 +10,7 @@
 #include <heap/kmalloc.h>
 #include <memory/FrameAllocator.h>
 #include <memory/virtual/MemoryManager.h>
+#include <Shell.h>
 
 #define WELCOME_STR "                                _    ___  ___     \\/ \n"    \
                     "\\ /      ._ _ _  ___  _ _  ___ | |_ | . |/ __>  (\\/) \n"   \
@@ -41,5 +42,8 @@ extern "C" void cmain() {
     Mouse::init();
 
     CPU::set_interrupt_flag();
+
+    Shell::init();
+
     CPU::idle_loop();
 }

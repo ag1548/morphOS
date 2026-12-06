@@ -3,6 +3,12 @@
 namespace Console {
 
 void debug_out(const char *format, ...);
+
+void hide_text_cursor();
+void show_text_cursor(unsigned char scanline_start, unsigned char scanline_end);
+void move_text_cursor(unsigned int row, unsigned int column);
+
+void cls();
 void init();
 
 } // namespace Console

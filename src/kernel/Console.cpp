@@ -1,5 +1,6 @@
 #include <Console.h>
 
+#include <common.h>
 #include <IO.h>
 
 #define WHITE_FG 0b00001111
@@ -15,7 +16,7 @@ static int                     ypos;
 static volatile unsigned char *video;
 
 static void itoa(char *buf, int base, int d);
-static void cls(void);
+void        cls(void);
 
 void debug_out_putchar(int c) {
     unsigned char c_ = static_cast<unsigned char>(c);
@@ -241,29 +242,95 @@ extern "C" void printf(const char *format, ...) {
     }
 }
 
-static void cls(void) {
+void cls(void) {
 
     video = (unsigned char *)VIDEO;
 
-    for (int i = 0; i < COLUMNS * LINES * 2; i++) {
-        *(video + i) = 0;
+    for (int i = 0; i < COLUMNS * LINES * 2; i += 2) {
+        *(video + i)     = 0;
+        *(video + i + 1) = WHITE_FG;
     }
 
     xpos = 0;
     ypos = 0;
 }
 
-static void hide_text_cursor() {
-    // FIXME: Don't use magic values
-    IO::outb(0x3D4, 0x0A);
-    IO::outb(0x3D5, 0x20);
+/*
+
+TODO: Needs to be verified
+
+Start scanline bit layout
+=========================
+
+┌────────────┬───────┬───────────┐
+│7          6│   5   │4         0│
+│  Reserved  │Disable│   Start   │
+│            │       │ scanline  │
+└────────────┴───────┴───────────┘
+
+End scanline bit layout
+=========================
+
+┌────────┬────────┬──────────┐
+│   7    │6      5│4        0│
+│Reserved│ Cursor │   End    │
+│        │  Skew  │ scanline │
+└────────┴────────┴──────────┘
+
+*/
+
+#define CURSOR_INDEX_PORT                   0x3D4
+#define CURSOR_DATA_PORT                    0x3D5
+
+#define CURSOR_START_SCANLINE_AND_DISABLE   0x0A
+#define CURSOR_END_SCANLINE                 0x0B
+
+#define CURSOR_LOCATION_HIGH                0x0E
+#define CURSOR_LOCATION_LOW                 0x0F
+
+#define CURSOR_DISABLE                      (1u << 5)
+
+#define CURSOR_START_SCANLINE_RESERVED_MASK 0xC0
+#define CURSOR_END_SCANLINE_RESERVED_MASK   0xE0
+
+[[maybe_unused]] void hide_text_cursor() {
+    IO::outb(CURSOR_INDEX_PORT, CURSOR_START_SCANLINE_AND_DISABLE);
+    IO::outb(CURSOR_DATA_PORT, CURSOR_DISABLE);
+}
+
+[[maybe_unused]] void show_text_cursor(unsigned char scanline_start, unsigned char scanline_end) {
+
+    IO::outb(CURSOR_INDEX_PORT, CURSOR_START_SCANLINE_AND_DISABLE);
+    const unsigned char current_scanline_start = IO::inb(CURSOR_DATA_PORT) & CURSOR_START_SCANLINE_RESERVED_MASK; // Clears bit 5 - cursor disable
+    IO::outb(CURSOR_DATA_PORT, current_scanline_start | scanline_start);
+
+    IO::outb(CURSOR_INDEX_PORT, CURSOR_END_SCANLINE);
+    const unsigned char current_scanline_end = IO::inb(CURSOR_DATA_PORT) & CURSOR_END_SCANLINE_RESERVED_MASK;
+    IO::outb(CURSOR_DATA_PORT, current_scanline_end | scanline_end);
+}
+
+[[maybe_unused]] void move_text_cursor(unsigned int row, unsigned int column) {
+
+    if (row >= LINES) {
+        CRASH("row >= LINES : row(%d),LINES(%d)\n", row, LINES);
+    }
+
+    if (column >= COLUMNS) {
+        CRASH("column >= COLUMNS : column(%d),COLUMNS(%d)\n", column, COLUMNS);
+    }
+
+    const unsigned int pos = row * COLUMNS + column;
+
+    IO::outb(CURSOR_INDEX_PORT, CURSOR_LOCATION_LOW);
+    IO::outb(CURSOR_DATA_PORT, static_cast<unsigned char>(pos & 0xFF));
+
+    IO::outb(CURSOR_INDEX_PORT, CURSOR_LOCATION_HIGH);
+    IO::outb(CURSOR_DATA_PORT, static_cast<unsigned char>((pos >> 8) & 0xFF));
 }
 
 void init() {
 
     cls();
-
-    hide_text_cursor();
 }
 
 } // namespace Console
