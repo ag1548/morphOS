@@ -693,7 +693,7 @@ TEST_CASE("Test copy assignment") {
         // Ensure they don't point to the same place
         REQUIRE(test_vec_1.data() != test_vec_2.data());
 
-        // Assign
+        // Copy Assign
         test_vec_2 = test_vec_1;
 
         // Vec1 should still be the same
@@ -770,6 +770,46 @@ TEST_CASE("Test copy constructor") {
         for (unsigned int i = 0; i < 10; i++) {
             REQUIRE(test_vec_1.at(i) == 11);
         }
+
+        // Vec2 should now equal in value to Vec1
+        REQUIRE(test_vec_2.size() == 10);
+        REQUIRE(test_vec_2.capacity() >= 10);
+        for (unsigned int i = 0; i < 10; i++) {
+            REQUIRE(test_vec_2.at(i) == 11);
+        }
+    }
+}
+
+TEST_CASE("Test move assignment") {
+
+    SECTION("Data should be stolen") {
+
+        // Setup 1
+        Vector<unsigned int> test_vec_1(10, 11);
+        REQUIRE(test_vec_1.size() == 10);
+        REQUIRE(test_vec_1.capacity() >= 10);
+        for (unsigned int i = 0; i < 10; i++) {
+            REQUIRE(test_vec_1.at(i) == 11);
+        }
+
+        // Setup 2
+        Vector<unsigned int> test_vec_2(20, 22);
+        REQUIRE(test_vec_2.size() == 20);
+        REQUIRE(test_vec_2.capacity() >= 20);
+        for (unsigned int i = 0; i < 20; i++) {
+            REQUIRE(test_vec_2.at(i) == 22);
+        }
+
+        // Ensure they don't point to the same place
+        REQUIRE(test_vec_1.data() != test_vec_2.data());
+
+        // Move assign
+        test_vec_2 = static_cast<Vector<unsigned int> &&>(test_vec_1);
+
+        // Vec1 should now be nulled
+        REQUIRE(test_vec_1.size() == 0);
+        REQUIRE(test_vec_1.capacity() == 0);
+        REQUIRE(test_vec_1.data() == nullptr);
 
         // Vec2 should now equal in value to Vec1
         REQUIRE(test_vec_2.size() == 10);
