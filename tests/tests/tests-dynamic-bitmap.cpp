@@ -270,9 +270,6 @@ TEST_CASE("Special Member Functions") {
 
         DynamicBitmap other_char_bitmap = static_cast<DynamicBitmap &&>(double_char_bitmap);
 
-        WARN("other_char_bitmap.bit_at(0) == 1u ? " << (other_char_bitmap.bit_at(0) == 1u));
-        WARN("other_char_bitmap.bit_at(0)       ? " << other_char_bitmap.bit_at(0));
-
         REQUIRE(other_char_bitmap.bit_at(0) == 1u);
         REQUIRE(other_char_bitmap.bit_at(1) == 0u);
         REQUIRE(other_char_bitmap.bit_at(2) == 1u);
