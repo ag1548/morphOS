@@ -70,7 +70,7 @@ TEST_CASE("2-char Bitmap") {
         REQUIRE(double_char_bitmap.size_bits() == 16);
     }
 
-    SECTION("test Reset") {
+    SECTION("test reset") {
         double_char_bitmap.set_bit_at(0);
         double_char_bitmap.set_bit_at(1);
         double_char_bitmap.set_bit_at(2);
@@ -124,5 +124,11 @@ TEST_CASE("2-char Bitmap") {
                 }
             }
         }
+    }
+
+    SECTION("test assertions") {
+        REQUIRE_THROWS(double_char_bitmap.clear_bit_at(16));
+        REQUIRE_THROWS(double_char_bitmap.set_bit_at(16));
+        REQUIRE_THROWS(double_char_bitmap.bit_at(16));
     }
 }
