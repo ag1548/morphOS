@@ -19,7 +19,8 @@ void handle_interrupt() {
         }
 
         unsigned char data = IO::inb(PS2_DATA_PORT);
-        kprintf("Keyboard Byte Received! %x\n", data);
+        (void)data;
+        // kprintf("Keyboard Byte Received! %x\n", data);
     }
 }
 

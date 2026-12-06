@@ -75,7 +75,11 @@ void handle_mouse_packet() {
     const unsigned char x     = mouse_packet[1];
     const unsigned char y     = mouse_packet[2];
 
-    kprintf("Mouse Packet Received! (1) - %x (2) - %x (3) - %x\n", flags, x, y);
+    (void)flags;
+    (void)x;
+    (void)y;
+
+    // kprintf("Mouse Packet Received! (1) - %x (2) - %x (3) - %x\n", flags, x, y);
 
     reset_mouse_packet();
 }
