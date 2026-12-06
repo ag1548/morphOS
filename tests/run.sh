@@ -25,7 +25,7 @@ pushd $SCRIPT_DIR > /dev/null
 
     compile_tests() {
         # Remove old objects
-        rm objs/tests*.o
+        rm objs/tests*.o 2>/dev/null || true
 
         echo "Compiling tests..."
         for f in ${TESTS}/*.cpp; do
