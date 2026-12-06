@@ -24,6 +24,9 @@ pushd $SCRIPT_DIR > /dev/null
     }
 
     compile_tests() {
+        # Remove old objects
+        rm objs/tests*.o
+
         echo "Compiling tests..."
         for f in ${TESTS}/*.cpp; do
             echo "    - Compiling $f..."
@@ -32,7 +35,7 @@ pushd $SCRIPT_DIR > /dev/null
                 -c $f
                 -o ${OBJS}/$(basename $f .cpp).o
                 -I .
-                -I ../src/kernel
+                # -I ../src/kernel
                 -I ../src/Libraries
                 # -I ../src/Libraries/LibC # Seems to override <sys/types.h>?
             )

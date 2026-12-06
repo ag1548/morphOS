@@ -1,8 +1,19 @@
 #pragma once
 
-#include <arch/i386/CPU.h>
-#include <common.h>
-#include <sys/types.h>
+#ifdef __morphos__
+
+#    include <arch/i386/CPU.h>
+#    include <common.h>
+#    include <sys/types.h>
+
+#else // ifdef CATCH2
+
+#    include <stdexcept>
+#    define CRASH(...)             throw std::runtime_error("CRASH");
+
+#    define BITS_PER_UNSIGNED_CHAR 8u
+
+#endif
 
 /*
 
