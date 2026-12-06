@@ -848,3 +848,46 @@ TEST_CASE("Test move constructor") {
         }
     }
 }
+
+TEST_CASE("Test push back") {
+
+    SECTION("Data should be appended") {
+
+        Vector<unsigned int> test_vec_1(10, 11);
+        REQUIRE(test_vec_1.size() == 10);
+        REQUIRE(test_vec_1.capacity() >= 10);
+        for (unsigned int i = 0; i < 10; i++) {
+            REQUIRE(test_vec_1.at(i) == 11);
+        }
+
+        unsigned int x = 13;
+        test_vec_1.push_back(x);
+
+        REQUIRE(test_vec_1.size() == 11);
+        REQUIRE(test_vec_1.capacity() >= 11);
+        for (unsigned int i = 0; i < 10; i++) {
+            REQUIRE(test_vec_1.at(i) == 11);
+        }
+        REQUIRE(test_vec_1.at(10) == 13);
+    }
+
+    SECTION("Data should be appended (rvalue ref)") {
+
+        // Setup 1
+        Vector<unsigned int> test_vec_1(10, 11);
+        REQUIRE(test_vec_1.size() == 10);
+        REQUIRE(test_vec_1.capacity() >= 10);
+        for (unsigned int i = 0; i < 10; i++) {
+            REQUIRE(test_vec_1.at(i) == 11);
+        }
+
+        test_vec_1.push_back(13);
+
+        REQUIRE(test_vec_1.size() == 11);
+        REQUIRE(test_vec_1.capacity() >= 11);
+        for (unsigned int i = 0; i < 10; i++) {
+            REQUIRE(test_vec_1.at(i) == 11);
+        }
+        REQUIRE(test_vec_1.at(10) == 13);
+    }
+}

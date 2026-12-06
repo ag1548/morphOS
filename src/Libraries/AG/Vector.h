@@ -217,8 +217,23 @@ public:
         m_capacity = 0;
     }
 
-    // void push_back(const T &value);
-    // void push_back(T &&value);
+    void push_back(const T &value) {
+        if (m_size == m_capacity) {
+            reserve(m_capacity + m_capacity / 2);
+        }
+        const unsigned int i = m_size;
+        m_size++;
+        at(i) = value;
+    }
+
+    void push_back(T &&value) {
+        if (m_size == m_capacity) {
+            reserve(m_capacity + m_capacity / 2);
+        }
+        const unsigned int i = m_size;
+        m_size++;
+        at(i) = value;
+    }
 
     // template<class... Args>
     // T &emplace_back(Args &&...args);
