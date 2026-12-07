@@ -296,12 +296,12 @@ End scanline bit layout
 #define CURSOR_START_SCANLINE_RESERVED_MASK 0xC0
 #define CURSOR_END_SCANLINE_RESERVED_MASK   0xE0
 
-[[maybe_unused]] void hide_text_cursor() {
+void hide_text_cursor() {
     IO::outb(CURSOR_INDEX_PORT, CURSOR_START_SCANLINE_AND_DISABLE);
     IO::outb(CURSOR_DATA_PORT, CURSOR_DISABLE);
 }
 
-[[maybe_unused]] void show_text_cursor(unsigned char scanline_start, unsigned char scanline_end) {
+void show_text_cursor(unsigned char scanline_start, unsigned char scanline_end) {
 
     IO::outb(CURSOR_INDEX_PORT, CURSOR_START_SCANLINE_AND_DISABLE);
     const unsigned char current_scanline_start = IO::inb(CURSOR_DATA_PORT) & CURSOR_START_SCANLINE_RESERVED_MASK; // Clears bit 5 - cursor disable
@@ -312,7 +312,7 @@ End scanline bit layout
     IO::outb(CURSOR_DATA_PORT, current_scanline_end | scanline_end);
 }
 
-[[maybe_unused]] void move_text_cursor(unsigned int row, unsigned int column) {
+void move_text_cursor(unsigned int row, unsigned int column) {
 
     if (row >= LINES) {
         CRASH("row >= LINES : row(%d),LINES(%d)\n", row, LINES);
@@ -332,7 +332,6 @@ End scanline bit layout
 }
 
 void init() {
-
     cls();
 }
 

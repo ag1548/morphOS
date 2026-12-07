@@ -12,20 +12,11 @@
 #include <memory/virtual/MemoryManager.h>
 #include <Shell.h>
 
-#define WELCOME_STR "                                _    ___  ___     \\/ \n"    \
-                    "\\ /      ._ _ _  ___  _ _  ___ | |_ | . |/ __>  (\\/) \n"   \
-                    "(oo)ooo  | ' ' |/ . \\| '_>| . \\| . || | |\\__ \\   )(  \n" \
-                    " ||||||  |_|_|_|\\___/|_|  |  _/|_|_|\\___'<___/  (/\\) \n"  \
-                    "                          |_|                    \n"         \
-                    "====================================================\n"
-
 extern "C" void cmain() {
 
     Console::init();
 
     Multiboot::init();
-
-    kprintf(WELCOME_STR "\n");
 
     SSE::init();
 

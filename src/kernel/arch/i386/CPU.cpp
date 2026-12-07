@@ -39,7 +39,7 @@ XMM06=0000000000000000 0000000000000000 XMM07=0000000000000000 0000000000000000
 
 namespace CPU {
 
-[[noreturn]] void hang() {
+void hang() {
     asm volatile("cli" ::: "memory");
     for (;;) {
         asm volatile("hlt" ::: "memory");
@@ -86,7 +86,7 @@ static void print_cpu() {
         "    popa\n");
 }
 
-[[noreturn]] void print_control_registers_and_hang() {
+void print_control_registers_and_hang() {
 
     print_cpu();
 
