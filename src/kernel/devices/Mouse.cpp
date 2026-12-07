@@ -61,7 +61,7 @@ void Mouse::handle_mouse_packet() {
     (void)x;
     (void)y;
 
-    kprintf("Mouse Packet Received! (1) - %x (2) - %x (3) - %x\n", flags, x, y);
+    // kprintf("Mouse Packet Received! (1) - %x (2) - %x (3) - %x\n", flags, x, y);
 
     reset_mouse_packet();
 }

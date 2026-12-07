@@ -117,8 +117,12 @@ static void start_new_line() {
     }
 }
 
+void update_text_cursor() {
+    move_text_cursor(ypos, xpos);
+}
+
 static bool start_new_line_on_next_char = false;
-static void putchar(int c) {
+void        putchar(int c) {
     if (c == '\n' || c == '\r') {
         if (start_new_line_on_next_char) {
             start_new_line();

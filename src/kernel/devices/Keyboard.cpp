@@ -2,8 +2,10 @@
 
 #include <arch/i386/PIC.h>
 #include <common.h>
+#include <devices/Keymap.h>
 #include <devices/Mouse.h>
 #include <IO.h>
+#include <Shell.h>
 
 static Keyboard *s_the;
 
@@ -13,11 +15,11 @@ Keyboard::Keyboard() {
         CRASH("Should only be one Keyboard...\n");
     }
 
+    Keymap::init();
+
     s_the = this;
 
     PIC::clear_interrupt_mask(PIC_KEYBOARD);
-
-    ensure_scan_code_set_2();
 
     INFO("Keyboard initialized!\n");
 }
@@ -38,8 +40,8 @@ Keyboard &Keyboard::the() {
 
 Scan Code Set
 =============
-0x43 -> Scan code set 1
-0x41 -> Scan code set 2 <- I'm using this one apparently
+0x43 -> Scan code set 1 <- Nope, I'm using this one apparently...
+0x41 -> Scan code set 2 <- Getting scan code set shows 2, but key presses correspond to set 1?
 0x3F -> Scan code set 3
 
 */
@@ -93,6 +95,17 @@ void Keyboard::handle_interrupt() {
 
         unsigned char data = IO::inb(PS2_DATA_PORT);
         (void)data;
-        kprintf("Keyboard Byte Received! %x\n", data);
+        // kprintf("Keyboard Byte Received! %x\n", data);
+
+        const bool enter_key_pressed = data == 0x1c;
+        const bool range1            = data >= 0x10 && data <= 0x19;
+        const bool range2            = data >= 0x1e && data <= 0x26;
+        const bool range3            = data >= 0x2c && data <= 0x32;
+        const bool is_in_range       = range1 || range2 || range3 || enter_key_pressed;
+        if (!is_in_range) {
+            return;
+        }
+
+        Shell::putchar(Keymap::map[data]);
     }
 }

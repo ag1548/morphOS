@@ -8,7 +8,9 @@
                           |_|
 ```
 
-![docs/images/readme_splash.png](docs/images/readme_splash.png)
+---
+
+![docs/images/readme_splash.png](docs/images/can_now_type.png)
 
 ![docs/images/console.png](docs/images/console.png)
 

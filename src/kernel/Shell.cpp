@@ -12,6 +12,23 @@
 
 namespace Shell {
 
+void start_new_line() {
+    Console::putchar('\n');
+    Console::printf("biochemist@eclosion $ ");
+    Console::update_text_cursor();
+}
+
+void putchar(unsigned char c) {
+
+    if (c == '\n') {
+        start_new_line();
+        return;
+    }
+
+    Console::putchar(static_cast<int>(c));
+    Console::update_text_cursor();
+}
+
 void init() {
 
     kprintf(WELCOME_STR "\n");
