@@ -1,7 +1,5 @@
 /*
 
-Whenever you write to the mouse
-
 MOUSE COMMANDS
 ==============
 
