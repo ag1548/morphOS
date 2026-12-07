@@ -2,8 +2,6 @@
 
 - Search for `FIXME`s :^)
 
-- Abstract Keyboard and Mouse away into PS2 controller device superclasses (see `src/kernel/devices/PS2Device.h`)
-
 - Implement the EFER.NXE flag in Virtual Memory:
 
 ```

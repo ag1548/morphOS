@@ -7,6 +7,7 @@
 #include <arch/i386/SSE.h>
 #include <devices/Keyboard.h>
 #include <devices/Mouse.h>
+#include <devices/PS2Device.h>
 #include <heap/kmalloc.h>
 #include <memory/FrameAllocator.h>
 #include <memory/virtual/MemoryManager.h>
@@ -29,10 +30,9 @@ extern "C" void cmain() {
     FrameAllocator::init();
     MemoryManager::init();
 
-    Mouse::init();
-
+    PS2Device::init();
+    new Mouse;
     new Keyboard;
-    // Keyboard::the().get_current_scan_code_set();
 
     CPU::set_interrupt_flag();
 

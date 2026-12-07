@@ -21,15 +21,11 @@ Hex value  Meaning                   Description
 
 #pragma once
 
-#define PS2_DATA_PORT                      0x60
-#define PS2_STATUS_PORT                    0x64
-#define PS2_ACK                            0xFA
-#define PS2_BYTE_READY                     1
+#include <devices/PS2Device.h>
 
 #define MOUSE__IS_MOUSE_DATA_BIT           0x20
 
 #define MOUSE_WRITE_DATA                   0xD4
-#define MOUSE_ENABLE_AUX_DEVICE            0xA8
 #define MOUSE_GET_COMPAQ_STATUS_BYTE       0x20
 #define MOUSE_SET_COMPAQ_STATUS_BYTE       0x60
 #define MOUSE_REQ_SINGLE_PACKET            0xEB
@@ -48,9 +44,24 @@ Hex value  Meaning                   Description
 #define BIT_IRQ_12                         (1u << 1)
 #define BIT_MOUSE_CLOCK                    (1u << 5)
 
-namespace Mouse {
+class Mouse : public PS2Device {
 
-void handle_interrupt();
-void init();
+public:
+    static Mouse &the();
 
-} // namespace Mouse
+    Mouse();
+    ~Mouse();
+
+    void handle_interrupt();
+
+private:
+    void assert_mouse_first_byte();
+    void reset_mouse_packet();
+    void handle_mouse_packet();
+    bool check_for_mouse();
+    void update_compaq_status();
+    void initialize_mouse();
+
+    unsigned char mouse_current_byte_index;
+    unsigned char mouse_packet[3];
+};

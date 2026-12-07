@@ -34,14 +34,32 @@ Obviously you don't want to duplicate the code for every type of PS/2 device wit
 #include <common.h>
 #include <IO.h>
 
-#define PS2_DATA_PORT   0x60
-#define PS2_STATUS_PORT 0x64
-#define PS2_ACK         0xFA
-#define PS2_BYTE_READY  1
+#define PS2_DATA_PORT          0x60
+#define PS2_STATUS_PORT        0x64
+#define PS2_ACK                0xFA
+#define PS2_BYTE_READY         1
+
+#define PS2_ENABLE_SECOND_PORT 0xA8
 
 class PS2Device {
 
 public:
+    static void init() {
+        enable_ps2_aux_port();
+    }
+
+    static void enable_ps2_aux_port() {
+        // wait_to_write
+        for (;;) {
+            if (!(IO::inb(PS2_STATUS_PORT) & 2)) {
+                break;
+            }
+        }
+
+        // write
+        IO::outb(PS2_STATUS_PORT, PS2_ENABLE_SECOND_PORT);
+    }
+
     /*
 
     All output to ports

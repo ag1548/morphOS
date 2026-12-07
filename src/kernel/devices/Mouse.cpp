@@ -3,74 +3,56 @@
 #include <arch/i386/CPU.h>
 #include <arch/i386/PIC.h>
 #include <common.h>
+#include <devices/PS2Device.h>
 #include <IO.h>
 
-namespace Mouse {
+static Mouse *s_the;
 
-unsigned char mouse_current_byte_index;
-unsigned char mouse_packet[3];
+Mouse::Mouse() {
 
-/*
-
-All output to ports
-    0x60 PS2_DATA_PORT
-    0x64 PS2_STATUS_PORT
-must be preceded by waiting for bit 1 (value=2) of port 0x64 to become clear.
-
-*/
-void wait_to_write() {
-    for (;;) {
-        if (!(IO::inb(PS2_STATUS_PORT) & 2)) {
-            return;
-        }
+    if (s_the) {
+        CRASH("Should only be one Mouse...\n");
     }
-}
 
-void write(unsigned short port, unsigned char data) {
-    wait_to_write();
-    IO::outb(port, data);
-}
+    s_the = this;
 
-// Bytes cannot be read from port 0x60 PS2_DATA_PORT until bit 0 (value=1) of port 0x64 is set.
-void wait_to_read() {
-    for (;;) {
-        if (IO::inb(PS2_STATUS_PORT) & 1) {
-            return;
-        }
+    reset_mouse_packet();
+
+    if (check_for_mouse()) {
+        initialize_mouse();
     }
+
+    PIC::clear_interrupt_mask(PIC_MOUSE);
+
+    INFO("Mouse initialized!\n");
 }
 
-unsigned char read() {
-    wait_to_read();
-    return IO::inb(PS2_DATA_PORT);
+Mouse::~Mouse() {
 }
 
-void ack() {
-    unsigned char data = read();
-    if (data != PS2_ACK) {
-        CRASH("Mouse ACK missed!\n\n");
+Mouse &Mouse::the() {
+    if (!s_the) {
+        CRASH("Mouse not instantiated!\n");
     }
+
+    return *s_the;
 }
 
-void enable_ps2_aux_port() {
-    write(PS2_STATUS_PORT, MOUSE_ENABLE_AUX_DEVICE);
-}
-
-void assert_mouse_first_byte() {
+void Mouse::assert_mouse_first_byte() {
     const unsigned char bit_check = mouse_packet[0] & 0x08;
     if (!bit_check) {
         CRASH("Unexpected First Mouse Byte! %x\n", mouse_packet[0]);
     }
 }
 
-void reset_mouse_packet() {
+void Mouse::reset_mouse_packet() {
     mouse_current_byte_index = 0;
     mouse_packet[0]          = 0;
     mouse_packet[1]          = 0;
     mouse_packet[2]          = 0;
 }
 
-void handle_mouse_packet() {
+void Mouse::handle_mouse_packet() {
     const unsigned char flags = mouse_packet[0];
     const unsigned char x     = mouse_packet[1];
     const unsigned char y     = mouse_packet[2];
@@ -79,12 +61,12 @@ void handle_mouse_packet() {
     (void)x;
     (void)y;
 
-    // kprintf("Mouse Packet Received! (1) - %x (2) - %x (3) - %x\n", flags, x, y);
+    kprintf("Mouse Packet Received! (1) - %x (2) - %x (3) - %x\n", flags, x, y);
 
     reset_mouse_packet();
 }
 
-void handle_interrupt() {
+void Mouse::handle_interrupt() {
     for (;;) {
 
         const unsigned char status        = IO::inb(PS2_STATUS_PORT);
@@ -115,7 +97,7 @@ void handle_interrupt() {
     }
 }
 
-bool check_for_mouse() {
+bool Mouse::check_for_mouse() {
 
     write(PS2_STATUS_PORT, MOUSE_WRITE_DATA);
     write(PS2_DATA_PORT, MOUSE_REQ_SINGLE_PACKET);
@@ -137,7 +119,7 @@ bool check_for_mouse() {
     }
 }
 
-void update_compaq_status() {
+void Mouse::update_compaq_status() {
     // Get the status byte
     write(PS2_STATUS_PORT, MOUSE_GET_COMPAQ_STATUS_BYTE);
     unsigned char status = read();
@@ -153,7 +135,7 @@ void update_compaq_status() {
     write(PS2_DATA_PORT, status);
 }
 
-void initialize_mouse() {
+void Mouse::initialize_mouse() {
 
     update_compaq_status();
 
@@ -171,29 +153,5 @@ void initialize_mouse() {
 
     unsigned char id = read();
     (void)id;
-    // INFO("Mouse ID: %x\n", id);
+    INFO("Mouse ID: %x\n", id);
 }
-
-void init_state() {
-    mouse_current_byte_index = 0;
-    mouse_packet[0]          = 0;
-    mouse_packet[1]          = 0;
-    mouse_packet[2]          = 0;
-}
-
-void init() {
-
-    init_state();
-
-    enable_ps2_aux_port();
-
-    if (check_for_mouse()) {
-        initialize_mouse();
-    }
-
-    PIC::clear_interrupt_mask(PIC_MOUSE);
-
-    INFO("Mouse initialized!\n");
-}
-
-} // namespace Mouse

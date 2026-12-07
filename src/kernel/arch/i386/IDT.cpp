@@ -411,7 +411,7 @@ asm(
     "call _exception32_mouse\n\t"
     "iret\n\t");
 extern "C" void _exception32_mouse() {
-    Mouse::handle_interrupt();
+    Mouse::the().handle_interrupt();
     PIC::send_end_of_interrupt(PIC_MOUSE);
 }
 
