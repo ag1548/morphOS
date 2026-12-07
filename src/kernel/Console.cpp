@@ -18,6 +18,20 @@ static volatile unsigned char *video;
 static void itoa(char *buf, int base, int d);
 void        cls(void);
 
+void back_one_character() {
+    xpos--;
+    if (xpos < 0) {
+        ypos--;
+        xpos = COLUMNS - 1;
+    }
+}
+
+void backspace() {
+    back_one_character();
+    putchar(' ');
+    back_one_character();
+}
+
 void debug_out_putchar(int c) {
     unsigned char c_ = static_cast<unsigned char>(c);
     asm volatile("outb %0, $0xe9"

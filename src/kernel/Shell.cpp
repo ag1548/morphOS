@@ -12,12 +12,17 @@
 
 namespace Shell {
 
+void backspace() {
+    Console::backspace();
+    Console::update_text_cursor();
+}
+
 void start_new_line() {
 
-    Console::debug_out_putchar('\n');
+    // Console::debug_out_putchar('\n');
     Console::putchar('\n');
 
-    Console::debug_out("biochemist@eclosion $ ");
+    // Console::debug_out("biochemist@eclosion $ ");
     Console::printf("biochemist@eclosion $ ");
 
     Console::update_text_cursor();
@@ -30,7 +35,7 @@ void putchar(unsigned char c) {
         return;
     }
 
-    Console::debug_out_putchar(static_cast<int>(c));
+    // Console::debug_out_putchar(static_cast<int>(c));
     Console::putchar(static_cast<int>(c));
 
     Console::update_text_cursor();

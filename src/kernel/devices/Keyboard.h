@@ -24,4 +24,6 @@ public:
     void handle_interrupt();
 
 private:
+    bool m_left_shift_pressed  = {false};
+    bool m_right_shift_pressed = {false};
 };
