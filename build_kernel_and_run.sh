@@ -96,6 +96,7 @@ run_kernel() {
         -append morphOS
     )
     qemu-system-i386 "${QEMU_OPTS[@]}"
+    echo
 }
 
 # run_cdrom
