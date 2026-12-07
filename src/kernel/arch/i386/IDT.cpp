@@ -400,7 +400,7 @@ asm(
     "call _exception21_keyboard\n\t"
     "iret\n\t");
 extern "C" void _exception21_keyboard() {
-    Keyboard::handle_interrupt();
+    Keyboard::the().handle_interrupt();
     PIC::send_end_of_interrupt(PIC_KEYBOARD);
 }
 

@@ -29,8 +29,10 @@ extern "C" void cmain() {
     FrameAllocator::init();
     MemoryManager::init();
 
-    Keyboard::init();
     Mouse::init();
+
+    new Keyboard;
+    // Keyboard::the().get_current_scan_code_set();
 
     CPU::set_interrupt_flag();
 

@@ -1,14 +1,21 @@
 #pragma once
 
-#define PS2_DATA_PORT                   0x60
-#define PS2_STATUS_PORT                 0x64
+#include <devices/PS2Device.h>
 
-#define PS2_BYTE_READY                  1
-#define KEYBOARD__IS_NOT_MOUSE_DATA_BIT 0x00
+#define KEYBOARD__IS_NOT_MOUSE_DATA_BIT     0x00
+#define KEYBOARD__GET_SET_SCAN_CODE_SET     0xF0
+#define KEYBOARD__GET_CURRENT_SCAN_CODE_SET 0x00
 
-namespace Keyboard {
+class Keyboard : public PS2Device {
 
-void handle_interrupt();
-void init();
+public:
+    static Keyboard &the();
 
-} // namespace Keyboard
+    Keyboard();
+    ~Keyboard();
+
+    void get_current_scan_code_set();
+    void handle_interrupt();
+
+private:
+};

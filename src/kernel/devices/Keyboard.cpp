@@ -5,9 +5,55 @@
 #include <devices/Mouse.h>
 #include <IO.h>
 
-namespace Keyboard {
+static Keyboard *s_the;
 
-void handle_interrupt() {
+Keyboard::Keyboard() {
+
+    if (s_the) {
+        CRASH("Should only be one Keyboard...\n");
+    }
+
+    s_the = this;
+
+    PIC::clear_interrupt_mask(PIC_KEYBOARD);
+
+    INFO("Keyboard initialized!\n");
+}
+
+Keyboard::~Keyboard() {
+}
+
+Keyboard &Keyboard::the() {
+
+    if (!s_the) {
+        CRASH("Keyboard not instantiated!\n");
+    }
+
+    return *s_the;
+}
+
+/*
+
+Scan Code Set
+=============
+0x43 -> Scan code set 1
+0x41 -> Scan code set 2 <- I'm using this one apparently
+0x3F -> Scan code set 3
+
+*/
+void Keyboard::get_current_scan_code_set() {
+
+    write(PS2_DATA_PORT, KEYBOARD__GET_SET_SCAN_CODE_SET);
+    ack();
+
+    write(PS2_DATA_PORT, KEYBOARD__GET_CURRENT_SCAN_CODE_SET);
+    ack();
+
+    const unsigned char scan_code_set = read();
+    kprintf("[[ KEYBOARD ]]: Using scan code set 0x%x\n", static_cast<unsigned>(scan_code_set));
+}
+
+void Keyboard::handle_interrupt() {
     for (;;) {
 
         const unsigned char status           = IO::inb(PS2_STATUS_PORT);
@@ -20,13 +66,6 @@ void handle_interrupt() {
 
         unsigned char data = IO::inb(PS2_DATA_PORT);
         (void)data;
-        // kprintf("Keyboard Byte Received! %x\n", data);
+        kprintf("Keyboard Byte Received! %x\n", data);
     }
 }
-
-void init() {
-    PIC::clear_interrupt_mask(PIC_KEYBOARD);
-    INFO("Keyboard initialized!\n");
-}
-
-} // namespace Keyboard

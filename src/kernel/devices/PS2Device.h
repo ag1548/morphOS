@@ -30,3 +30,57 @@ There are various types of PS/2 port controllers; including "bit banging" genera
 Obviously you don't want to duplicate the code for every type of PS/2 device within each different PS/2 controller driver. You want to separate them, so that any driver for a PS/2 device can talk to any PS/2 controller driver (and so that the PS/2 device's code can be ported to different architectures without any changes). This is relatively simple to do - PS/2 controller drivers only need to be able to send and receive bytes (there's no baud rate control or anything) and a simple "byte stream" approach suffices.
 
 */
+
+#include <common.h>
+#include <IO.h>
+
+#define PS2_DATA_PORT   0x60
+#define PS2_STATUS_PORT 0x64
+#define PS2_ACK         0xFA
+#define PS2_BYTE_READY  1
+
+class PS2Device {
+
+public:
+    /*
+
+    All output to ports
+        0x60 PS2_DATA_PORT
+        0x64 PS2_STATUS_PORT
+    must be preceded by waiting for bit 1 (value=2) of port 0x64 to become clear.
+
+    */
+    void wait_to_write() {
+        for (;;) {
+            if (!(IO::inb(PS2_STATUS_PORT) & 2)) {
+                return;
+            }
+        }
+    }
+
+    void write(unsigned short port, unsigned char data) {
+        wait_to_write();
+        IO::outb(port, data);
+    }
+
+    // Bytes cannot be read from port 0x60 PS2_DATA_PORT until bit 0 (value=1) of port 0x64 is set.
+    void wait_to_read() {
+        for (;;) {
+            if (IO::inb(PS2_STATUS_PORT) & 1) {
+                return;
+            }
+        }
+    }
+
+    unsigned char read() {
+        wait_to_read();
+        return IO::inb(PS2_DATA_PORT);
+    }
+
+    void ack() {
+        unsigned char data = read();
+        if (data != PS2_ACK) {
+            CRASH("PS2 ACK missed!\n\n");
+        }
+    }
+};
