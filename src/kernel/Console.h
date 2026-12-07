@@ -5,6 +5,7 @@ namespace Console {
 extern "C" void printf(const char *format, ...);
 void            putchar(int c);
 
+void debug_out_putchar(int c);
 void debug_out(const char *format, ...);
 
 void hide_text_cursor();
