@@ -95,6 +95,11 @@ public:
         return IO::inb(PS2_DATA_PORT);
     }
 
+    /*
+
+    FIXME: The command isn't completed until you've received an ACK for it. For example, if you send a command and the keyboard responds with "0xFE (resend)" then you have to send the command again (possibly limited to 3 retries before you give up and assume the keyboard doesn't support the command you're sending or there's been a hardware failure)
+
+    */
     void ack() {
         unsigned char data = read();
         if (data != PS2_ACK) {

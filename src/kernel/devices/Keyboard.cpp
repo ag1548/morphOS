@@ -17,6 +17,8 @@ Keyboard::Keyboard() {
 
     PIC::clear_interrupt_mask(PIC_KEYBOARD);
 
+    ensure_scan_code_set_2();
+
     INFO("Keyboard initialized!\n");
 }
 
@@ -51,6 +53,31 @@ void Keyboard::get_current_scan_code_set() {
 
     const unsigned char scan_code_set = read();
     kprintf("[[ KEYBOARD ]]: Using scan code set 0x%x\n", static_cast<unsigned>(scan_code_set));
+}
+
+void Keyboard::set_current_scan_code_set(unsigned int set) {
+
+    write(PS2_DATA_PORT, KEYBOARD__GET_SET_SCAN_CODE_SET);
+    ack();
+
+    switch (set) {
+        case 1:
+            write(PS2_DATA_PORT, KEYBOARD__SET_CURRENT_SCAN_CODE_SET_1);
+            break;
+        case 2:
+            write(PS2_DATA_PORT, KEYBOARD__SET_CURRENT_SCAN_CODE_SET_2);
+            break;
+        case 3:
+            write(PS2_DATA_PORT, KEYBOARD__SET_CURRENT_SCAN_CODE_SET_3);
+            break;
+        default:
+            CRASH("Invalid keyboard scan code!\n");
+    }
+    ack();
+}
+
+void Keyboard::ensure_scan_code_set_2() {
+    set_current_scan_code_set(2);
 }
 
 void Keyboard::handle_interrupt() {
