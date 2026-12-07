@@ -24,6 +24,8 @@ public:
     void handle_interrupt();
 
 private:
+    void handle_keyboard_data(unsigned char);
+
     bool m_left_shift_pressed  = {false};
     bool m_right_shift_pressed = {false};
 };

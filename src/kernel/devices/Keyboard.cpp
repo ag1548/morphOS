@@ -82,6 +82,50 @@ void Keyboard::ensure_scan_code_set_2() {
     set_current_scan_code_set(2);
 }
 
+void Keyboard::handle_keyboard_data(unsigned char data) {
+
+    const bool left_shift_pressed  = data == 0x2A;
+    const bool left_shift_released = data == 0xAA;
+    if (left_shift_pressed) {
+        m_left_shift_pressed = true;
+        return;
+    } else if (left_shift_released) {
+        m_left_shift_pressed = false;
+        return;
+    }
+    const bool right_shift_pressed  = data == 0x36;
+    const bool right_shift_released = data == 0xB6;
+    if (right_shift_pressed) {
+        m_right_shift_pressed = true;
+        return;
+    } else if (right_shift_released) {
+        m_right_shift_pressed = false;
+        return;
+    }
+
+    const bool backspace_key_pressed = data == 0x0e;
+    if (backspace_key_pressed) {
+        Shell::backspace();
+        return;
+    }
+
+    const bool space_key_pressed = data == 0x39;
+    const bool enter_key_pressed = data == 0x1c;
+    const bool range1            = data >= 0x10 && data <= 0x19;
+    const bool range2            = data >= 0x1e && data <= 0x26;
+    const bool range3            = data >= 0x2c && data <= 0x32;
+    const bool is_in_range       = range1 || range2 || range3 || enter_key_pressed || space_key_pressed;
+    if (!is_in_range) {
+        return;
+    }
+
+    if (m_left_shift_pressed || m_right_shift_pressed) {
+        Shell::putchar(Keymap::shift_map[data]);
+    } else {
+        Shell::putchar(Keymap::map[data]);
+    }
+}
+
 void Keyboard::handle_interrupt() {
     for (;;) {
 
@@ -94,48 +138,6 @@ void Keyboard::handle_interrupt() {
         }
 
         unsigned char data = IO::inb(PS2_DATA_PORT);
-        (void)data;
-        // kprintf("Keyboard Byte Received! %x\n", data);
-
-        const bool left_shift_pressed  = data == 0x2A;
-        const bool left_shift_released = data == 0xAA;
-        if (left_shift_pressed) {
-            m_left_shift_pressed = true;
-            return;
-        } else if (left_shift_released) {
-            m_left_shift_pressed = false;
-            return;
-        }
-        const bool right_shift_pressed  = data == 0x36;
-        const bool right_shift_released = data == 0xB6;
-        if (right_shift_pressed) {
-            m_right_shift_pressed = true;
-            return;
-        } else if (right_shift_released) {
-            m_right_shift_pressed = false;
-            return;
-        }
-
-        const bool backspace_key_pressed = data == 0x0e;
-        if (backspace_key_pressed) {
-            Shell::backspace();
-            return;
-        }
-
-        const bool space_key_pressed = data == 0x39;
-        const bool enter_key_pressed = data == 0x1c;
-        const bool range1            = data >= 0x10 && data <= 0x19;
-        const bool range2            = data >= 0x1e && data <= 0x26;
-        const bool range3            = data >= 0x2c && data <= 0x32;
-        const bool is_in_range       = range1 || range2 || range3 || enter_key_pressed || space_key_pressed;
-        if (!is_in_range) {
-            return;
-        }
-
-        if (m_left_shift_pressed || m_right_shift_pressed) {
-            Shell::putchar(Keymap::shift_map[data]);
-        } else {
-            Shell::putchar(Keymap::map[data]);
-        }
+        handle_keyboard_data(data);
     }
 }
