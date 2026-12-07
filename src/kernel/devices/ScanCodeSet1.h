@@ -88,91 +88,94 @@ enum SCAN_CODE_SET_1_PRESSED : unsigned char {
      F12_PRESSED                 = 0x58,
 };
 
-// 0x81 	escape released
-// 0x82 	1 released
-// 0x83 	2 released
-// 0x84 	3 released
-// 0x85 	4 released
-// 0x86 	5 released
-// 0x87 	6 released
-// 0x88 	7 released
-// 0x89 	8 released
-// 0x8A 	9 released
-// 0x8B 	0 (zero) released
-// 0x8C 	- released
-//_0x8D 	= released
-// 0x8E 	backspace released
-// 0x8F 	tab released
-// 0x90 	Q released
-// 0x91 	W released
-// 0x92 	E released
-// 0x93 	R released
-// 0x94 	T released
-// 0x95 	Y released
-// 0x96 	U released
-// 0x97 	I released
-// 0x98 	O released
-// 0x99 	P released
-// 0x9A 	[ released
-// 0x9B 	] released
-// 0x9C 	enter released
-// 0x9D 	left control released
-// 0x9E 	A released
-// 0x9F 	S released
-// 0xA0 	D released
-// 0xA1 	F released
-// 0xA2 	G released
-// 0xA3 	H released
-// 0xA4 	J released
-// 0xA5 	K released
-// 0xA6 	L released
-// 0xA7 	; released
-// 0xA8 	' (single quote) released
-// 0xA9 	` (back tick) released
-// 0xAA 	left shift released
-// 0xAB 	\ released
-// 0xAC 	Z released
-// 0xAD	X released
-// 0xAE 	C released
-// 0xAF 	V released
-// 0xB0 	B released
-// 0xB1 	N released
-// 0xB2 	M released
-// 0xB3 	, released
-// 0xB4 	. released
-// 0xB5 	/ released
-// 0xB6 	right shift released
-// 0xB7 	(keypad) * released
-// 0xB8 	left alt released
-// 0xB9 	space released
-// 0xBA 	CapsLock released
-// 0xBB 	F1 released
-// 0xBC 	F2 released
-// 0xBD 	F3 released
-// 0xBE 	F4 released
-// 0xBF 	F5 released
-// 0xC0 	F6 released
-// 0xC1 	F7 released
-// 0xC2 	F8 released
-// 0xC3 	F9 released
-// 0xC4 	F10 released
-// 0xC5 	NumberLock released
-// 0xC6 	ScrollLock released
-// 0xC7 	(keypad) 7 released
-// 0xC8 	(keypad) 8 released
-// 0xC9 	(keypad) 9 released
-// 0xCA 	(keypad) - released
-// 0xCB 	(keypad) 4 released
-// 0xCC 	(keypad) 5 released
-// 0xCD 	(keypad) 6 released
-// 0xCE 	(keypad) + released
-// 0xCF 	(keypad) 1 released
-// 0xD0 	(keypad) 2 released
-// 0xD1 	(keypad) 3 released
-// 0xD2 	(keypad) 0 released
-// 0xD3 	(keypad) . released
-// 0xD7 	F11 released
-// 0xD8 	F12 released
+enum SCAN_CODE_SET_1_RELEASED : unsigned char {
+ 	ESCAPE_RELEASED              = 0x81;
+ 	ONE_1_RELEASED               = 0x82;
+ 	TWO_2_RELEASED               = 0x83;
+ 	THREE_3_RELEASED             = 0x84;
+ 	FOUR_4_RELEASED              = 0x85;
+ 	FIVE_5_RELEASED              = 0x86;
+ 	SIX_6_RELEASED               = 0x87;
+ 	SEVEN_7_RELEASED             = 0x88;
+ 	EIGHT_8_RELEASED             = 0x89;
+ 	NINE_9_RELEASED              = 0x8A;
+ 	ZERO_0_RELEASED              = 0x8B;
+ 	MINUS_RELEASED               = 0x8C;
+ 	EQUALS_RELEASED              = 0x8D;
+ 	BACKSPACE_RELEASED           = 0x8E;
+ 	TAB_RELEASED                 = 0x8F;
+ 	Q_RELEASED                   = 0x90;
+ 	W_RELEASED                   = 0x91;
+ 	E_RELEASED                   = 0x92;
+ 	R_RELEASED                   = 0x93;
+ 	T_RELEASED                   = 0x94;
+ 	Y_RELEASED                   = 0x95;
+ 	U_RELEASED                   = 0x96;
+ 	I_RELEASED                   = 0x97;
+ 	O_RELEASED                   = 0x98;
+ 	P_RELEASED                   = 0x99;
+ 	OPEN_BRACKET_RELEASED        = 0x9A;
+ 	CLOSE_BRACKET_RELEASED       = 0x9B;
+ 	ENTER_RELEASED               = 0x9C;
+ 	LEFT_CONTROL_RELEASED        = 0x9D;
+ 	A_RELEASED                   = 0x9E;
+ 	S_RELEASED                   = 0x9F;
+ 	D_RELEASED                   = 0xA0;
+ 	F_RELEASED                   = 0xA1;
+ 	G_RELEASED                   = 0xA2;
+ 	H_RELEASED                   = 0xA3;
+ 	J_RELEASED                   = 0xA4;
+ 	K_RELEASED                   = 0xA5;
+ 	L_RELEASED                   = 0xA6;
+ 	SEMICOLON_RELEASED           = 0xA7;
+ 	SINGLE_QUOTE_RELEASED        = 0xA8;
+ 	BACK_TICK_RELEASED           = 0xA9;
+ 	LEFT_SHIFT_RELEASED          = 0xAA;
+ 	BACKSLASH_RELEASED           = 0xAB;
+ 	Z_RELEASED                   = 0xAC;
+	X_RELEASED                   = 0xAD;
+ 	C_RELEASED                   = 0xAE;
+ 	V_RELEASED                   = 0xAF;
+ 	B_RELEASED                   = 0xB0;
+ 	N_RELEASED                   = 0xB1;
+ 	M_RELEASED                   = 0xB2;
+ 	COMMA_RELEASED               = 0xB3;
+ 	PERIOD_RELEASED              = 0xB4;
+ 	FORWARDSLASH_RELEASED        = 0xB5;
+ 	RIGHT_SHIFT_RELEASED         = 0xB6;
+ 	KEYPAD_STAR_RELEASED         = 0xB7;
+ 	LEFT_ALT_RELEASED            = 0xB8;
+ 	SPACE_RELEASED               = 0xB9;
+ 	CAPSLOCK_RELEASED            = 0xBA;
+ 	F1_RELEASED                  = 0xBB;
+ 	F2_RELEASED                  = 0xBC;
+ 	F3_RELEASED                  = 0xBD;
+ 	F4_RELEASED                  = 0xBE;
+ 	F5_RELEASED                  = 0xBF;
+ 	F6_RELEASED                  = 0xC0;
+ 	F7_RELEASED                  = 0xC1;
+ 	F8_RELEASED                  = 0xC2;
+ 	F9_RELEASED                  = 0xC3;
+ 	F10_RELEASED                 = 0xC4;
+ 	NUMBERLOCK_RELEASED          = 0xC5;
+ 	SCROLLLOCK_RELEASED          = 0xC6;
+ 	KEYPAD_7_RELEASED            = 0xC7;
+ 	KEYPAD_8_RELEASED            = 0xC8;
+ 	KEYPAD_9_RELEASED            = 0xC9;
+ 	KEYPAD_MINUS_RELEASED        = 0xCA;
+ 	KEYPAD_4_RELEASED            = 0xCB;
+ 	KEYPAD_5_RELEASED            = 0xCC;
+ 	KEYPAD_6_RELEASED            = 0xCD;
+ 	KEYPAD_PLUS_RELEASED         = 0xCE;
+ 	KEYPAD_1_RELEASED            = 0xCF;
+ 	KEYPAD_2_RELEASED            = 0xD0;
+ 	KEYPAD_3_RELEASED            = 0xD1;
+ 	KEYPAD_0_RELEASED            = 0xD2;
+ 	KEYPAD_PERIOD_RELEASED       = 0xD3;
+ 	F11_RELEASED                 = 0xD7;
+ 	F12_RELEASED                 = 0xD8;
+};
+
 //
 //
 // 0xE0,
