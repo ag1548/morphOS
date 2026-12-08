@@ -1,0 +1,94 @@
+ 0xE0,
+ 0x90 	(multimedia) previous track released
+
+ 0xE0,
+ 0x99 	(multimedia) next track released
+
+ 0xE0,
+ 0x9C 	(keypad) enter released
+ 0xE0,
+ 0x9D 	right control released
+
+ 0xE0,
+ 0xA0 	(multimedia) mute released
+ 0xE0,
+ 0xA1 	(multimedia) calculator released
+ 0xE0,
+ 0xA2 	(multimedia) play released
+
+ 0xE0,
+ 0xA4 	(multimedia) stop released
+
+ 0xE0,
+ 0xAE 	(multimedia) volume down released
+
+ 0xE0,
+ 0xB0 	(multimedia) volume up released
+ 0xE0,
+ 0xB2 	(multimedia) WWW home released
+
+ 0xE0,
+ 0xB5 	(keypad) / released
+
+ 0xE0,
+ 0xB8 	right alt (or altGr) released
+
+ 0xE0,
+ 0xC7 	home released
+
+ 0xE0,
+ 0xC8 	cursor up released
+ 0xE0,
+ 0xC9 	page up released
+ 0xE0,
+ 0xCB 	cursor left released
+
+ 0xE0,
+ 0xCD 	cursor right released
+ 0xE0,
+ 0xCF 	end released
+
+ 0xE0,
+ 0xD0 	cursor down released
+ 0xE0,
+ 0xD1 	page down released
+ 0xE0,
+ 0xD2 	insert released
+ 0xE0,
+ 0xD3 	delete released
+
+ 0xE0,
+ 0xDB 	left GUI released
+
+ 0xE0,
+ 0xDC 	right GUI released
+ 0xE0,
+ 0xDD 	"apps" released
+ 0xE0,
+ 0xDE 	(ACPI) power released
+ 0xE0,
+ 0xDF 	(ACPI) sleep released
+
+ 0xE0,
+ 0xE3 	(ACPI) wake released
+
+ 0xE0,
+ 0xE5 	(multimedia) WWW search released
+ 0xE0,
+ 0xE6 	(multimedia) WWW favorites released
+ 0xE0,
+ 0xE7 	(multimedia) WWW refresh released
+
+ 0xE0,
+ 0xE8 	(multimedia) WWW stop released
+ 0xE0,
+ 0xE9 	(multimedia) WWW forward released
+ 0xE0,
+ 0xEA 	(multimedia) WWW back released
+ 0xE0,
+ 0xEB 	(multimedia) my computer released
+
+ 0xE0,
+ 0xEC 	(multimedia) email released
+ 0xE0,
+ 0xED 	(multimedia) media select released
