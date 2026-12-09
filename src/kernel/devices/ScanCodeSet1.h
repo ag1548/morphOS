@@ -1,5 +1,12 @@
 #pragma once
 
+#define RELEASE_SCAN_CODE 0x80
+
+template<class T>
+unsigned char release_scan_code(const T &scan_code) {
+    return scan_code | static_cast<unsigned char>(RELEASE_SCAN_CODE);
+}
+
 /*
 
 `released = pressed | 0x80`
