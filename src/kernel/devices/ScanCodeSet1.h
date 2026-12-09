@@ -1,10 +1,14 @@
 #pragma once
 
-#define RELEASE_SCAN_CODE 0x80
+/*
 
-template<class T>
-unsigned char released_scan_code(const T &scan_code) {
-    return scan_code | static_cast<unsigned char>(RELEASE_SCAN_CODE);
+Nitpick: Not entirely sure how to limit `released_scan_code` to non-print-screen and non-pause, but whatever for now ¯\_(ツ)_/¯
+         Small puzzle for later :)
+
+*/
+constexpr unsigned char RELEASE_SCAN_CODE = 0x80;
+constexpr unsigned char released_scan_code(unsigned char scan_code) {
+    return static_cast<unsigned char>(RELEASE_SCAN_CODE | scan_code);
 }
 
 namespace SCAN_CODE_SET_1 {
