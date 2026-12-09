@@ -4,6 +4,7 @@
 #include <common.h>
 #include <devices/Keymap.h>
 #include <devices/Mouse.h>
+#include <devices/ScanCodeSet1.h>
 #include <IO.h>
 #include <Shell.h>
 
@@ -84,8 +85,8 @@ void Keyboard::ensure_scan_code_set_2() {
 
 void Keyboard::handle_keyboard_data(unsigned char data) {
 
-    const bool left_shift_pressed  = data == 0x2A;
-    const bool left_shift_released = data == 0xAA;
+    const bool left_shift_pressed  = data == SCAN_CODE_SET_1::LEFT_SHIFT;
+    const bool left_shift_released = data == released_scan_code(SCAN_CODE_SET_1::LEFT_SHIFT);
     if (left_shift_pressed) {
         m_left_shift_pressed = true;
         return;
@@ -93,8 +94,8 @@ void Keyboard::handle_keyboard_data(unsigned char data) {
         m_left_shift_pressed = false;
         return;
     }
-    const bool right_shift_pressed  = data == 0x36;
-    const bool right_shift_released = data == 0xB6;
+    const bool right_shift_pressed  = data == SCAN_CODE_SET_1::RIGHT_SHIFT;
+    const bool right_shift_released = data == released_scan_code(SCAN_CODE_SET_1::RIGHT_SHIFT);
     if (right_shift_pressed) {
         m_right_shift_pressed = true;
         return;
@@ -103,17 +104,17 @@ void Keyboard::handle_keyboard_data(unsigned char data) {
         return;
     }
 
-    const bool backspace_key_pressed = data == 0x0e;
+    const bool backspace_key_pressed = data == SCAN_CODE_SET_1::BACKSPACE;
     if (backspace_key_pressed) {
         Shell::backspace();
         return;
     }
 
-    const bool space_key_pressed = data == 0x39;
-    const bool enter_key_pressed = data == 0x1c;
-    const bool range1            = data >= 0x10 && data <= 0x19;
-    const bool range2            = data >= 0x1e && data <= 0x26;
-    const bool range3            = data >= 0x2c && data <= 0x32;
+    const bool space_key_pressed = data == SCAN_CODE_SET_1::SPACE;
+    const bool enter_key_pressed = data == SCAN_CODE_SET_1::ENTER;
+    const bool range1            = data >= SCAN_CODE_SET_1::Q && data <= SCAN_CODE_SET_1::P;
+    const bool range2            = data >= SCAN_CODE_SET_1::A && data <= SCAN_CODE_SET_1::L;
+    const bool range3            = data >= SCAN_CODE_SET_1::Z && data <= SCAN_CODE_SET_1::M;
     const bool is_in_range       = range1 || range2 || range3 || enter_key_pressed || space_key_pressed;
     if (!is_in_range) {
         return;

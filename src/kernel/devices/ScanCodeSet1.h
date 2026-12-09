@@ -3,9 +3,11 @@
 #define RELEASE_SCAN_CODE 0x80
 
 template<class T>
-unsigned char release_scan_code(const T &scan_code) {
+unsigned char released_scan_code(const T &scan_code) {
     return scan_code | static_cast<unsigned char>(RELEASE_SCAN_CODE);
 }
+
+namespace SCAN_CODE_SET_1 {
 
 /*
 
@@ -13,7 +15,7 @@ unsigned char release_scan_code(const T &scan_code) {
 
 */
 
-enum class SCAN_CODE_SET_1 : unsigned char {
+enum : unsigned char {
     ESCAPE        = 0x01,
     ONE_1         = 0x02,
     TWO_2         = 0x03,
@@ -101,6 +103,8 @@ enum class SCAN_CODE_SET_1 : unsigned char {
     F12           = 0x58,
 };
 
+namespace _0xEO {
+
 /*
 
 These entries have an 0xE0 prefix.
@@ -108,7 +112,7 @@ These entries have an 0xE0 prefix.
 `released = pressed | 0x80` only for the non-0xE0 value
 
 */
-enum class SCAN_CODE_SET_1_0xE0 : unsigned char {
+enum : unsigned char {
     MULTIMEDIA_PREVIOUS_TRACK = 0x10,
     MULTIMEDIA_NEXT_TRACK     = 0x19,
     KEYPAD_ENTER              = 0x1C,
@@ -149,18 +153,20 @@ enum class SCAN_CODE_SET_1_0xE0 : unsigned char {
     MULTIMEDIA_MEDIA_SELECT   = 0x6D,
 };
 
+} // namespace _0xEO
+
 /*
 
 A separate interrupt is triggered as a sequence for each of these.
 
 */
-enum class SCAN_CODE_SET_1_PRINT_SCREEN_PRESSED : unsigned char {
+enum : unsigned char {
     PRINT_SCREEN_PRESSED_1 = 0xE0,
     PRINT_SCREEN_PRESSED_2 = 0x2A,
     PRINT_SCREEN_PRESSED_3 = 0xE0,
     PRINT_SCREEN_PRESSED_4 = 0x37,
 };
-enum class SCAN_CODE_SET_1_PRINT_SCREEN_RELEASED : unsigned char {
+enum : unsigned char {
     PRINT_SCREEN_RELEASED_1 = 0xE0,
     PRINT_SCREEN_RELEASED_2 = 0xB7,
     PRINT_SCREEN_RELEASED_3 = 0xE0,
@@ -172,7 +178,7 @@ A separate interrupt is triggered as a sequence for each of these.
 Doesn't require a corresponding "release" ("pause pressed" behaves as if "released" immediately).
 
 */
-enum class SCAN_CODE_SET_1_PAUSED_PRESSED : unsigned char {
+enum : unsigned char {
     PAUSE_PRESSED_1 = 0xE1,
     PAUSE_PRESSED_2 = 0x1D,
     PAUSE_PRESSED_3 = 0x45,
@@ -180,3 +186,5 @@ enum class SCAN_CODE_SET_1_PAUSED_PRESSED : unsigned char {
     PAUSE_PRESSED_5 = 0x9D,
     PAUSE_PRESSED_6 = 0xC5,
 };
+
+} // namespace SCAN_CODE_SET_1
