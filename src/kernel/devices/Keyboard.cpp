@@ -106,25 +106,25 @@ void Keyboard::handle_keyboard_data(unsigned char data) {
 
     const bool backspace_key_pressed = data == SCAN_CODE_SET_1::BACKSPACE;
     if (backspace_key_pressed) {
-        Shell::backspace();
+        Shell::handle_backspace();
+        return;
+    }
+
+    const bool enter_key_pressed = data == SCAN_CODE_SET_1::ENTER;
+    if (enter_key_pressed) {
+        Shell::handle_enter();
         return;
     }
 
     const bool space_key_pressed = data == SCAN_CODE_SET_1::SPACE;
-    const bool enter_key_pressed = data == SCAN_CODE_SET_1::ENTER;
     const bool range1            = data >= SCAN_CODE_SET_1::Q && data <= SCAN_CODE_SET_1::P;
     const bool range2            = data >= SCAN_CODE_SET_1::A && data <= SCAN_CODE_SET_1::L;
     const bool range3            = data >= SCAN_CODE_SET_1::Z && data <= SCAN_CODE_SET_1::M;
-    const bool is_in_range       = range1 || range2 || range3 || enter_key_pressed || space_key_pressed;
+    const bool is_in_range       = range1 || range2 || range3 || space_key_pressed;
     if (!is_in_range) {
         return;
     }
-
-    if (m_left_shift_pressed || m_right_shift_pressed) {
-        Shell::putchar(Keymap::shift_map[data]);
-    } else {
-        Shell::putchar(Keymap::map[data]);
-    }
+    Shell::handle_char(data);
 }
 
 void Keyboard::handle_interrupt() {

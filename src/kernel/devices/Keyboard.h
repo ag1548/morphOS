@@ -23,6 +23,8 @@ public:
 
     void handle_interrupt();
 
+    bool is_shift_pressed() { return m_left_shift_pressed || m_right_shift_pressed; }
+
 private:
     void handle_keyboard_data(unsigned char);
 
