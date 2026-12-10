@@ -72,13 +72,27 @@ int main() {{
 """
 
 
+def make_header_file(app)
+    with open(f"{app}.h", "w") as f:
+        f.write(header_content.format(app.upper()))
+
+def make_impl_file(app, description)
+    with open(f"{app}.cpp", "w") as f:
+        f.write(impl_content.format(app, description, app.upper(), app, description))
+
+def add_to_includes(app):
+    print(f"#include <{app}.h>")
+
+def add_to_hash_map(app):
+    print(f"m_apps.set(0 /* \"{app}\" */, &{app.upper()}::main);")
+
 
 def main():
     for app, description in apps:
-        with open(f"{app}.h", "w") as f:
-            f.write(header_content.format(app.upper()))
-        with open(f"{app}.cpp", "w") as f:
-            f.write(impl_content.format(app, description, app.upper(), app, description))
+        make_header_file(app)
+        make_impl_file(app, description)
+        add_to_includes(app)
+        add_to_hash_map(app)
 
 
 if __name__ == "__main__":

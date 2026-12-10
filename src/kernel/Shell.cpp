@@ -76,18 +76,19 @@ static bool buffer_contains_command() {
     return byte_buffer[0];
 }
 static void echo_command() {
-    Console::printf("%s", byte_buffer);
+    Console::printf("%s\n", byte_buffer);
 }
 void handle_enter() {
 
+    start_new_line();
+
     if (buffer_contains_command()) {
-        start_new_line();
         echo_command();
+        Apps::the().get_app(0)();
     }
 
     reset();
 
-    start_new_line();
     print_prompt();
     Console::update_text_cursor();
 }
