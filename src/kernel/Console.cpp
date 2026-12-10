@@ -11,6 +11,8 @@
 
 namespace Console {
 
+static char null_str[7] = "(null)";
+
 static int                     xpos;
 static int                     ypos;
 static volatile unsigned char *video;
@@ -241,9 +243,9 @@ extern "C" void printf(const char *format, ...) {
 
             case 's':
                 p = *arg++;
-                // if (!p) {
-                //     p = "(null)";
-                // }
+                if (!p) {
+                    p = null_str;
+                }
 
             string:
                 for (p2 = p; *p2; p2++)
