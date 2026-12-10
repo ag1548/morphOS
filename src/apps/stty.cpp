@@ -6,4 +6,15 @@ Utility to change and print terminal line settings
 
 */
 
-// FIXME: TODO
+namespace STTY {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+

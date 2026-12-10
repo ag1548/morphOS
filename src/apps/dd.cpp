@@ -6,4 +6,15 @@ Utility to convert and copy a file
 
 */
 
-// FIXME: TODO
+namespace DD {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+

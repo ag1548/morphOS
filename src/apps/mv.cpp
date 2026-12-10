@@ -6,4 +6,15 @@ Utility to move/rename files
 
 */
 
-// FIXME: TODO
+namespace MV {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+

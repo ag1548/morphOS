@@ -6,4 +6,15 @@ Utility to make links between files
 
 */
 
-// FIXME: TODO
+namespace LN {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+

@@ -6,4 +6,15 @@ Utility to concatenate files to standard output
 
 */
 
-// FIXME: TODO
+namespace CAT {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+

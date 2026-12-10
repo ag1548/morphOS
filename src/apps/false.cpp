@@ -6,4 +6,15 @@ Utility to do nothing, unsuccessfully
 
 */
 
-// FIXME: TODO
+namespace FALSE {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+

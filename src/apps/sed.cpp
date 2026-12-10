@@ -6,4 +6,15 @@ The `sed' stream editor
 
 */
 
-// FIXME: TODO
+namespace SED {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+

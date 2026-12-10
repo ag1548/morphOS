@@ -6,4 +6,15 @@ Utility to copy files and directories
 
 */
 
-// FIXME: TODO
+namespace CP {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+

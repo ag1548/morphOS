@@ -6,4 +6,15 @@ Utility to remove empty directories
 
 */
 
-// FIXME: TODO
+namespace RMDIR {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+

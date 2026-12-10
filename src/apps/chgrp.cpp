@@ -6,4 +6,15 @@ Utility to change file group ownership
 
 */
 
-// FIXME: TODO
+namespace CHGRP {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+

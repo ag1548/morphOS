@@ -6,4 +6,15 @@ Utility to make block or character special files
 
 */
 
-// FIXME: TODO
+namespace MKNOD {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+

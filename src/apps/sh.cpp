@@ -6,4 +6,15 @@ POSIX compatible command shell
 
 */
 
-// FIXME: TODO
+namespace SH {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+

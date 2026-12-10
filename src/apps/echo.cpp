@@ -6,4 +6,15 @@ Utility to display a line of text
 
 */
 
-// FIXME: TODO
+namespace ECHO {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+

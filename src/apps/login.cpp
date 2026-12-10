@@ -6,4 +6,15 @@ Utility to begin a session on the system
 
 */
 
-// FIXME: TODO
+namespace LOGIN {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+

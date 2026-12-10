@@ -6,4 +6,15 @@ Utility to change file owner and group
 
 */
 
-// FIXME: TODO
+namespace CHOWN {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+

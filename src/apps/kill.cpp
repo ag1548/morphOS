@@ -6,4 +6,15 @@ Utility to send signals to processes
 
 */
 
-// FIXME: TODO
+namespace KILL {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+

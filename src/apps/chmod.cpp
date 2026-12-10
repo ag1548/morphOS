@@ -6,4 +6,15 @@ Utility to change file access permissions
 
 */
 
-// FIXME: TODO
+namespace CHMOD {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+

@@ -6,4 +6,15 @@ Utility to report process status
 
 */
 
-// FIXME: TODO
+namespace PS {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+

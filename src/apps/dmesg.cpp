@@ -6,4 +6,15 @@ Utility to print or control the kernel message buffer
 
 */
 
-// FIXME: TODO
+namespace DMESG {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+

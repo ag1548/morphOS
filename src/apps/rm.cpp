@@ -6,4 +6,15 @@ Utility to remove files or directories
 
 */
 
-// FIXME: TODO
+namespace RM {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+

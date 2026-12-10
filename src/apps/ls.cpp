@@ -6,4 +6,15 @@ Utility to list directory contents
 
 */
 
-// FIXME: TODO
+namespace LS {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+

@@ -6,4 +6,15 @@ Utility to make directories
 
 */
 
-// FIXME: TODO
+namespace MKDIR {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+

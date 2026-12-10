@@ -6,4 +6,15 @@ Utility to report filesystem disk space usage
 
 */
 
-// FIXME: TODO
+namespace DF {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+

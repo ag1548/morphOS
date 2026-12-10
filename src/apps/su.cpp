@@ -6,4 +6,15 @@ Utility to change user ID
 
 */
 
-// FIXME: TODO
+namespace SU {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+

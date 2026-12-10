@@ -6,4 +6,15 @@ Utility to unmount file systems
 
 */
 
-// FIXME: TODO
+namespace UMOUNT {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+

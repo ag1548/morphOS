@@ -6,4 +6,15 @@ Utility to page through text
 
 */
 
-// FIXME: TODO
+namespace MORE {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+

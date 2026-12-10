@@ -6,4 +6,15 @@ Utility to print system information
 
 */
 
-// FIXME: TODO
+namespace UNAME {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+

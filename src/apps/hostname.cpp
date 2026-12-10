@@ -6,4 +6,15 @@ Utility to show or set the system's host name
 
 */
 
-// FIXME: TODO
+namespace HOSTNAME {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+

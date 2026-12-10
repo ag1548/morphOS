@@ -34,16 +34,48 @@ apps = [
     ("uname", "Utility to print system information"),
 ]
 
-header_content = "#pragma once\n"
-impl_content = "#include <{}.h>\n\n/*\n\n{}\n\n*/\n\n// FIXME: TODO\n"
+header_content = """\
+#pragma once
+
+namespace {} {{
+
+int main();
+
+}}
+"""
+
+
+impl_content = """\
+#include <{}.h>
+
+/*
+
+{}
+
+*/
+
+namespace {} {{
+
+int
+main() {{
+
+    // FIXME: TODO
+
+    return 0;
+}}
+
+}}
+
+"""
+
 
 
 def main():
     for app, description in apps:
         with open(f"{app}.h", "w") as f:
-            f.write(header_content)
+            f.write(header_content.format(app.upper()))
         with open(f"{app}.cpp", "w") as f:
-            f.write(impl_content.format(app, description))
+            f.write(impl_content.format(app, description, app.upper()))
 
 
 if __name__ == "__main__":

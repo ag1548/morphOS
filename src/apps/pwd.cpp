@@ -6,4 +6,15 @@ Utility to print name of current working directory
 
 */
 
-// FIXME: TODO
+namespace PWD {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+

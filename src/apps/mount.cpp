@@ -6,4 +6,15 @@ Utility to mount a filesystem
 
 */
 
-// FIXME: TODO
+namespace MOUNT {
+
+int
+main() {
+
+    // FIXME: TODO
+
+    return 0;
+}
+
+}
+
