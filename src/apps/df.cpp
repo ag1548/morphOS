@@ -10,8 +10,7 @@ Utility to report filesystem disk space usage
 
 namespace DF {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("df: Utility to report filesystem disk space usage");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace DF

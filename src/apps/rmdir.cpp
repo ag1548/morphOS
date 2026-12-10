@@ -10,8 +10,7 @@ Utility to remove empty directories
 
 namespace RMDIR {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("rmdir: Utility to remove empty directories");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace RMDIR

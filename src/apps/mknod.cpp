@@ -10,8 +10,7 @@ Utility to make block or character special files
 
 namespace MKNOD {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("mknod: Utility to make block or character special files");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace MKNOD

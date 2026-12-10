@@ -10,8 +10,7 @@ Utility to change and print terminal line settings
 
 namespace STTY {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("stty: Utility to change and print terminal line settings");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace STTY

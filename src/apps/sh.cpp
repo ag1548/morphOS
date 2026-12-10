@@ -10,8 +10,7 @@ POSIX compatible command shell
 
 namespace SH {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("sh: POSIX compatible command shell");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace SH

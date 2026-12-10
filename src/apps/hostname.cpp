@@ -10,8 +10,7 @@ Utility to show or set the system's host name
 
 namespace HOSTNAME {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("hostname: Utility to show or set the system's host name");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace HOSTNAME

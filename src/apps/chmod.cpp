@@ -10,8 +10,7 @@ Utility to change file access permissions
 
 namespace CHMOD {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("chmod: Utility to change file access permissions");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace CHMOD

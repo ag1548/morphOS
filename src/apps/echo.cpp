@@ -10,8 +10,7 @@ Utility to display a line of text
 
 namespace ECHO {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("echo: Utility to display a line of text");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace ECHO

@@ -10,8 +10,7 @@ Utility to list directory contents
 
 namespace LS {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("ls: Utility to list directory contents");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace LS

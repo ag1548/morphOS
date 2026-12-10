@@ -10,8 +10,7 @@ Utility to print name of current working directory
 
 namespace PWD {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("pwd: Utility to print name of current working directory");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace PWD

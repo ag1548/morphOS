@@ -10,8 +10,7 @@ Utility to convert and copy a file
 
 namespace DD {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("dd: Utility to convert and copy a file");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace DD

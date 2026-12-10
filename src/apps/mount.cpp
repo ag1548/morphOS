@@ -10,8 +10,7 @@ Utility to mount a filesystem
 
 namespace MOUNT {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("mount: Utility to mount a filesystem");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace MOUNT

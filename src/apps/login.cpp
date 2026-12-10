@@ -10,8 +10,7 @@ Utility to begin a session on the system
 
 namespace LOGIN {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("login: Utility to begin a session on the system");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace LOGIN

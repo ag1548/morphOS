@@ -10,8 +10,7 @@ Utility to flush filesystem buffers
 
 namespace SYNC {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("sync: Utility to flush filesystem buffers");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace SYNC

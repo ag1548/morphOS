@@ -1,5 +1,6 @@
 #include <Shell.h>
 
+#include <Apps.h>
 #include <common.h>
 #include <Console.h>
 #include <devices/Keyboard.h>
@@ -112,6 +113,7 @@ void handle_char(unsigned char data) {
 }
 
 void init() {
+    new Apps;
     init_byte_buffer();
     reset();
     Console::move_text_cursor(0, 0);

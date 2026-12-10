@@ -10,8 +10,7 @@ Utility to change file owner and group
 
 namespace CHOWN {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("chown: Utility to change file owner and group");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace CHOWN

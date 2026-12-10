@@ -10,8 +10,7 @@ Utility to make links between files
 
 namespace LN {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("ln: Utility to make links between files");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace LN

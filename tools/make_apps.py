@@ -58,8 +58,7 @@ impl_content = """\
 
 namespace {} {{
 
-int
-main() {{
+int main() {{
 
     // FIXME: TODO
     Console::printf("{}: {}");

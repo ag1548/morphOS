@@ -10,8 +10,7 @@ Utility to send signals to processes
 
 namespace KILL {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("kill: Utility to send signals to processes");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace KILL

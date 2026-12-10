@@ -10,8 +10,7 @@ Utility to change file group ownership
 
 namespace CHGRP {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("chgrp: Utility to change file group ownership");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace CHGRP

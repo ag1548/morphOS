@@ -10,8 +10,7 @@ Utility to concatenate files to standard output
 
 namespace CAT {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("cat: Utility to concatenate files to standard output");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace CAT

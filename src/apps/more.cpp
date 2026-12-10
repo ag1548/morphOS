@@ -10,8 +10,7 @@ Utility to page through text
 
 namespace MORE {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("more: Utility to page through text");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace MORE

@@ -10,8 +10,7 @@ Utility to remove files or directories
 
 namespace RM {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("rm: Utility to remove files or directories");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace RM

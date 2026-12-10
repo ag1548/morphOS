@@ -10,8 +10,7 @@ Utility to print or set the system data and time
 
 namespace DATE {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("date: Utility to print or set the system data and time");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace DATE

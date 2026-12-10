@@ -10,8 +10,7 @@ Utility to print or control the kernel message buffer
 
 namespace DMESG {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("dmesg: Utility to print or control the kernel message buffer");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace DMESG

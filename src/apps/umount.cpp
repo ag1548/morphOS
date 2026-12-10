@@ -10,8 +10,7 @@ Utility to unmount file systems
 
 namespace UMOUNT {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("umount: Utility to unmount file systems");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace UMOUNT

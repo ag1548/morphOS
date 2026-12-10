@@ -10,8 +10,7 @@ Utility to do nothing, unsuccessfully
 
 namespace FALSE {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("false: Utility to do nothing, unsuccessfully");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace FALSE

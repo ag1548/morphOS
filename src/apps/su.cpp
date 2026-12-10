@@ -10,8 +10,7 @@ Utility to change user ID
 
 namespace SU {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("su: Utility to change user ID");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace SU

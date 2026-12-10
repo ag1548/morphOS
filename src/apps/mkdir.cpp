@@ -10,8 +10,7 @@ Utility to make directories
 
 namespace MKDIR {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("mkdir: Utility to make directories");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace MKDIR

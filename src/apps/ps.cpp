@@ -10,8 +10,7 @@ Utility to report process status
 
 namespace PS {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("ps: Utility to report process status");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace PS

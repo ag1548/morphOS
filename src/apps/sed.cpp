@@ -10,8 +10,7 @@ The `sed' stream editor
 
 namespace SED {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("sed: The `sed' stream editor");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace SED

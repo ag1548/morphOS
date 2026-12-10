@@ -10,8 +10,7 @@ Utility to print system information
 
 namespace UNAME {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("uname: Utility to print system information");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace UNAME

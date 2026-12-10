@@ -10,8 +10,7 @@ Utility to copy files and directories
 
 namespace CP {
 
-int
-main() {
+int main() {
 
     // FIXME: TODO
     Console::printf("cp: Utility to copy files and directories");
@@ -20,5 +19,4 @@ main() {
     return 0;
 }
 
-}
-
+} // namespace CP
