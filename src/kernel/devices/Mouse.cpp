@@ -12,9 +12,9 @@ Mouse::Mouse() {
 
     if (s_the) {
         CRASH("Should only be one Mouse...\n");
+    } else {
+        s_the = this;
     }
-
-    s_the = this;
 
     reset_mouse_packet();
 

@@ -1,21 +1,17 @@
 #include <Console.h>
 
 #include <common.h>
+#include <ConsoleColors.h>
 #include <IO.h>
-
-#define WHITE_FG 0b00001111
-
-#define COLUMNS  80
-#define LINES    24
-#define VIDEO    0xB8000
+#include <QuickIndicator.h>
 
 namespace Console {
 
 static char null_str[7] = "(null)";
 
-static int                     xpos;
-static int                     ypos;
-static volatile unsigned char *video;
+static int              xpos;
+static int              ypos;
+volatile unsigned char *video;
 
 static void itoa(char *buf, int base, int d);
 void        cls(void);
@@ -352,6 +348,7 @@ void move_text_cursor(unsigned int row, unsigned int column) {
 }
 
 void init() {
+    new QuickIndicator;
     cls();
 }
 

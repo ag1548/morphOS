@@ -1,6 +1,12 @@
 #pragma once
 
+#define COLUMNS 80
+#define LINES   24
+#define VIDEO   0xB8000
+
 namespace Console {
+
+extern volatile unsigned char *video;
 
 extern "C" void printf(const char *format, ...);
 void            putchar(int c);

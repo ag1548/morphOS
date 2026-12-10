@@ -3,10 +3,10 @@
 #include <arch/i386/CPU.h>
 #include <Console.h>
 
-#define RED    "\033[31m"
-#define GREEN  "\033[32m"
-#define YELLOW "\033[33m"
-#define RESET  "\033[0m"
+#define RED_TEXT    "\033[31m"
+#define GREEN_TEXT  "\033[32m"
+#define YELLOW_TEXT "\033[33m"
+#define RESET_TEXT  "\033[0m"
 
 #define kprintf(...)            \
     do {                        \
@@ -17,9 +17,9 @@
 #define CRASH(...)                             \
     do {                                       \
         printf("[[ CRASH ]] " __VA_ARGS__);    \
-        debug_out(RED);                        \
+        debug_out(RED_TEXT);                   \
         debug_out("[[ CRASH ]] " __VA_ARGS__); \
-        debug_out(RESET);                      \
+        debug_out(RESET_TEXT);                 \
         CPU::hang();                           \
     } while (0)
 
@@ -42,9 +42,9 @@
 #define WARN(...)                             \
     do {                                      \
         printf("[[ WARN ]] " __VA_ARGS__);    \
-        debug_out(YELLOW);                    \
+        debug_out(YELLOW_TEXT);               \
         debug_out("[[ WARN ]] " __VA_ARGS__); \
-        debug_out(RESET);                     \
+        debug_out(RESET_TEXT);                \
     } while (0)
 
 extern "C" void printf(const char *format, ...);

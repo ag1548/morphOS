@@ -6,6 +6,7 @@
 #include <devices/Mouse.h>
 #include <devices/ScanCodeSet1.h>
 #include <IO.h>
+#include <QuickIndicator.h>
 #include <Shell.h>
 
 static Keyboard *s_the;
@@ -14,11 +15,11 @@ Keyboard::Keyboard() {
 
     if (s_the) {
         CRASH("Should only be one Keyboard...\n");
+    } else {
+        s_the = this;
     }
 
     Keymap::init();
-
-    s_the = this;
 
     PIC::clear_interrupt_mask(PIC_KEYBOARD);
 
@@ -83,24 +84,32 @@ void Keyboard::ensure_scan_code_set_2() {
     set_current_scan_code_set(2);
 }
 
+static bool handle_shift(
+    const unsigned char data,
+    const unsigned char scan_code_pressed,
+    bool               &m) {
+
+    const bool pressed  = data == scan_code_pressed;
+    const bool released = data == released_scan_code(scan_code_pressed);
+    if (pressed || released) {
+        m = pressed;
+        if (m) {
+            QuickIndicator::the().show();
+        } else {
+            QuickIndicator::the().hide();
+        }
+        return true;
+    } else {
+        return false;
+    }
+}
+
 void Keyboard::handle_keyboard_data(unsigned char data) {
 
-    const bool left_shift_pressed  = data == SCAN_CODE_SET_1::LEFT_SHIFT;
-    const bool left_shift_released = data == released_scan_code(SCAN_CODE_SET_1::LEFT_SHIFT);
-    if (left_shift_pressed) {
-        m_left_shift_pressed = true;
-        return;
-    } else if (left_shift_released) {
-        m_left_shift_pressed = false;
+    if (handle_shift(data, SCAN_CODE_SET_1::LEFT_SHIFT, m_left_shift_pressed)) {
         return;
     }
-    const bool right_shift_pressed  = data == SCAN_CODE_SET_1::RIGHT_SHIFT;
-    const bool right_shift_released = data == released_scan_code(SCAN_CODE_SET_1::RIGHT_SHIFT);
-    if (right_shift_pressed) {
-        m_right_shift_pressed = true;
-        return;
-    } else if (right_shift_released) {
-        m_right_shift_pressed = false;
+    if (handle_shift(data, SCAN_CODE_SET_1::RIGHT_SHIFT, m_right_shift_pressed)) {
         return;
     }
 
