@@ -23,14 +23,14 @@ static unsigned char byte_buffer[CHAR_BUFFER_SIZE]; // FIXME: Replace with AG::B
 
 static void init_byte_buffer() {
     for (unsigned int i = 0; i < CHAR_BUFFER_SIZE; i++) {
-        byte_buffer[i] = '\0';
+        byte_buffer[i] = 0;
     }
     num_chars_used = 0;
 }
 
 static void reset() {
     for (unsigned int i = 0; i < num_chars_used; i++) {
-        byte_buffer[i] = '\0';
+        byte_buffer[i] = 0;
     }
     num_chars_used = 0;
 }
@@ -44,14 +44,17 @@ static bool can_putchar() {
 }
 
 static void print_opening_prompt() {
-    Console::printf(WELCOME_STR "\n");
-    Console::printf(PROMPT);
+    Console::printf(WELCOME_STR "\n" PROMPT);
     Console::update_text_cursor();
+}
+
+static void print_prompt() {
+    Console::printf(PROMPT);
 }
 
 void handle_backspace() {
     if (can_backspace()) {
-        byte_buffer[num_chars_used] = '\0';
+        byte_buffer[num_chars_used] = 0;
         num_chars_used--;
         Console::backspace();
         Console::update_text_cursor();
@@ -59,49 +62,43 @@ void handle_backspace() {
 }
 
 static void start_new_line() {
-
-    // Console::debug_out_putchar('\n');
     Console::putchar('\n');
-
-    // Console::debug_out("biochemist@eclosion $ ");
-    Console::printf(PROMPT);
-
     Console::update_text_cursor();
 }
 
 static void putchar(unsigned char c) {
-
-    if (c == '\n') {
-        start_new_line();
-        return;
-    } else {
-        // Console::debug_out_putchar(static_cast<int>(c));
-        Console::putchar(static_cast<int>(c));
-        Console::update_text_cursor();
-    }
+    Console::putchar(static_cast<int>(c));
+    Console::update_text_cursor();
 }
 
+static bool buffer_contains_command() {
+    return byte_buffer[0];
+}
 static void echo_command() {
-    Console::putchar('\n');
     Console::printf("%s", byte_buffer);
 }
-
 void handle_enter() {
-    echo_command();
+
+    if (buffer_contains_command()) {
+        start_new_line();
+        echo_command();
+    }
+
     reset();
-    putchar('\n'); // Prints prompt above
+
+    start_new_line();
+    print_prompt();
     Console::update_text_cursor();
 }
 
 void handle_char(unsigned char data) {
+    if (data == '\n') {
+        CRASH("Function 'handle_car' received \\n");
+    }
     if (can_putchar()) {
-        if (Keyboard::the().is_shift_pressed()) {
-            byte_buffer[num_chars_used] = Keymap::shift_map[data];
-            putchar(Keymap::shift_map[data]);
-        } else {
-            byte_buffer[num_chars_used] = Keymap::map[data];
-            putchar(Keymap::map[data]);
-        }
+        const unsigned char c       = Keyboard::the().is_shift_pressed() ? Keymap::shift_map[data] : Keymap::map[data];
+        byte_buffer[num_chars_used] = c;
+        putchar(c);
         num_chars_used++;
     }
 }
@@ -115,10 +112,8 @@ void handle_char(unsigned char data) {
 }
 
 void init() {
-
     init_byte_buffer();
     reset();
-
     Console::move_text_cursor(0, 0);
     show_text_cursor_full_block();
     print_opening_prompt();
