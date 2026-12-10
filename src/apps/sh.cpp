@@ -1,5 +1,7 @@
 #include <sh.h>
 
+#include <Console.h>
+
 /*
 
 POSIX compatible command shell
@@ -12,6 +14,8 @@ int
 main() {
 
     // FIXME: TODO
+    Console::printf("sh: POSIX compatible command shell");
+    Console::update_text_cursor();
 
     return 0;
 }

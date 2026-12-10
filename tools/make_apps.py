@@ -48,6 +48,8 @@ int main();
 impl_content = """\
 #include <{}.h>
 
+#include <Console.h>
+
 /*
 
 {}
@@ -60,6 +62,8 @@ int
 main() {{
 
     // FIXME: TODO
+    Console::printf("{}: {}");
+    Console::update_text_cursor();
 
     return 0;
 }}
@@ -75,7 +79,7 @@ def main():
         with open(f"{app}.h", "w") as f:
             f.write(header_content.format(app.upper()))
         with open(f"{app}.cpp", "w") as f:
-            f.write(impl_content.format(app, description, app.upper()))
+            f.write(impl_content.format(app, description, app.upper(), app, description))
 
 
 if __name__ == "__main__":

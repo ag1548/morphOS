@@ -1,5 +1,7 @@
 #include <dd.h>
 
+#include <Console.h>
+
 /*
 
 Utility to convert and copy a file
@@ -12,6 +14,8 @@ int
 main() {
 
     // FIXME: TODO
+    Console::printf("dd: Utility to convert and copy a file");
+    Console::update_text_cursor();
 
     return 0;
 }

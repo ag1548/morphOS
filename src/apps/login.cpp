@@ -1,5 +1,7 @@
 #include <login.h>
 
+#include <Console.h>
+
 /*
 
 Utility to begin a session on the system
@@ -12,6 +14,8 @@ int
 main() {
 
     // FIXME: TODO
+    Console::printf("login: Utility to begin a session on the system");
+    Console::update_text_cursor();
 
     return 0;
 }

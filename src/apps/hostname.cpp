@@ -1,5 +1,7 @@
 #include <hostname.h>
 
+#include <Console.h>
+
 /*
 
 Utility to show or set the system's host name
@@ -12,6 +14,8 @@ int
 main() {
 
     // FIXME: TODO
+    Console::printf("hostname: Utility to show or set the system's host name");
+    Console::update_text_cursor();
 
     return 0;
 }
