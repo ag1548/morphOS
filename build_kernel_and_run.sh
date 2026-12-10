@@ -18,6 +18,7 @@ build() {
 
         # Includes
         # ========
+        -I src/apps
         -I src/kernel
         -I src/Libraries
         -I src/Libraries/LibC
