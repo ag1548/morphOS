@@ -113,3 +113,22 @@ void *memmove(void *dest, const void *src, size_t n) {
 
     return dest;
 }
+
+/*
+
+DESCRIPTION
+       The strlen() function calculates the length of the string pointed to by s, excluding the terminating null byte ('\0').
+
+RETURN VALUE
+       The strlen() function returns the number of bytes in the string pointed to by s.
+
+*/
+size_t strlen(const char *s) {
+    size_t      count       = 0;
+    const char *counter_ptr = s;
+    while (*counter_ptr) {
+        counter_ptr++;
+        count++;
+    }
+    return count;
+}

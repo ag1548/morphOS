@@ -1,5 +1,23 @@
 #pragma once
 
+#ifdef __morphos__
+
+#    include <common.h>
+#    include <heap/kmalloc.h>
+#    include <string.h>
+#    include <sys/types.h>
+
+#else // ifdef CATCH2
+
+#    include <stdexcept>
+#    include <string.h>
+#    define CRASH(...) throw std::runtime_error("CRASH");
+
+#    define kfree      free
+#    define kmalloc    malloc
+
+#endif
+
 /*
 
 See https://en.cppreference.com/cpp/string/basic_string
@@ -10,84 +28,199 @@ NOTE: WIP :^)
 
 */
 
+namespace AG {
+
 class String {
 
 public:
-    String();  // constructs a basic_string
-    ~String(); // destroys the string, deallocating internal storage if used
+    String()
+        : m_str(nullptr)
+        , m_length(0)
+        , m_capacity(0) {
+    }
 
-    // operator=	assigns values to the string
+    String(char *ptr)
+        : m_str(nullptr)
+        , m_length(0)
+        , m_capacity(0) {
+
+        m_length   = strlen(ptr);
+        m_capacity = m_length + 1;
+
+        // Reserve space for the physical str representation (as opposed to the logical str representation)
+        reserve(m_capacity);
+
+        // Copy the data over
+        for (unsigned int i = 0; i < m_length; i++) {
+            m_str[i] = ptr[i];
+        }
+
+        // Assign the null terminator
+        m_str[m_length] = 0;
+    }
+
+    // Allocates new resources and duplicates other's data
+    String(const String &other) {
+        CRASH("NotImplemented\n");
+    }
+
+    // Frees this's current resources, then duplicates other's data
+    String &operator=(const String &other) {
+        CRASH("NotImplemented\n");
+    }
+
+    String &operator=(char *ptr) {
+        CRASH("NotImplemented\n");
+    }
+
+    // Steals other's pointers/handles and sets other to null
+    String(String &&other) noexcept {
+        CRASH("NotImplemented\n");
+    }
+
+    // Frees this's current resources, steals other's, and nulls other
+    String &operator=(String &&other) noexcept {
+        CRASH("NotImplemented\n");
+    }
+
+    ~String() {
+        clear();
+    }
+
     // assign	assign characters to a string
+
     // get_allocator	returns the associated allocator
 
-    // at	accesses the specified character with bounds checking
-    // operator[]	accesses the specified character
-    // front	accesses the first character
-    // back	accesses the last character
-    // data	returns a pointer to the first character of a string
-    // c_str	returns a non-modifiable standard C character array version of the string
-    // operator basic_string_view	returns a non-modifiable basic_string_view into the entire string
+    char &at(const unsigned int pos) {
+        if (pos >= m_length) {
+            CRASH("String::at(const) received `pos` out-of-bounds: [%x]\n", pos);
+        }
+        return m_str[pos];
+    }
+    const char &at(const unsigned int pos) const {
+        if (pos >= m_length) {
+            CRASH("String::at(const) received `pos` out-of-bounds: [%x]\n", pos);
+        }
+        return m_str[pos];
+    }
 
-    // empty	checks whether the string is empty
+    char       &operator[](const unsigned int pos) { return m_str[pos]; }
+    const char &operator[](const unsigned int pos) const { return m_str[pos]; }
 
-    // size
-    // length	returns the number of characters
+    char &front() {
+        if (!m_length) {
+            CRASH("String::front received `pos` out-of-bounds\n");
+        }
+        return m_str[0];
+    }
+    const char &front() const {
+        if (!m_length) {
+            CRASH("String::front(const) received `pos` out-of-bounds\n");
+        }
+        return m_str[0];
+    }
 
-    // max_size	returns the maximum number of characters
-    // reserve	reserves storage
-    // capacity	returns the number of characters that can be held in currently allocated storage
-    // shrink_to_fit	reduces memory usage by freeing unused memory
+    char &back() {
+        if (!m_length) {
+            CRASH("String::back received `pos` out-of-bounds\n");
+        }
+        return m_str[m_length - 1];
+    }
+    const char &back() const {
+        if (!m_length) {
+            CRASH("String::back(const) received `pos` out-of-bounds\n");
+        }
+        return m_str[m_length - 1];
+    }
 
-    // clear	clears the contents
-    // insert	inserts characters
-    // erase	removes characters
-    // push_back	appends a character to the end
-    // pop_back	removes the last character
-    // append	appends characters to the end
-    // operator+=	appends characters to the end
-    // replace	replaces specified portion of a string
-    // copy	copies characters
-    // resize	changes the number of characters stored
-    // swap	swaps the contents
+    char       *data() { return m_str; }
+    const char *data() const { return m_str; }
 
-    // find	finds the first occurrence of the given substring
-    // rfind	find the last occurrence of a substring
-    // find_first_of	find first occurrence of characters
-    // find_first_not_of	find first absence of characters
-    // find_last_of	find last occurrence of characters
-    // find_last_not_of	find last absence of characters
+    // FIXME: operator basic_string_view	returns a non-modifiable basic_string_view into the entire string
 
-    // compare	compares two strings
-    // substr	returns a substring
+    bool         empty() { return !m_length; }
+    unsigned int size() { return m_length; }
 
-    // operator+	concatenates two strings, a string and a char, or a string and string_view
-    // operator==
-    // operator!=
-    // operator<
-    // operator>
-    // operator<=
-    // operator>=	lexicographically compares two strings
+    // FIXME: max_size	returns the maximum number of characters
 
-    // std::swap(std::basic_string)	overloads the std::swap algorithm
+    void reserve(const unsigned int new_cap) {
 
-    // operator<<
-    // operator>>	performs stream input and output on strings
+        if (new_cap <= m_capacity) {
+            return;
+        }
 
-    // getline	read data from an I/O stream into a string
+        // Allocate new space
+        char *new_str = static_cast<char *>(kmalloc(sizeof(char) * new_cap));
 
-    // stoi
-    // stol
-    // stoll	converts a string to a signed integer
+        // Copy existing data
+        for (unsigned int i = 0; i < m_length; i++) {
+            new_str[i] = m_str[i];
+        }
 
-    // stoul
-    // stoull	converts a string to an unsigned integer
+        // Deallocate old data
+        if (m_str) {
+            kfree(m_str);
+            m_str = nullptr;
+        }
 
-    // stof
-    // stod
-    // stold	converts a string to a floating point value
+        // Point to the new data
+        m_str = new_str;
 
-    // to_string	converts an integral or floating-point value to string
-    // to_wstring	converts an integral or floating-point value to wstring
+        // Assign new capacity
+        m_capacity = new_cap;
+    }
+
+    size_t capacity() { return m_capacity; }
+
+    // FIXME: shrink_to_fit	reduces memory usage by freeing unused memory
+
+    void clear() {
+        if (m_str) {
+            kfree(m_str);
+            m_str = nullptr;
+        }
+
+        m_length   = 0;
+        m_capacity = 0;
+    }
+
+    // FIXME: insert	inserts characters
+    // FIXME: erase	removes characters
+    // FIXME: push_back	appends a character to the end
+    // FIXME: pop_back	removes the last character
+    // FIXME: append	appends characters to the end
+    // FIXME: replace	replaces specified portion of a string
+    // FIXME: copy	copies characters
+    // FIXME: resize	changes the number of characters stored
+    // FIXME: swap	swaps the contents
+
+    // FIXME: find	finds the first occurrence of the given substring
+    // FIXME: rfind	find the last occurrence of a substring
+    // FIXME: find_first_of	find first occurrence of characters
+    // FIXME: find_first_not_of	find first absence of characters
+    // FIXME: find_last_of	find last occurrence of characters
+    // FIXME: find_last_not_of	find last absence of characters
+
+    // FIXME: compare	compares two strings
+    // FIXME: substr	returns a substring
+
+    // FIXME: std::swap(std::basic_string)	overloads the std::swap algorithm
+
+    // FIXME: getline	read data from an I/O stream into a string
+
+    // FIXME: stoi
+    // FIXME: stol
+    // FIXME: stoll	converts a string to a signed integer
+
+    // FIXME: stoul
+    // FIXME: stoull	converts a string to an unsigned integer
+
+    // FIXME: stof
+    // FIXME: stod
+    // FIXME: stold	converts a string to a floating point value
+
+    // FIXME: to_string	converts an integral or floating-point value to string
+    // FIXME: to_wstring	converts an integral or floating-point value to wstring
 
     /*
 
@@ -113,6 +246,32 @@ public:
 
     */
 
+    /*
+
+    OPERATOR OVERLOADS
+
+    // operator+	concatenates two strings, a string and a char, or a string and string_view
+    // operator+=	appends characters to the end
+
+    // operator==
+    // operator!=
+    // operator<
+    // operator>
+    // operator<=
+    // operator>=	lexicographically compares two strings
+
+    // operator<<
+    // operator>>	performs stream input and output on strings
+
+    */
+
 private:
-    char *m_str;
+    char *m_str = nullptr;
+
+    size_t m_length   = {0};
+    size_t m_capacity = {0};
 };
+
+} // namespace AG
+
+using AG::String;
