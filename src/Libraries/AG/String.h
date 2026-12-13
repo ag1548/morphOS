@@ -26,6 +26,19 @@ NOTE: I'm going off of -std=c++17
 
 NOTE: WIP :^)
 
+String str;
+String str("asdf");
+String str = "asdf";
+String str(other_str);
+String str = std::move(other_str);
+String a(5, 'x');
+String b("hello world", 5);
+String c(ptr, ptr + n);
+String d(other, 2);
+String e(other, 2, 4);
+String f{'a', 'b', 'c'};
+String g(string_view);
+
 */
 
 namespace AG {
@@ -61,26 +74,74 @@ public:
 
     // Allocates new resources and duplicates other's data
     String(const String &other) {
-        CRASH("NotImplemented\n");
+        reserve(other.m_capacity);
+        m_length = other.m_length;
+        for (unsigned i = 0; i < m_length; i++) {
+            m_str[i] = other.m_str[i];
+        }
     }
 
     // Frees this's current resources, then duplicates other's data
     String &operator=(const String &other) {
-        CRASH("NotImplemented\n");
+        if (this != &other) {
+            clear();
+            reserve(other.m_capacity);
+            m_length = other.m_length;
+            for (unsigned i = 0; i < m_length; i++) {
+                m_str[i] = other.m_str[i];
+            }
+        }
+        return *this;
     }
 
     String &operator=(char *ptr) {
-        CRASH("NotImplemented\n");
+
+        if (m_str != ptr) {
+            clear();
+
+            m_length   = strlen(ptr);
+            m_capacity = m_length + 1;
+
+            // Reserve space for the physical str representation (as opposed to the logical str representation)
+            reserve(m_capacity);
+
+            // Copy the data over
+            for (unsigned int i = 0; i < m_length; i++) {
+                m_str[i] = ptr[i];
+            }
+
+            // Assign the null terminator
+            m_str[m_length] = 0;
+        }
+        return *this;
     }
 
     // Steals other's pointers/handles and sets other to null
     String(String &&other) noexcept {
-        CRASH("NotImplemented\n");
+        m_str      = other.m_str;
+        m_length   = other.m_length;
+        m_capacity = other.m_capacity;
+
+        other.m_str      = nullptr;
+        other.m_length   = 0;
+        other.m_capacity = 0;
     }
 
     // Frees this's current resources, steals other's, and nulls other
     String &operator=(String &&other) noexcept {
-        CRASH("NotImplemented\n");
+
+        if (this != &other) {
+            clear();
+
+            m_str      = other.m_str;
+            m_length   = other.m_length;
+            m_capacity = other.m_capacity;
+
+            other.m_str      = nullptr;
+            other.m_length   = 0;
+            other.m_capacity = 0;
+        }
+        return *this;
     }
 
     ~String() {
