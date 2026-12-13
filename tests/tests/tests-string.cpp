@@ -12,7 +12,7 @@ TEST_CASE("") {
 
 #include <AG/String.h>
 
-TEST_CASE("Test each constructor") {
+TEST_CASE("Test each constructor/assignment") {
 
     SECTION("Make an empty string") {
 
