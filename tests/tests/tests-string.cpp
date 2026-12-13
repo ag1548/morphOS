@@ -48,7 +48,7 @@ TEST_CASE("Test each constructor") {
 
     SECTION("Construct from String") {
 
-        char my_ptr[9] = "asdffdsa";
+        char   my_ptr[9] = "asdffdsa";
         String str(my_ptr);
 
         String other_str(str);
@@ -73,7 +73,7 @@ TEST_CASE("Test each constructor") {
 
     SECTION("Copy assignment from String") {
 
-        char my_ptr[13] = "asdffdsaasdf";
+        char   my_ptr[13] = "asdffdsaasdf";
         String str(my_ptr);
 
         String other_str;
@@ -141,10 +141,10 @@ TEST_CASE("Test each constructor") {
 
     SECTION("Move constructor from String") {
 
-        char my_ptr[21] = "asdffdsaasdffdsaasdf";
+        char   my_ptr[21] = "asdffdsaasdffdsaasdf";
         String str(my_ptr);
 
-        String other_str(static_cast<String&&>(str));
+        String other_str(static_cast<String &&>(str));
 
         REQUIRE(other_str.data() != my_ptr);
         REQUIRE(other_str.data() != str.data());
@@ -175,5 +175,36 @@ TEST_CASE("Test each constructor") {
         REQUIRE(other_str[18] == 'd');
         REQUIRE(other_str[19] == 'f');
         REQUIRE(other_str[20] == '\0');
+    }
+
+    SECTION("Move assignment") {
+
+        char   my_ptr[25] = "asdffdsaasdffdsaasdffdsa";
+        String str(my_ptr);
+
+        char              *original_ptr      = str.data();
+        const unsigned int original_size     = str.size();
+        const unsigned int original_capacity = str.capacity();
+
+        String other_str;
+        REQUIRE(other_str.data() == nullptr);
+        other_str = static_cast<String &&>(str);
+
+        REQUIRE(str.data() == nullptr);
+        REQUIRE(other_str.data() != nullptr);
+        REQUIRE(other_str.data() == original_ptr);
+
+        REQUIRE(str.size() == 0);
+        REQUIRE(str.capacity() == 0);
+
+        REQUIRE(other_str.size() == original_size);
+        REQUIRE(other_str.capacity() == original_capacity);
+
+        REQUIRE(other_str.data() != str.data());
+        REQUIRE(other_str.size() == 24);
+        REQUIRE(other_str.capacity() >= 24);
+        REQUIRE(other_str.empty() == false);
+        REQUIRE(other_str.front() == 'a');
+        REQUIRE(other_str.back() == 'a');
     }
 }

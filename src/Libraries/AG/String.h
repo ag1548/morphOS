@@ -11,11 +11,11 @@
 
 #    include <stdexcept>
 #    include <string.h>
-#    define CRASH(...) throw std::runtime_error("CRASH")
+#    define CRASH(...)     throw std::runtime_error("CRASH")
 #    define CRASH_MSG(msg) throw std::runtime_error("CRASH: " msg)
 
-#    define kfree      free
-#    define kmalloc    malloc
+#    define kfree          free
+#    define kmalloc        malloc
 
 #endif
 
