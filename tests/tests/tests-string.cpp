@@ -138,4 +138,42 @@ TEST_CASE("Test each constructor") {
         REQUIRE(str[15] == 'a');
         REQUIRE(str[16] == '\0');
     }
+
+    SECTION("Move constructor from String") {
+
+        char my_ptr[21] = "asdffdsaasdffdsaasdf";
+        String str(my_ptr);
+
+        String other_str(static_cast<String&&>(str));
+
+        REQUIRE(other_str.data() != my_ptr);
+        REQUIRE(other_str.data() != str.data());
+        REQUIRE(other_str.size() == 20);
+        REQUIRE(other_str.capacity() >= 20);
+        REQUIRE(other_str.empty() == false);
+        REQUIRE(other_str.front() == 'a');
+        REQUIRE(other_str.back() == 'f');
+
+        REQUIRE(other_str[0] == 'a');
+        REQUIRE(other_str[1] == 's');
+        REQUIRE(other_str[2] == 'd');
+        REQUIRE(other_str[3] == 'f');
+        REQUIRE(other_str[4] == 'f');
+        REQUIRE(other_str[5] == 'd');
+        REQUIRE(other_str[6] == 's');
+        REQUIRE(other_str[7] == 'a');
+        REQUIRE(other_str[8] == 'a');
+        REQUIRE(other_str[9] == 's');
+        REQUIRE(other_str[10] == 'd');
+        REQUIRE(other_str[11] == 'f');
+        REQUIRE(other_str[12] == 'f');
+        REQUIRE(other_str[13] == 'd');
+        REQUIRE(other_str[14] == 's');
+        REQUIRE(other_str[15] == 'a');
+        REQUIRE(other_str[16] == 'a');
+        REQUIRE(other_str[17] == 's');
+        REQUIRE(other_str[18] == 'd');
+        REQUIRE(other_str[19] == 'f');
+        REQUIRE(other_str[20] == '\0');
+    }
 }
