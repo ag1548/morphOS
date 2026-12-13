@@ -71,7 +71,7 @@ TEST_CASE("Test each constructor") {
         REQUIRE(other_str[8] == '\0');
     }
 
-    SECTION("Copy assignment") {
+    SECTION("Copy assignment from String") {
 
         char my_ptr[13] = "asdffdsaasdf";
         String str(my_ptr);
@@ -102,5 +102,40 @@ TEST_CASE("Test each constructor") {
         REQUIRE(other_str[10] == 'd');
         REQUIRE(other_str[11] == 'f');
         REQUIRE(other_str[12] == '\0');
+    }
+
+    SECTION("Copy assignment from char*") {
+
+        char my_ptr[17] = "asdffdsaasdffdsa";
+
+        String str;
+        REQUIRE(str.data() == nullptr);
+
+        str = my_ptr;
+
+        REQUIRE(str.data() != my_ptr);
+        REQUIRE(str.size() == 16);
+        REQUIRE(str.capacity() >= 16);
+        REQUIRE(str.empty() == false);
+        REQUIRE(str.front() == 'a');
+        REQUIRE(str.back() == 'a');
+
+        REQUIRE(str[0] == 'a');
+        REQUIRE(str[1] == 's');
+        REQUIRE(str[2] == 'd');
+        REQUIRE(str[3] == 'f');
+        REQUIRE(str[4] == 'f');
+        REQUIRE(str[5] == 'd');
+        REQUIRE(str[6] == 's');
+        REQUIRE(str[7] == 'a');
+        REQUIRE(str[8] == 'a');
+        REQUIRE(str[9] == 's');
+        REQUIRE(str[10] == 'd');
+        REQUIRE(str[11] == 'f');
+        REQUIRE(str[12] == 'f');
+        REQUIRE(str[13] == 'd');
+        REQUIRE(str[14] == 's');
+        REQUIRE(str[15] == 'a');
+        REQUIRE(str[16] == '\0');
     }
 }
