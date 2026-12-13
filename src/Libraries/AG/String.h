@@ -11,7 +11,8 @@
 
 #    include <stdexcept>
 #    include <string.h>
-#    define CRASH(...) throw std::runtime_error("CRASH");
+#    define CRASH(...) throw std::runtime_error("CRASH")
+#    define CRASH_MSG(msg) throw std::runtime_error("CRASH: " msg)
 
 #    define kfree      free
 #    define kmalloc    malloc
@@ -57,11 +58,12 @@ public:
         , m_length(0)
         , m_capacity(0) {
 
-        m_length   = strlen(ptr);
-        m_capacity = m_length + 1;
+        const unsigned length = strlen(ptr);
 
         // Reserve space for the physical str representation (as opposed to the logical str representation)
-        reserve(m_capacity);
+        reserve(length + 1);
+
+        m_length = length;
 
         // Copy the data over
         for (unsigned int i = 0; i < m_length; i++) {
@@ -97,13 +99,15 @@ public:
     String &operator=(char *ptr) {
 
         if (m_str != ptr) {
+
             clear();
 
-            m_length   = strlen(ptr);
-            m_capacity = m_length + 1;
+            const unsigned length = strlen(ptr);
 
             // Reserve space for the physical str representation (as opposed to the logical str representation)
-            reserve(m_capacity);
+            reserve(length + 1);
+
+            m_length = length;
 
             // Copy the data over
             for (unsigned int i = 0; i < m_length; i++) {

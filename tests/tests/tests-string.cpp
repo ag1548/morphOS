@@ -2,29 +2,47 @@
 
 /*
 
-FIXME: Test non-primitive types...
+TEST_CASE("") {
+
+    SECTION("") {
+    }
+}
 
 */
 
 #include <AG/String.h>
 
-TEST_CASE("Make an empty string") {
+TEST_CASE("Test each constructor") {
 
-    String str;
+    SECTION("Make an empty string") {
 
-    SECTION("m_str is null") {
-        REQUIRE(str.data() == nullptr);
+        String str;
+
+        SECTION("m_str is null") {
+            REQUIRE(str.data() == nullptr);
+        }
+
+        SECTION("m_length is 0") {
+            REQUIRE(str.size() == 0);
+        }
+
+        SECTION("m_capacity is 0") {
+            REQUIRE(str.capacity() == 0);
+        }
+
+        SECTION("empty reports TRUE") {
+            REQUIRE(str.empty() == true);
+        }
     }
 
-    SECTION("m_length is 0") {
-        REQUIRE(str.size() == 0);
-    }
+    SECTION("Construct from char*") {
 
-    SECTION("m_capacity is 0") {
-        REQUIRE(str.capacity() == 0);
-    }
+        char my_ptr[5] = "asdf";
 
-    SECTION("empty reports TRUE") {
-        REQUIRE(str.empty() == true);
+        String str(my_ptr);
+        REQUIRE(str.data() != my_ptr);
+        REQUIRE(str.size() == 4);
+        REQUIRE(str.capacity() >= 4);
+        REQUIRE(str.empty() == false);
     }
 }
