@@ -45,4 +45,62 @@ TEST_CASE("Test each constructor") {
         REQUIRE(str.capacity() >= 4);
         REQUIRE(str.empty() == false);
     }
+
+    SECTION("Construct from String") {
+
+        char my_ptr[9] = "asdffdsa";
+        String str(my_ptr);
+
+        String other_str(str);
+        REQUIRE(other_str.data() != my_ptr);
+        REQUIRE(other_str.data() != str.data());
+        REQUIRE(other_str.size() == 8);
+        REQUIRE(other_str.capacity() >= 8);
+        REQUIRE(other_str.empty() == false);
+        REQUIRE(other_str.front() == 'a');
+        REQUIRE(other_str.back() == 'a');
+
+        REQUIRE(other_str[0] == 'a');
+        REQUIRE(other_str[1] == 's');
+        REQUIRE(other_str[2] == 'd');
+        REQUIRE(other_str[3] == 'f');
+        REQUIRE(other_str[4] == 'f');
+        REQUIRE(other_str[5] == 'd');
+        REQUIRE(other_str[6] == 's');
+        REQUIRE(other_str[7] == 'a');
+        REQUIRE(other_str[8] == '\0');
+    }
+
+    SECTION("Copy assignment") {
+
+        char my_ptr[13] = "asdffdsaasdf";
+        String str(my_ptr);
+
+        String other_str;
+        REQUIRE(other_str.data() == nullptr);
+
+        other_str = str;
+
+        REQUIRE(other_str.data() != my_ptr);
+        REQUIRE(other_str.data() != str.data());
+        REQUIRE(other_str.size() == 12);
+        REQUIRE(other_str.capacity() >= 12);
+        REQUIRE(other_str.empty() == false);
+        REQUIRE(other_str.front() == 'a');
+        REQUIRE(other_str.back() == 'f');
+
+        REQUIRE(other_str[0] == 'a');
+        REQUIRE(other_str[1] == 's');
+        REQUIRE(other_str[2] == 'd');
+        REQUIRE(other_str[3] == 'f');
+        REQUIRE(other_str[4] == 'f');
+        REQUIRE(other_str[5] == 'd');
+        REQUIRE(other_str[6] == 's');
+        REQUIRE(other_str[7] == 'a');
+        REQUIRE(other_str[8] == 'a');
+        REQUIRE(other_str[9] == 's');
+        REQUIRE(other_str[10] == 'd');
+        REQUIRE(other_str[11] == 'f');
+        REQUIRE(other_str[12] == '\0');
+    }
 }
