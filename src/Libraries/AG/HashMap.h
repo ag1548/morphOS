@@ -16,6 +16,7 @@ public:
     ~HashMap();
 
     void set(String, V);
+    V    get(String) const;
 
     V operator[](String) const;
 
@@ -32,6 +33,11 @@ HashMap<V>::~HashMap() {
 
 template<class V>
 void HashMap<V>::set(String, V) {
+}
+
+template<class V>
+V HashMap<V>::get(String key) const {
+    return (*this)[key];
 }
 
 ///////////////////////////////////////////////////////////////

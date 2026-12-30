@@ -102,5 +102,6 @@ Just returns a "default app" for now.
 */
 // APP_MAIN_FN Apps::get_app(const char *app) {
 APP_MAIN_FN Apps::get_app(const String app) {
-    return m_apps[app];
+    return m_apps.get(app);
+    // return m_apps[app];
 }
