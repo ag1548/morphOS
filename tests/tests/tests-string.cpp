@@ -208,3 +208,71 @@ TEST_CASE("Test each constructor/assignment") {
         REQUIRE(other_str.back() == 'a');
     }
 }
+
+TEST_CASE("Test the rest") {
+
+    SECTION("Fn - at") {
+        char   my_chars[5] = "qwer";
+        String my_str(my_chars);
+        REQUIRE(my_str.at(3) == 'r');
+    }
+
+    SECTION("Fn - at (const)") {
+        char         my_chars[5] = "rewq";
+        const String my_str(my_chars);
+        REQUIRE(my_str.at(3) == 'q');
+    }
+
+    SECTION("Fn - operator[]") {
+        char   my_chars[9] = "qwerqwer";
+        String my_str(my_chars);
+        REQUIRE(my_str[6] == 'e');
+    }
+
+    SECTION("Fn - operator[] (const)") {
+        char         my_chars[9] = "rewqrewq";
+        const String my_str(my_chars);
+        REQUIRE(my_str.at(6) == 'w');
+    }
+
+    SECTION("Fn - reserve") {
+
+        const unsigned int old_size = 9;
+        const unsigned int new_size = 20;
+
+        char   my_chars[old_size] = "qwerqwer";
+        String my_str(my_chars);
+
+        const unsigned int old_length = my_str.size();
+        const char        *old_data   = my_str.data();
+
+        my_str.reserve(new_size);
+
+        const unsigned int new_length = my_str.size();
+        const char        *new_data   = my_str.data();
+
+        REQUIRE(old_data != new_data);
+        REQUIRE(old_length == new_length);
+        for (unsigned int i = 0; i < my_str.size(); i++) {
+            REQUIRE(new_data[i] == my_chars[i]);
+        }
+    }
+
+    SECTION("Fn - clear") {
+
+        const unsigned int str_size = 12;
+
+        char   my_chars[str_size + 1] = "rewqrewqrewq";
+        String my_str(my_chars);
+
+        REQUIRE(my_str.data() != nullptr);
+        REQUIRE(my_str.size() == str_size);
+        REQUIRE(my_str.capacity() >= str_size);
+
+        my_str.clear();
+
+        REQUIRE(my_str.data() == nullptr);
+        REQUIRE(my_str.size() == 0);
+        REQUIRE(my_str.capacity() == 0);
+    }
+}
