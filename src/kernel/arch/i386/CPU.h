@@ -31,4 +31,9 @@ inline void idle_loop() {
     }
 }
 
+unsigned int cr0();
+unsigned int cr2();
+unsigned int cr3();
+unsigned int cr4();
+
 } // namespace CPU

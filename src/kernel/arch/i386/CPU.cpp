@@ -111,4 +111,28 @@ void print_control_registers_and_hang() {
     hang();
 }
 
+unsigned int cr0() {
+    unsigned int cr0;
+    asm volatile("mov %%cr0, %%eax" : "=a"(cr0));
+    return cr0;
+}
+
+unsigned int cr2() {
+    unsigned int cr2;
+    asm volatile("mov %%cr2, %%eax" : "=a"(cr2));
+    return cr2;
+}
+
+unsigned int cr3() {
+    unsigned int cr3;
+    asm volatile("mov %%cr3, %%eax" : "=a"(cr3));
+    return cr3;
+}
+
+unsigned int cr4() {
+    unsigned int cr4;
+    asm volatile("mov %%cr4, %%eax" : "=a"(cr4));
+    return cr4;
+}
+
 } // namespace CPU

@@ -302,6 +302,9 @@ asm(
     "iret\n\t");
 extern "C" void _exceptionE_page_fault() {
     WARN("INT_0xE: Page fault\n");
+    if (!CPU::cr2()) {
+        WARN("    De-referencing virtual address 0x0!\n");
+    }
     CPU::print_control_registers_and_hang();
 }
 
