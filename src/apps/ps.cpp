@@ -1,5 +1,6 @@
 #include <ps.h>
 
+#include <AG/String.h>
 #include <Console.h>
 
 /*
@@ -9,6 +10,12 @@ Utility to report process status
 */
 
 namespace PS {
+
+char app_name[3] = "ps";
+
+String name() {
+    return String(app_name);
+}
 
 int main() {
 

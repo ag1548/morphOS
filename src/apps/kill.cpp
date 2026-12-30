@@ -1,5 +1,6 @@
 #include <kill.h>
 
+#include <AG/String.h>
 #include <Console.h>
 
 /*
@@ -9,6 +10,12 @@ Utility to send signals to processes
 */
 
 namespace KILL {
+
+char app_name[5] = "kill";
+
+String name() {
+    return String(app_name);
+}
 
 int main() {
 

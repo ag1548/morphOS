@@ -1,5 +1,6 @@
 #include <cp.h>
 
+#include <AG/String.h>
 #include <Console.h>
 
 /*
@@ -9,6 +10,12 @@ Utility to copy files and directories
 */
 
 namespace CP {
+
+char app_name[3] = "cp";
+
+String name() {
+    return String(app_name);
+}
 
 int main() {
 

@@ -1,7 +1,10 @@
 #pragma once
 
+#include <AG/String.h>
+
 namespace FALSE {
 
-int main();
+String name();
+int    main();
 
-}
+} // namespace FALSE

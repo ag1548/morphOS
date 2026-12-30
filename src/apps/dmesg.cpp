@@ -1,5 +1,6 @@
 #include <dmesg.h>
 
+#include <AG/String.h>
 #include <Console.h>
 
 /*
@@ -9,6 +10,12 @@ Utility to print or control the kernel message buffer
 */
 
 namespace DMESG {
+
+char app_name[6] = "dmesg";
+
+String name() {
+    return String(app_name);
+}
 
 int main() {
 

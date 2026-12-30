@@ -1,5 +1,6 @@
 #include <chmod.h>
 
+#include <AG/String.h>
 #include <Console.h>
 
 /*
@@ -9,6 +10,12 @@ Utility to change file access permissions
 */
 
 namespace CHMOD {
+
+char app_name[6] = "chmod";
+
+String name() {
+    return String(app_name);
+}
 
 int main() {
 

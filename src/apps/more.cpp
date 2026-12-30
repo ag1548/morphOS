@@ -1,5 +1,6 @@
 #include <more.h>
 
+#include <AG/String.h>
 #include <Console.h>
 
 /*
@@ -9,6 +10,12 @@ Utility to page through text
 */
 
 namespace MORE {
+
+char app_name[5] = "more";
+
+String name() {
+    return String(app_name);
+}
 
 int main() {
 

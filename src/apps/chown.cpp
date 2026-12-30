@@ -1,5 +1,6 @@
 #include <chown.h>
 
+#include <AG/String.h>
 #include <Console.h>
 
 /*
@@ -9,6 +10,12 @@ Utility to change file owner and group
 */
 
 namespace CHOWN {
+
+char app_name[6] = "chown";
+
+String name() {
+    return String(app_name);
+}
 
 int main() {
 

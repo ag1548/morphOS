@@ -1,7 +1,10 @@
 #pragma once
 
+#include <AG/String.h>
+
 namespace LS {
 
-int main();
+String name();
+int    main();
 
-}
+} // namespace LS

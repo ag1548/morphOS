@@ -1,5 +1,6 @@
 #include <false.h>
 
+#include <AG/String.h>
 #include <Console.h>
 
 /*
@@ -9,6 +10,12 @@ Utility to do nothing, unsuccessfully
 */
 
 namespace FALSE {
+
+char app_name[6] = "false";
+
+String name() {
+    return String(app_name);
+}
 
 int main() {
 

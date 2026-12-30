@@ -1,30 +1,37 @@
 #pragma once
 
+/*
+
+FIXME: Keys are hard-coded to String. Make them general.
+
+*/
+
+#include <AG/String.h>
 #include <Console.h>
 
-template<class K, class V>
+template<class V>
 class HashMap {
 public:
     HashMap();
     ~HashMap();
 
-    void set(K, V);
+    void set(String, V);
 
-    V operator[](K) const;
+    V operator[](String) const;
 
 private:
 };
 
-template<class K, class V>
-HashMap<K, V>::HashMap() {
+template<class V>
+HashMap<V>::HashMap() {
 }
 
-template<class K, class V>
-HashMap<K, V>::~HashMap() {
+template<class V>
+HashMap<V>::~HashMap() {
 }
 
-template<class K, class V>
-void HashMap<K, V>::set(K, V) {
+template<class V>
+void HashMap<V>::set(String, V) {
 }
 
 ///////////////////////////////////////////////////////////////
@@ -36,8 +43,8 @@ inline int SomeDefaultFunction() {
     return 0;
 }
 
-template<class K, class V>
-V HashMap<K, V>::operator[](K) const {
+template<class V>
+V HashMap<V>::operator[](String) const {
     return &SomeDefaultFunction;
 }
 

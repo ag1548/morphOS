@@ -1,5 +1,6 @@
 #include <sync.h>
 
+#include <AG/String.h>
 #include <Console.h>
 
 /*
@@ -9,6 +10,12 @@ Utility to flush filesystem buffers
 */
 
 namespace SYNC {
+
+char app_name[5] = "sync";
+
+String name() {
+    return String(app_name);
+}
 
 int main() {
 

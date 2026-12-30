@@ -1,6 +1,7 @@
 #include <Shell.h>
 
 #include <Apps.h>
+#include <cat.h>
 #include <common.h>
 #include <Console.h>
 #include <devices/Keyboard.h>
@@ -84,7 +85,8 @@ void handle_enter() {
 
     if (buffer_contains_command()) {
         echo_command();
-        Apps::the().get_app(0)();
+        String default_app(CAT::name());
+        Apps::the().get_app(default_app)();
     }
 
     reset();

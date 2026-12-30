@@ -1,5 +1,6 @@
 #include <login.h>
 
+#include <AG/String.h>
 #include <Console.h>
 
 /*
@@ -9,6 +10,12 @@ Utility to begin a session on the system
 */
 
 namespace LOGIN {
+
+char app_name[6] = "login";
+
+String name() {
+    return String(app_name);
+}
 
 int main() {
 

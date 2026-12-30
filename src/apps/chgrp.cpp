@@ -1,5 +1,6 @@
 #include <chgrp.h>
 
+#include <AG/String.h>
 #include <Console.h>
 
 /*
@@ -9,6 +10,12 @@ Utility to change file group ownership
 */
 
 namespace CHGRP {
+
+char app_name[6] = "chgrp";
+
+String name() {
+    return String(app_name);
+}
 
 int main() {
 

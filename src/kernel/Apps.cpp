@@ -46,39 +46,41 @@ Apps::Apps() {
         s_the = this;
     }
 
-    m_apps.set(0 /* "cat"      */, &CAT::main);
-    m_apps.set(0 /* "chgrp"    */, &CHGRP::main);
-    m_apps.set(0 /* "chmod"    */, &CHMOD::main);
-    m_apps.set(0 /* "chown"    */, &CHOWN::main);
-    m_apps.set(0 /* "cp"       */, &CP::main);
-    m_apps.set(0 /* "date"     */, &DATE::main);
-    m_apps.set(0 /* "dd"       */, &DD::main);
-    m_apps.set(0 /* "df"       */, &DF::main);
-    m_apps.set(0 /* "dmesg"    */, &DMESG::main);
-    m_apps.set(0 /* "echo"     */, &ECHO::main);
-    m_apps.set(0 /* "false"    */, &FALSE::main);
-    m_apps.set(0 /* "hostname" */, &HOSTNAME::main);
-    m_apps.set(0 /* "kill"     */, &KILL::main);
-    m_apps.set(0 /* "ln"       */, &LN::main);
-    m_apps.set(0 /* "login"    */, &LOGIN::main);
-    m_apps.set(0 /* "ls"       */, &LS::main);
-    m_apps.set(0 /* "mkdir"    */, &MKDIR::main);
-    m_apps.set(0 /* "mknod"    */, &MKNOD::main);
-    m_apps.set(0 /* "more"     */, &MORE::main);
-    m_apps.set(0 /* "mount"    */, &MOUNT::main);
-    m_apps.set(0 /* "mv"       */, &MV::main);
-    m_apps.set(0 /* "ps"       */, &PS::main);
-    m_apps.set(0 /* "pwd"      */, &PWD::main);
-    m_apps.set(0 /* "rm"       */, &RM::main);
-    m_apps.set(0 /* "rmdir"    */, &RMDIR::main);
-    m_apps.set(0 /* "sed"      */, &SED::main);
-    m_apps.set(0 /* "sh"       */, &SH::main);
-    m_apps.set(0 /* "stty"     */, &STTY::main);
-    m_apps.set(0 /* "su"       */, &SU::main);
-    m_apps.set(0 /* "sync"     */, &SYNC::main);
-    m_apps.set(0 /* "true"     */, &TRUE::main);
-    m_apps.set(0 /* "umount"   */, &UMOUNT::main);
-    m_apps.set(0 /* "uname"    */, &UNAME::main);
+    // clang-format off
+    m_apps.set(CAT::name(),      &CAT::main);
+    m_apps.set(CHGRP::name(),    &CHGRP::main);
+    m_apps.set(CHMOD::name(),    &CHMOD::main);
+    m_apps.set(CHOWN::name(),    &CHOWN::main);
+    m_apps.set(CP::name(),       &CP::main);
+    m_apps.set(DATE::name(),     &DATE::main);
+    m_apps.set(DD::name(),       &DD::main);
+    m_apps.set(DF::name(),       &DF::main);
+    m_apps.set(DMESG::name(),    &DMESG::main);
+    m_apps.set(ECHO::name(),     &ECHO::main);
+    m_apps.set(FALSE::name(),    &FALSE::main);
+    m_apps.set(HOSTNAME::name(), &HOSTNAME::main);
+    m_apps.set(KILL::name(),     &KILL::main);
+    m_apps.set(LN::name(),       &LN::main);
+    m_apps.set(LOGIN::name(),    &LOGIN::main);
+    m_apps.set(LS::name(),       &LS::main);
+    m_apps.set(MKDIR::name(),    &MKDIR::main);
+    m_apps.set(MKNOD::name(),    &MKNOD::main);
+    m_apps.set(MORE::name(),     &MORE::main);
+    m_apps.set(MOUNT::name(),    &MOUNT::main);
+    m_apps.set(MV::name(),       &MV::main);
+    m_apps.set(PS::name(),       &PS::main);
+    m_apps.set(PWD::name(),      &PWD::main);
+    m_apps.set(RM::name(),       &RM::main);
+    m_apps.set(RMDIR::name(),    &RMDIR::main);
+    m_apps.set(SED::name(),      &SED::main);
+    m_apps.set(SH::name(),       &SH::main);
+    m_apps.set(STTY::name(),     &STTY::main);
+    m_apps.set(SU::name(),       &SU::main);
+    m_apps.set(SYNC::name(),     &SYNC::main);
+    m_apps.set(TRUE::name(),     &TRUE::main);
+    m_apps.set(UMOUNT::name(),   &UMOUNT::main);
+    m_apps.set(UNAME::name(),    &UNAME::main);
+    // clang-format on
 }
 
 Apps::~Apps() {
@@ -99,6 +101,6 @@ Just returns a "default app" for now.
 
 */
 // APP_MAIN_FN Apps::get_app(const char *app) {
-APP_MAIN_FN Apps::get_app(const int app) {
+APP_MAIN_FN Apps::get_app(const String app) {
     return m_apps[app];
 }

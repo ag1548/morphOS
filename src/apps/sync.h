@@ -1,7 +1,10 @@
 #pragma once
 
+#include <AG/String.h>
+
 namespace SYNC {
 
-int main();
+String name();
+int    main();
 
-}
+} // namespace SYNC

@@ -1,5 +1,6 @@
 #include <df.h>
 
+#include <AG/String.h>
 #include <Console.h>
 
 /*
@@ -9,6 +10,12 @@ Utility to report filesystem disk space usage
 */
 
 namespace DF {
+
+char app_name[3] = "df";
+
+String name() {
+    return String(app_name);
+}
 
 int main() {
 

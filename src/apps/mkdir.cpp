@@ -1,5 +1,6 @@
 #include <mkdir.h>
 
+#include <AG/String.h>
 #include <Console.h>
 
 /*
@@ -9,6 +10,12 @@ Utility to make directories
 */
 
 namespace MKDIR {
+
+char app_name[6] = "mkdir";
+
+String name() {
+    return String(app_name);
+}
 
 int main() {
 

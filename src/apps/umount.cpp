@@ -1,5 +1,6 @@
 #include <umount.h>
 
+#include <AG/String.h>
 #include <Console.h>
 
 /*
@@ -9,6 +10,12 @@ Utility to unmount file systems
 */
 
 namespace UMOUNT {
+
+char app_name[7] = "umount";
+
+String name() {
+    return String(app_name);
+}
 
 int main() {
 

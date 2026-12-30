@@ -1,5 +1,6 @@
 #include <mv.h>
 
+#include <AG/String.h>
 #include <Console.h>
 
 /*
@@ -9,6 +10,12 @@ Utility to move/rename files
 */
 
 namespace MV {
+
+char app_name[3] = "mv";
+
+String name() {
+    return String(app_name);
+}
 
 int main() {
 

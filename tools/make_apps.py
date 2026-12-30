@@ -37,17 +37,21 @@ apps = [
 header_content = """\
 #pragma once
 
+#include <AG/String.h>
+
 namespace {} {{
 
+String name();
 int main();
 
-}}
+}} // namespace {}
 """
 
 
 impl_content = """\
 #include <{}.h>
 
+#include <AG/String.h>
 #include <Console.h>
 
 /*
@@ -58,6 +62,12 @@ impl_content = """\
 
 namespace {} {{
 
+char app_name[{}] = "{}";
+
+String name() {{
+    return String(app_name);
+}}
+
 int main() {{
 
     // FIXME: TODO
@@ -67,31 +77,51 @@ int main() {{
     return 0;
 }}
 
-}}
-
+}} // namespace {}
 """
 
 
-def make_header_file(app)
+def make_header_file(app):
     with open(f"{app}.h", "w") as f:
-        f.write(header_content.format(app.upper()))
+        f.write(header_content.format(app.upper(), app.upper()))
 
-def make_impl_file(app, description)
+
+def make_impl_file(app, description):
     with open(f"{app}.cpp", "w") as f:
-        f.write(impl_content.format(app, description, app.upper(), app, description))
+        f.write(
+            impl_content.format(
+                app,
+                description,
+                app.upper(),
+                len(app) + 1,
+                app,
+                app,
+                description,
+                app.upper(),
+            )
+        )
+
 
 def add_to_includes(app):
     print(f"#include <{app}.h>")
 
+
+max_length = max(len(app) for app, description in apps)
+
+
 def add_to_hash_map(app):
-    print(f"m_apps.set(0 /* \"{app}\" */, &{app.upper()}::main);")
+    print(
+        f"m_apps.set({app.upper()}::name(), {"":>{max_length - len(app)}}&{app.upper()}::main);"
+    )
 
 
 def main():
     for app, description in apps:
         make_header_file(app)
         make_impl_file(app, description)
+    for app, description in apps:
         add_to_includes(app)
+    for app, description in apps:
         add_to_hash_map(app)
 
 
