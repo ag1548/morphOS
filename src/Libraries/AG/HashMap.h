@@ -9,6 +9,8 @@ FIXME: Keys are hard-coded to String. Make them general.
 #include <AG/String.h>
 #include <Console.h>
 
+namespace AG {
+
 template<class V>
 class HashMap {
 public:
@@ -56,3 +58,7 @@ V HashMap<V>::operator[](String) const {
 
 //
 ///////////////////////////////////////////////////////////////
+
+} // namespace AG
+
+using AG::HashMap;

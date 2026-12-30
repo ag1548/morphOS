@@ -14,6 +14,9 @@
 #    define BITS_PER_UNSIGNED_CHAR 8u
 
 #endif
+
+namespace AG {
+
 class DynamicBitmap {
 
 public:
@@ -128,3 +131,7 @@ private:
     size_t         N;
     unsigned char *bits;
 };
+
+} // namespace AG
+
+using AG::DynamicBitmap;

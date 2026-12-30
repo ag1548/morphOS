@@ -15,6 +15,8 @@
 
 #endif
 
+namespace AG {
+
 /*
 
 Bitmap that uses `N` unsigned chars to represent bits.
@@ -76,3 +78,7 @@ private:
 
     unsigned char bits[N];
 };
+
+} // namespace AG
+
+using AG::Bitmap;
